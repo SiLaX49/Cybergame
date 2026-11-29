@@ -2,6 +2,7 @@
 import { Clock, FileText, GraduationCap, Play, Printer } from '@lucide/vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { getLeviers, getMission, getTheme } from '@/content'
+import { libelleCrcn } from '@/content/crcn'
 import { TRANCHE_LIBELLES } from '@/content/schema'
 import { bifurcation, choixDeBifurcation, numerosLieux, routesDe, schemaRoutes } from '@/engine/routes'
 import BandeauAide from '@/ui/BandeauAide.vue'
@@ -139,7 +140,15 @@ const imprimer = () => window.print()
                 <dt>Format</dt>
                 <dd>Parcours de l’île en {{ schema ? `${lieux.length} lieux, ${longueurLieux} par route` : `${lieux.length} lieux` }} : {{ lieux.join(', ') }}</dd>
               </div>
-              <div><dt>Compétences CRCN</dt><dd>{{ mission.competences.crcn.join(', ') }}</dd></div>
+              <div>
+                <dt>Compétences CRCN</dt>
+                <dd>
+                  <ul class="crcn">
+                    <li v-for="c in mission.competences.crcn" :key="c">{{ libelleCrcn(c) }}</li>
+                  </ul>
+                  <p class="note">Le CRCN est aussi le cadre des parcours PIX : la mission prépare ces compétences par la mise en situation.</p>
+                </dd>
+              </div>
               <div v-if="mission.competences.programmes.length">
                 <dt>Programmes</dt><dd>{{ mission.competences.programmes.join(' ; ') }}</dd>
               </div>
@@ -188,6 +197,8 @@ const imprimer = () => window.print()
 .schema { font-weight: 600; }
 .routes { padding-left: 1.2rem; }
 .note { color: var(--texte-doux); font-size: 0.9em; }
+.crcn { margin: 0; padding-left: 1.1em; }
+.crcn + .note { margin: 0.35rem 0 0; }
 .situation + .situation { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--bord); }
 .situation h3 { margin-top: 0; }
 

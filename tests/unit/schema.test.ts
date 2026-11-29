@@ -64,6 +64,15 @@ describe('missionSchema', () => {
     )
   })
 
+  it('refuse une compétence CRCN qui n’existe pas', () => {
+    for (const code of ['1.4', '5.3', '4', 'C4.1']) {
+      expect(problemes(rawMission({ competences: { crcn: [code] } })), code).toContainEqual(
+        expect.objectContaining({ chemin: 'competences.crcn.0', message: 'compétence CRCN inconnue : codes 1.1 à 5.2, ex. "4.1"' }),
+      )
+    }
+    expect(problemes(rawMission({ competences: { crcn: ['5.2', '3.4'] } }))).toEqual([])
+  })
+
   it('limite à 3 objectifs', () => {
     expect(problemes(rawMission({ objectifs: ['a', 'b', 'c', 'd'] }))).toContainEqual(
       expect.objectContaining({ chemin: 'objectifs', message: '3 objectifs maximum par mission' }),

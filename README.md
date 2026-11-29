@@ -48,6 +48,8 @@ Après avoir ajouté un fichier, relancer `npm run dev`.
 
 Règles principales :
 - 3 objectifs maximum ; 3 ou 4 scénarios à déjouer et 1 mini-jeu par mission classique (parcours : voir plus bas).
+- `competences.crcn` : une ou plusieurs des 16 compétences du CRCN (`1.1` à `5.2`, liste et intitulés dans
+  `src/content/crcn.ts`). C’est le cadre que PIX évalue ; la fiche enseignant affiche chaque compétence avec son intitulé.
 - Mini-jeux disponibles : `tri`, `repere`, `motdepasse` (objectif `solide` ou `tres-solide`, mots `interdits`),
   `confidentialite` (3 à 8 réglages, au moins un à changer), `verification` (publication, 2 à 5 pistes d’enquête,
   verdict `fiable` / `douteux` / `faux`), `permissions` (1 à 3 applis, 2 à 5 permissions chacune). Le schéma de chacun est

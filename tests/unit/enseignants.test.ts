@@ -61,6 +61,12 @@ describe('FicheMissionPage', () => {
     expect(imprimer).toHaveBeenCalled()
   })
 
+  it('affiche les compétences CRCN avec leur intitulé et renvoie à PIX', async () => {
+    const w = await monter(FicheMissionPage, '/enseignants/m-test')
+    expect(w.findAll('.crcn li').map((li) => li.text())).toEqual(['4.1 Sécuriser l’environnement numérique'])
+    expect(w.text()).toContain('Le CRCN est aussi le cadre des parcours PIX')
+  })
+
   it('liste les leviers travaillés avec leur question de débrief', async () => {
     const w = await monter(FicheMissionPage, '/enseignants/m-test')
     expect(w.text()).toContain('Leviers travaillés')
