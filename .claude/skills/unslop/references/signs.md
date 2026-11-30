@@ -89,6 +89,31 @@ Go through every group and note each sign you find with where it lives. Each lin
 - Parallax, floating loops and elements that move on scroll → static layout
 - Animating width, height, top or left → transform and opacity
 
+## Les 20 signes d’un site fait par l’IA
+
+Liste à passer en entier à chaque audit. Dans ce dépôt, les règles de `CLAUDE.md` passent avant : palette, contrastes, illustrations du jeu et simulateur de téléphone ne bougent pas, même s’ils croisent un signe ci-dessous.
+
+1. Des flèches partout, `→` dans les boutons, les liens et les titres → le verbe seul, une flèche seulement quand elle indique un vrai déplacement
+2. Des petits points, grille pointillée en fond ou puces décoratives → fond uni, puces seulement dans une vraie liste
+3. Des surtitres, un petit label au-dessus de chaque titre (`FONCTIONNALITÉS`, `COMMENT ÇA MARCHE`) → le titre seul, qui dit déjà de quoi parle la section
+4. Des fonds crème ou beige par défaut → une surface tirée de l’univers du produit, pas un papier générique
+5. Un mot en italique dans le titre, souvent en serif → titre d’un seul style, l’accent porté par le sens de la phrase
+6. Des étincelles ✨ ou des petites étoiles autour des titres et des boutons → rien
+7. Tout en cartes, chaque bloc de texte dans un cadre arrondi → texte posé sur la page, une carte seulement pour un objet qu’on manipule
+8. Le mot « simple » (« simple et rapide », « en toute simplicité ») → montrer l’action concrète, laisser l’utilisateur juger
+9. Des sections numérotées `01`, `02`, `03` sans ordre réel → numéros seulement pour de vraies étapes à suivre
+10. Le rond vert « en ligne » ou « disponible » qui pulse → supprimer, sauf statut réellement en direct
+11. Le halo flou, une tache de couleur floutée derrière un titre ou une image → fond net
+12. Instrument Serif (ou la serif élégante du moment) pour les titres → une famille choisie pour le produit, ici celle déjà en place
+13. Des bordures colorées à gauche sur les cartes, citations et encadrés → séparation par l’espace ou un filet neutre
+14. Trois blocs côte à côte, mêmes icône, titre et phrase → nombre dicté par le contenu, largeurs et formes variées
+15. Des pastilles, badges et tags sur chaque élément → texte simple, un badge seulement quand il change une décision
+16. Le mot « vrai » (« de vrais résultats », « un vrai impact ») → le fait précis qui le prouve
+17. Des chiffres inventés (« +10 000 élèves », « 98 % de réussite ») → un chiffre sourcé ou rien
+18. Des phrases de deux mots pour faire punchy (« Rapide. Fiable. Gratuit. ») → une phrase complète qui explique
+19. L’apparition au scroll, chaque bloc qui glisse ou s’estompe en entrant → contenu affiché d’emblée, mouvement seulement s’il sert à comprendre
+20. L’effet pixel, texte ou images pixelisés en déco « rétro tech » → supprimer, sauf quand le pixel fait partie de l’univers dessiné du jeu
+
 ## Template look
 
 These are not slop, but they are what a cleaned up screen falls back to when nobody made a decision. Watch for them after the passes.
