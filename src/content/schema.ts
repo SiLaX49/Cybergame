@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { NOMS_APPLIS } from '../phone/applis'
 import { verifierRoutes } from '../engine/routes'
+import { CODES_CRCN } from './crcn'
 
 export const TRANCHES = ['6e', '5e-3e', 'lycee'] as const
 export const trancheSchema = z.enum(TRANCHES)
@@ -463,7 +464,7 @@ export const missionSchema = z
     duree: z.number().int().min(3).max(25),
     objectifs: z.array(texte).min(1).max(3, '3 objectifs maximum par mission'),
     competences: z.object({
-      crcn: z.array(z.string().regex(/^[1-5]\.[1-4]$/, 'compétence CRCN attendue, ex. "4.1"')).min(1),
+      crcn: z.array(z.enum(CODES_CRCN, { message: 'compétence CRCN inconnue : codes 1.1 à 5.2, ex. "4.1"' })).min(1),
       programmes: z.array(texte).default([]),
       phare: z.boolean().default(false),
     }),
