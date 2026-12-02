@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { Mission } from '@/content/schema'
 import { aVenir } from '@/engine/routes'
+import { TITRES_MINIJEUX } from '@/minigames/titres'
 
 const props = defineProps<{ mission: Mission; chemin: string[]; courante: string | null }>()
 
@@ -11,6 +12,7 @@ type Halte = { id: string; nom: string; etat: Etat; inconnu?: boolean }
 
 const nom = (id: string) => {
   const e = props.mission.etapes.find((x) => x.id === id)
+  if (e?.type === 'minijeu') return TITRES_MINIJEUX[e.jeu]
   return e?.type === 'lieu' ? e.lieu : 'Mini-jeu'
 }
 const etapes = computed<Halte[]>(() => {

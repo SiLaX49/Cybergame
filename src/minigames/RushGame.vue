@@ -74,9 +74,9 @@ function reparer() {
   demarrer()
   remplir()
 }
-/** La boîte n’est jamais vide tant qu’il reste des messages. */
+/** La boîte garde toujours deux messages en attente tant qu’il en reste ; le chrono en ajoute par-dessus. */
 function remplir() {
-  if (boite.value.length === 0 && arrives.value < props.config.messages.length) arrives.value += 1
+  while (boite.value.length < 2 && arrives.value < props.config.messages.length) arrives.value += 1
   if (fini.value) {
     clearInterval(minuteur)
     void nextTick(() => terminerEl.value?.focus())

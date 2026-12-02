@@ -151,6 +151,25 @@ etapes:
     aRetenir: 'Ta position en direct dit où tu es et où tu habites. Ne la partage jamais avec tout le monde. Si besoin, seulement avec une personne de confiance, et pour peu de temps.'
     aRetenirSimple: 'Ne partage jamais ta position avec tout le monde.'
 
+  - type: minijeu
+    id: puzzle-identite
+    jeu: puzzle
+    config:
+      consigne: 'Partage ta semaine avec tes amis. Mais un inconnu regarde tout : ne lui donne pas les pièces pour te trouver.'
+      pieces:
+        - { id: college, libelle: Ton collège }
+        - { id: rue, libelle: Ta rue }
+        - { id: horaires, libelle: Tes horaires }
+        - { id: club, libelle: Ton club de sport }
+      publications:
+        - { id: gateau, texte: 'La photo de ton gâteau d’anniversaire', explication: 'Un gâteau ne dit pas où tu habites. Tu peux le partager avec tes amis.' }
+        - { id: sweat, texte: 'Un selfie avec le sweat au logo de ton collège', pieces: [college], explication: 'Le logo dit dans quel collège tu es. Un inconnu peut savoir où t’attendre.' }
+        - { id: maison, texte: 'Une photo devant chez toi, avec la plaque de la rue', pieces: [rue], explication: 'La plaque donne ta rue. Choisis une autre photo, ou cache la plaque.' }
+        - { id: dessin, texte: 'Ton dernier dessin de manga', explication: 'Un dessin montre ton talent, pas où te trouver.' }
+        - { id: bus, texte: '« Comme chaque matin, bus de 7 h 42 ! »', pieces: [horaires], explication: 'On sait où et quand tu passes chaque jour.' }
+        - { id: match, texte: 'Une story en direct du gymnase, avec le nom de ton club', pieces: [club], explication: 'En direct, on sait où tu es en ce moment. Poste plutôt après, sans le nom du club.' }
+        - { id: chat, texte: 'Ton chat endormi sur le canapé', explication: 'Ton chat ne donne aucune piste pour te trouver.' }
+
   - type: lieu
     id: quiz
     lieu: Le CDI

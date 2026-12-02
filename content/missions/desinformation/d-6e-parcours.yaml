@@ -117,6 +117,21 @@ etapes:
     aRetenirSimple: 'Une vidéo peut être fabriquée par une IA. Vérifie avant de partager.'
     recuperation: { action: corriger-partage, siChoix: [partage] }
 
+  - type: minijeu
+    id: loupe-portrait
+    jeu: loupe
+    config:
+      consigne: 'Cette photo a-t-elle été créée par une IA ? Prends la loupe et touche les détails qui clochent.'
+      image: portrait-ia
+      description: 'Une personne aux cheveux courts sourit et salue de la main. Elle porte un tee-shirt avec une inscription et deux boucles d’oreilles. Derrière elle, il y a une fenêtre.'
+      zones:
+        - { id: main, anomalie: true, explication: 'Compte les doigts : il y en a six. Les IA se trompent souvent sur les mains.' }
+        - { id: boucles, anomalie: true, explication: 'Une boucle est ronde, l’autre est un triangle d’une autre couleur. L’IA mélange souvent les détails.' }
+        - { id: tee-shirt, anomalie: true, explication: 'Les lettres ne forment aucun mot. Les IA écrivent souvent du texte qui ne veut rien dire.' }
+        - { id: fenetre, anomalie: true, explication: 'Les montants de la fenêtre sont tordus. Dans la réalité, ils sont droits.' }
+        - { id: yeux, anomalie: false, explication: 'Les yeux ont l’air normaux. Un seul détail ne suffit pas : on cherche plusieurs indices.' }
+        - { id: cheveux, anomalie: false, explication: 'Rien de bizarre dans les cheveux.' }
+
   - type: lieu
     id: chaine
     lieu: Ta chambre

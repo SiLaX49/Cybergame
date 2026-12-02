@@ -54,6 +54,23 @@ Règles principales :
   `confidentialite` (3 à 8 réglages, au moins un à changer), `verification` (publication, 2 à 5 pistes d’enquête,
   verdict `fiable` / `douteux` / `faux`), `permissions` (1 à 3 applis, 2 à 5 permissions chacune). Le schéma de chacun est
   dans `src/content/schema.ts`.
+- Jeux ludiques (moins de lecture, un geste à la place d’un choix rédigé ; titre affiché dans `src/minigames/titres.ts`) :
+  - `telephone` (téléphone jouable) : 2 à 5 `messages` ; l’élève touche le `lien` pour voir son adresse `reel`, puis
+    ouvre, supprime, bloque, signale ou montre à un adulte. Un message `piege` a une `reparation`, proposée s’il l’a ouvert ;
+  - `chasse` (chasse aux pièges) : un message, ses `pieges` (passages à toucher) et des `leurres` (passages normaux) ;
+    chaque passage figure dans le `texte`, sans chevauchement ;
+  - `swipe` (arnaque ou pas) : 4 à 12 `cartes` d’une ligne envoyées à `gauche` ou à `droite` (doigt, boutons ou flèches) ;
+  - `rush` (boîte aux lettres) : 4 à 10 `messages` avec la `bonne` action (`ouvrir`, `supprimer`, `signaler`) ; un
+    message à ne pas ouvrir a une `reparation`. Avec le chrono, un message arrive toutes les 5 s ;
+  - `coffre` (coffre-fort) : des `blocs` à assembler, dont des blocs `perso` (prénom, date) à éviter, et un `objectif` ;
+    3 blocs non personnels doivent suffire (testé) ;
+  - `videur` : même config que `permissions`, chaque badge se décide d’un geste avec un retour immédiat ;
+  - `puzzle` (identité) : des `pieces` (collège, rue…) et des `publications` qui en donnent ou non ; supprimer une
+    publication répare en partie ;
+  - `loupe` : une `image` dessinée (`src/minigames/loupe-images.ts`, zones au libellé neutre), sa `description` pour qui
+    ne la voit pas, et chaque zone décrite (`anomalie` ou non) ;
+  - `cercle` (cercle de confiance, thèmes sensibles) : une `situation` et des `personnes` ; ni chrono ni score affiché.
+    Pas encore utilisé : il attend une mission sensible relue.
 - Faux écran (`ecran.app`) : `sms`, `chat`, `social` (`certifie`, `abonnes`, `bio`, `media`, `stats`, `commentaires`),
   `mail` (`adresse`, `sujet`, `pieceJointe`), `web` (`url`, sans `url` pour l’écran d’une appli). Chaque message peut avoir
   une `heure` (HH:MM) et un `apercu` de lien ; les liens sont repérés automatiquement dans le texte.

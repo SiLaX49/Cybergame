@@ -17,27 +17,11 @@ import TelephoneGame from '@/minigames/TelephoneGame.vue'
 import TriGame from '@/minigames/TriGame.vue'
 import VerificationGame from '@/minigames/VerificationGame.vue'
 import VideurGame from '@/minigames/VideurGame.vue'
+import { TITRES_MINIJEUX } from '@/minigames/titres'
 import { focusAuMontage } from '@/ui/focus'
+import LireAVoixHaute from '@/ui/LireAVoixHaute.vue'
 
 defineProps<{ etape: Minijeu; chrono: boolean }>()
-/** Le nom du jeu annonce la règle avant même la consigne. */
-const TITRES: Record<Minijeu['jeu'], string> = {
-  tri: 'Mini-jeu',
-  repere: 'Mini-jeu',
-  motdepasse: 'Mini-jeu',
-  confidentialite: 'Mini-jeu',
-  verification: 'Mini-jeu',
-  permissions: 'Mini-jeu',
-  telephone: 'Téléphone jouable',
-  chasse: 'Chasse aux pièges',
-  swipe: 'Arnaque ou pas ?',
-  rush: 'Boîte aux lettres en rush',
-  coffre: 'Le coffre-fort',
-  videur: 'Le videur',
-  puzzle: 'Le puzzle de ton identité',
-  loupe: 'La loupe',
-  cercle: 'Ton cercle de confiance',
-}
 const emit = defineEmits<{ evenement: [evenement: RunEvent] }>()
 const titre = ref<HTMLElement | null>(null)
 focusAuMontage(titre)
@@ -49,7 +33,8 @@ function terminer(resultat: { reussites: number; erreurs: number }) {
 
 <template>
   <section class="minijeu carte">
-    <h2 ref="titre" tabindex="-1">{{ TITRES[etape.jeu] }}</h2>
+    <h2 ref="titre" tabindex="-1">{{ TITRES_MINIJEUX[etape.jeu] }}</h2>
+    <LireAVoixHaute :texte="etape.config.consigne" />
     <TriGame v-if="etape.jeu === 'tri'" :config="etape.config" :chrono="chrono" @termine="terminer" />
     <RepereGame v-else-if="etape.jeu === 'repere'" :config="etape.config" @termine="terminer" />
     <MotDePasseGame v-else-if="etape.jeu === 'motdepasse'" :config="etape.config" @termine="terminer" />

@@ -118,7 +118,7 @@ etapes:
     id: nouvelle-regle
     lieu: La cantine
     decor: cantine
-    suite: fete-club
+    suite: rush-boite
     guide: 'Lundi, à la cantine, plusieurs Albatros t’entourent. Tu as annoncé dans le groupe que le mot de passe a changé et que seuls les deux admins le connaissent. Ça ne plaît pas à tout le monde. Léo : « Franchement, donne-nous le nouveau en privé, on le dira à personne. » Sami : « Sinon on poste plus rien, c’est nul. »'
     question: Toute la table te regarde. Que fais-tu ?
     choix:
@@ -183,7 +183,7 @@ etapes:
     id: alerte-abonnes
     lieu: La cantine
     decor: cantine
-    suite: fete-club
+    suite: rush-boite
     guide: 'Lundi midi, à la cantine. Le compte est de nouveau au club, mais la fausse vente de maillots a tourné tout le week-end. Deux parents demandent dans le groupe si le lien était le bon, et un abonné écrit qu’il a déjà payé.'
     question: Les fausses publications sont encore en ligne. Que fais-tu ?
     choix:
@@ -275,6 +275,20 @@ etapes:
         parade: 'Le problème n’est pas l’équipe : c’est qu’un mot de passe connu de tous finit toujours par sortir du groupe.'
     aRetenir: 'Un compte d’équipe dont tout le monde connaît le mot de passe finit par être volé ou imité. Un seul compte officiel, quelques admins, et les autres envoient leurs photos.'
     recuperation: { action: prevenir-contacts, siChoix: [bis] }
+
+  - type: minijeu
+    id: rush-boite
+    jeu: rush
+    config:
+      consigne: 'Ta boîte de réception déborde ! Ouvre les vrais messages. Supprime ou signale les pièges.'
+      messages:
+        - { id: note, de: Mon Collège, texte: 'Nouvelle note en histoire-géo, à voir dans l’appli du collège.', bonne: ouvrir, explication: 'Un message de l’appli officielle du collège, sans lien bizarre.' }
+        - { id: expire, de: Securite-Compte, texte: 'Ton mot de passe expire aujourd’hui ! Change-le ici : compte-verif.net', bonne: signaler, explication: 'Un mot de passe n’expire pas par un lien reçu par mail. Signale-le.', reparation: 'changer ton mot de passe depuis l’appli officielle' }
+        - { id: code, de: ChatCord, texte: 'Voici ton code de connexion : 482 913. Tu n’as rien demandé ? Ne le donne à personne.', bonne: ouvrir, explication: 'Ce message vient vraiment du service. Si tu n’as rien demandé, quelqu’un essaie ton mot de passe : change-le.' }
+        - { id: cadeau, de: StreamTube Cadeaux, texte: 'Bravo, 1 an d’abonnement offert ! Confirme avec ta carte bancaire.', bonne: supprimer, explication: 'Un cadeau qui demande une carte bancaire, c’est une arnaque.', reparation: 'prévenir un adulte pour faire bloquer la carte' }
+        - { id: club, de: Club de basket, texte: 'Entraînement déplacé à 17 h mercredi.', bonne: ouvrir, explication: 'Un message attendu, de ton club, sans lien ni demande.' }
+        - { id: video, de: Léo, texte: 'Trop drôle cette vidéo de toi, regarde : vid-share.click', bonne: signaler, explication: 'Le compte de Léo est peut-être piraté. Ce lien vole les mots de passe. Préviens Léo autrement.', reparation: 'changer ton mot de passe et prévenir Léo autrement' }
+        - { id: support, de: Support GameBox, texte: 'Pour garder ton compte, réponds avec ton mot de passe.', bonne: signaler, explication: 'Aucun vrai support ne demande ton mot de passe.', reparation: 'changer ton mot de passe tout de suite' }
 
   - type: lieu
     id: fete-club

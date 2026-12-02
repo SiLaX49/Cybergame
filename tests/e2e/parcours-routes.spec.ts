@@ -3,13 +3,23 @@ import { choisirPersonnageSiDemande, commencer, ouvrirMission, verifierA11y } fr
 
 const MISSION = 'L’île aux hameçons : le grand concours'
 // Le lieu 2 (« Ta chambre ») est la bifurcation ; « Le CDI » est propre à la route « bon », « Le salon » à la route « aide »,
-// « La cuisine » à la route de réparation.
+// « La cuisine » à la route de réparation. Toutes les routes passent par la chasse aux pièges avant le dernier lieu.
 
 async function ouvrirParcours(page: Page) {
   await commencer(page, '5e – 3e', 'Solo')
   await ouvrirMission(page, 'Île aux hameçons', MISSION)
   await choisirPersonnageSiDemande(page)
   await expect(page.locator('article.lieu')).toBeVisible()
+}
+
+/** La chasse aux pièges (avant le dernier lieu) : trouve les quatre pièges du faux mail. */
+async function jouerChasse(page: Page) {
+  await expect(page.getByRole('heading', { name: 'Chasse aux pièges' })).toBeVisible()
+  for (const passage of ['sous 2 heures', 'il sera supprimé', 'gamebox-verif.co', 'le code reçu par SMS']) {
+    await page.getByRole('button', { name: passage, exact: true }).click()
+  }
+  await expect(page.getByText('Tous les pièges sont trouvés !')).toBeVisible()
+  await page.getByRole('button', { name: 'Terminer le mini-jeu' }).click()
 }
 
 /** Joue un lieu avec la qualité voulue, puis « Continuer » ; sur le dernier lieu, la mission se termine. */
@@ -22,8 +32,12 @@ for (const route of ['bon', 'aide'] as const) {
   test(`parcours collège : route « ${route} » jusqu’au bout`, async ({ page }) => {
     await ouvrirParcours(page)
     const lieuxVus: string[] = []
-    for (let i = 0; i < 5; i++) {
-      await expect(page.getByRole('status').filter({ hasText: new RegExp(`Étape ${i + 1} sur 5`) })).toBeVisible()
+    for (let i = 0; i < 6; i++) {
+      await expect(page.getByRole('status').filter({ hasText: new RegExp(`Étape ${i + 1} sur 6`) })).toBeVisible()
+      if (i === 4) {
+        await jouerChasse(page)
+        continue
+      }
       lieuxVus.push((await page.locator('[aria-current="step"]').innerText()).trim())
       if (i === 1) {
         // Bifurcation : la suite n’est pas encore connue.
@@ -49,22 +63,24 @@ for (const route of ['bon', 'aide'] as const) {
 test('parcours collège : route de réparation, « Tu avances quand même » puis fin', async ({ page }) => {
   await ouvrirParcours(page)
   await jouerLieu(page, 'bon')
-  await expect(page.getByRole('status').filter({ hasText: /Étape 2 sur 5/ })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: /Étape 2 sur 6/ })).toBeVisible()
   await page.getByRole('button', { name: 'Un casque à 150 € pour 2,99 € de frais : je paie vite avec ma carte ado.' }).click()
   await page.locator('[data-levier="autre"]').click()
   await expect(page.getByText('Tu avances quand même.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Réessayer' })).toBeVisible()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   await expect(page.locator('[aria-current="step"]')).toContainText('La cuisine')
-  for (let i = 0; i < 3; i++) await jouerLieu(page, 'bon')
+  for (let i = 0; i < 2; i++) await jouerLieu(page, 'bon')
+  await jouerChasse(page)
+  await jouerLieu(page, 'bon')
   await expect(page.getByRole('heading', { name: 'Mission terminée !' })).toBeVisible()
   await expect(page.getByText('Tu as fait une erreur et tu l’as réparée : c’est aussi un réflexe.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Rejouer pour découvrir les autres routes' })).toBeVisible()
 })
 
-test('compteur : la scène annonce « Étape 1 sur 5 »', async ({ page }) => {
+test('compteur : la scène annonce « Étape 1 sur 6 » (cinq lieux et la chasse aux pièges)', async ({ page }) => {
   await ouvrirParcours(page)
-  await expect(page.getByRole('status').filter({ hasText: /Étape 1 sur 5 :/ })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: /Étape 1 sur 6 :/ })).toBeVisible()
 })
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -73,10 +89,15 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme })
     await ouvrirParcours(page)
     await jouerLieu(page, 'bon')
-    await expect(page.getByRole('status').filter({ hasText: /Étape 2 sur 5/ })).toBeVisible()
+    await expect(page.getByRole('status').filter({ hasText: /Étape 2 sur 6/ })).toBeVisible()
     await verifierA11y(page, `bifurcation (${scheme})`)
     await jouerLieu(page, 'aide')
-    for (let i = 0; i < 3; i++) await jouerLieu(page, 'aide')
+    for (let i = 0; i < 2; i++) await jouerLieu(page, 'aide')
+    await expect(page.getByRole('heading', { name: 'Chasse aux pièges' })).toBeVisible()
+    await page.getByRole('button', { name: 'Bonjour', exact: true }).click()
+    await verifierA11y(page, `chasse aux pièges (${scheme})`)
+    await jouerChasse(page)
+    await jouerLieu(page, 'aide')
     await expect(page.getByRole('heading', { name: 'Mission terminée !' })).toBeVisible()
     await verifierA11y(page, `fin de mission (${scheme})`)
   })

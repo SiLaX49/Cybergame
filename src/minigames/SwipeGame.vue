@@ -52,7 +52,7 @@ function envoyer(cote: Cote | null) {
   } else {
     serie.value = 0
     ratees.value.push({ ...c })
-    void annoncer(`${cote === null ? 'Temps écoulé' : 'Raté'} : c’était « ${libelle(c.cote)} ». ${c.explication}`)
+    void annoncer(`${cote === null ? 'Temps écoulé' : 'Raté'} pour « ${c.texte} » : c’était « ${libelle(c.cote)} ». ${c.explication}`)
   }
   if (index.value === props.config.cartes.length - 1) {
     clearInterval(minuteur)

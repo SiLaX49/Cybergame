@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TITRES_MINIJEUX } from '@/minigames/titres'
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { getLeviers, getMission, getTheme } from '@/content'
@@ -56,7 +57,7 @@ const longueur = mission ? longueurRoute(mission.etapes) : 0
 const elementScene = (id: string | null, rang: number) => {
   const e = id ? mission?.etapes.find((x) => x.id === id) : undefined
   if (!e) return { id: `inconnu-${rang}`, nom: 'selon ton choix', emoji: '❔' }
-  return e.type === 'lieu' ? { id: e.id, nom: e.lieu, emoji: DECORS_EMOJI[e.decor] } : { id: e.id, nom: 'Mini-jeu', emoji: EMOJI_MINIJEU }
+  return e.type === 'lieu' ? { id: e.id, nom: e.lieu, emoji: DECORS_EMOJI[e.decor] } : { id: e.id, nom: e.type === 'minijeu' ? TITRES_MINIJEUX[e.jeu] : 'Mini-jeu', emoji: EMOJI_MINIJEU }
 }
 const personnageChoisi = ref<PersonnageId | null>(null)
 const titreDepart = ref<HTMLElement | null>(null)

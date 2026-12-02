@@ -425,6 +425,20 @@ describe('contenu réel', () => {
     },
   )
 
+  it.each(
+    missions.flatMap((m) => m.etapes.flatMap((e) => (e.type === 'minijeu' && e.jeu === 'coffre' ? [[`${m.id}.${e.id}`, e.config] as const] : []))),
+  )('%s : le coffre peut tenir avec 3 blocs non personnels', (_id, config) => {
+    const mots = config.blocs.filter((b) => !b.perso && /^\p{L}{4,}$/u.test(b.texte)).slice(0, 3)
+    expect(mots).toHaveLength(3)
+    const { niveau } = evaluerRobustesse(mots.map((b) => b.texte).join('-'), config.blocs.filter((b) => b.perso).map((b) => b.texte))
+    expect(atteint(niveau, config.objectif), niveau).toBe(true)
+  })
+
+  // Le cercle de confiance attend une mission sensible relue avant d’être utilisé.
+  it.each(['telephone', 'chasse', 'swipe', 'rush', 'coffre', 'videur', 'puzzle', 'loupe'])('le jeu « %s » est utilisé dans au moins une mission', (jeu) => {
+    expect(missions.some((m) => m.etapes.some((e) => e.type === 'minijeu' && e.jeu === jeu))).toBe(true)
+  })
+
   const THEMES_PARCOURS = ['phishing', 'jeux-achats', 'comptes', 'vie-privee', 'desinformation', 'appareils']
 
   it.each(THEMES_PARCOURS)('%s : un parcours de l’île pour les 6e', (theme) => {
