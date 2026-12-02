@@ -40,7 +40,7 @@ export async function jouerMission(page: Page) {
     })
     // Jeux ludiques : un geste sûr à chaque fois (montrer à un adulte, garder pour soi…), ou le premier bouton.
     const montrer = page.getByRole('button', { name: 'Montrer à un adulte' })
-    const swipe = page.locator('.boutons-swipe button').first()
+    const swipe = page.locator('.swipe .jeu-duo button').first()
     const courrier = page.locator('.courrier .geste:not([disabled])').nth(1)
     const reparer = page.getByRole('button', { name: /^Réparer :/ })
     const badge = page.locator('.demande .choix button').first()

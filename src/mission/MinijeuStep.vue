@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, onMounted, ref } from 'vue'
 import type { Minijeu } from '@/content/schema'
 import type { RunEvent } from '@/engine/mission-runner'
 import CercleGame from '@/minigames/CercleGame.vue'
@@ -18,13 +18,19 @@ import TriGame from '@/minigames/TriGame.vue'
 import VerificationGame from '@/minigames/VerificationGame.vue'
 import VideurGame from '@/minigames/VideurGame.vue'
 import { TITRES_MINIJEUX } from '@/minigames/titres'
-import { focusAuMontage } from '@/ui/focus'
 import LireAVoixHaute from '@/ui/LireAVoixHaute.vue'
 
 defineProps<{ etape: Minijeu; chrono: boolean }>()
 const emit = defineEmits<{ evenement: [evenement: RunEvent] }>()
 const titre = ref<HTMLElement | null>(null)
-focusAuMontage(titre)
+const section = ref<HTMLElement | null>(null)
+// Le jeu se joue en entier sous les yeux : la carte du jeu monte en haut de l’écran (sous l’en-tête collant),
+// au lieu du défilement minimal du focus qui la laisse à mi-hauteur derrière la scène de l’île.
+onMounted(async () => {
+  await nextTick()
+  titre.value?.focus({ preventScroll: true })
+  section.value?.scrollIntoView?.({ block: 'start' })
+})
 
 function terminer(resultat: { reussites: number; erreurs: number }) {
   emit('evenement', { type: 'minijeu-termine', ...resultat })
@@ -32,9 +38,11 @@ function terminer(resultat: { reussites: number; erreurs: number }) {
 </script>
 
 <template>
-  <section class="minijeu carte">
-    <h2 ref="titre" tabindex="-1">{{ TITRES_MINIJEUX[etape.jeu] }}</h2>
-    <LireAVoixHaute :texte="etape.config.consigne" />
+  <section ref="section" class="minijeu carte">
+    <div class="entete-jeu">
+      <h2 ref="titre" tabindex="-1">{{ TITRES_MINIJEUX[etape.jeu] }}</h2>
+      <LireAVoixHaute :texte="etape.config.consigne" />
+    </div>
     <TriGame v-if="etape.jeu === 'tri'" :config="etape.config" :chrono="chrono" @termine="terminer" />
     <RepereGame v-else-if="etape.jeu === 'repere'" :config="etape.config" @termine="terminer" />
     <MotDePasseGame v-else-if="etape.jeu === 'motdepasse'" :config="etape.config" @termine="terminer" />
@@ -54,5 +62,7 @@ function terminer(resultat: { reussites: number; erreurs: number }) {
 </template>
 
 <style scoped>
-.minijeu h2 { margin-top: 0; }
+.minijeu h2 { margin: 0; }
+/* Le titre et « Écouter » sur une même ligne ; le bouton passe dessous si la place manque. */
+.entete-jeu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
 </style>

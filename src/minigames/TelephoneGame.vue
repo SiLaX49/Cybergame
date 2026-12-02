@@ -1,18 +1,19 @@
 <script setup lang="ts">
-import { Ban, CircleCheck, ExternalLink, Flag, Link, Trash2, Users, Wrench } from '@lucide/vue'
+import { Ban, CircleCheck, ExternalLink, Flag, Link, Trash2, TriangleAlert, Users, Wrench } from '@lucide/vue'
 import { computed, nextTick, ref } from 'vue'
 import type { TelephoneAction, TelephoneConfig } from '@/content/schema'
+import ProgressionJeu, { type EtatPastille } from './ProgressionJeu.vue'
 import type { ResultatMinijeu } from './useAnnonce'
 
 const props = defineProps<{ config: TelephoneConfig }>()
 const emit = defineEmits<{ termine: [resultat: ResultatMinijeu] }>()
 
-const ACTIONS: { id: TelephoneAction; libelle: string; icone: typeof Ban }[] = [
+/** Les quatre gestes du bas de l’écran ; « Montrer à un adulte » a sa propre place, sous eux. */
+const GESTES: { id: Exclude<TelephoneAction, 'montrer'>; libelle: string; icone: typeof Ban }[] = [
   { id: 'ouvrir', libelle: 'Ouvrir', icone: ExternalLink },
   { id: 'supprimer', libelle: 'Supprimer', icone: Trash2 },
   { id: 'bloquer', libelle: 'Bloquer', icone: Ban },
   { id: 'signaler', libelle: 'Signaler', icone: Flag },
-  { id: 'montrer', libelle: 'Montrer à un adulte', icone: Users },
 ]
 
 const index = ref(0)
@@ -21,12 +22,14 @@ const action = ref<TelephoneAction | null>(null)
 const repare = ref(false)
 const reussites = ref(0)
 const erreurs = ref(0)
+const etats = ref<EtatPastille[]>(props.config.messages.map(() => null))
 const retour = ref<HTMLElement | null>(null)
 const ecran = ref<HTMLElement | null>(null)
 
 const message = computed(() => props.config.messages[index.value]!)
 const derniere = computed(() => index.value === props.config.messages.length - 1)
-/** Texte découpé autour du lien, pour en faire un bouton « appui long ». */
+const initiale = computed(() => (message.value.de.match(/\p{L}/u)?.[0] ?? '#').toUpperCase())
+/** Texte découpé autour du lien, pour en faire un bouton à inspecter. */
 const morceaux = computed(() => {
   const { texte, lien } = message.value
   if (!lien) return { avant: texte, lien: null, apres: '' }
@@ -50,11 +53,13 @@ function agir(id: TelephoneAction) {
   action.value = id
   if (juste.value) reussites.value += 1
   else erreurs.value += 1
+  etats.value[index.value] = juste.value ? 'bon' : 'rate'
   void nextTick(() => retour.value?.focus())
 }
 function reparer() {
   repare.value = true
   reussites.value += 1
+  etats.value[index.value] = 'repare'
   void nextTick(() => retour.value?.focus())
 }
 function suivant() {
@@ -71,89 +76,126 @@ function suivant() {
 </script>
 
 <template>
-  <div class="telephone-jeu">
-    <p class="consigne">{{ config.consigne }}</p>
-    <p class="badge">Message {{ index + 1 }} sur {{ config.messages.length }}</p>
-    <div ref="ecran" class="mini-telephone" tabindex="-1" :aria-label="`Téléphone : message de ${message.de} dans ${message.appNom}`" role="group">
-      <p class="entete"><strong>{{ message.de }}</strong> <span class="appli">{{ message.appNom }}</span></p>
-      <p class="bulle">
-        {{ morceaux.avant
-        }}<button
-          v-if="morceaux.lien"
-          type="button"
-          class="lien"
-          :aria-expanded="inspecte"
-          :disabled="action !== null && !inspecte"
-          @click="inspecter"
-        >{{ morceaux.lien }}</button>{{ morceaux.apres }}
-      </p>
-      <p v-if="message.lien" class="astuce">
-        <Link aria-hidden="true" class="icone-texte" />
-        <template v-if="!inspecte">Touche le lien pour voir où il mène vraiment, sans l’ouvrir.</template>
-        <template v-else>Adresse réelle : <strong class="adresse">{{ message.lien.reel }}</strong></template>
-      </p>
-      <div class="barre-actions" role="group" aria-label="Que fais-tu de ce message ?">
-        <button
-          v-for="a in ACTIONS"
-          :key="a.id"
-          type="button"
-          class="action"
-          :class="{ choisie: action === a.id }"
-          :aria-pressed="action === a.id"
-          :disabled="action !== null"
-          @click="agir(a.id)"
-        >
-          <component :is="a.icone" aria-hidden="true" class="icone-action" />
-          <span>{{ a.libelle }}</span>
+  <div class="jeu telephone-jeu">
+    <div class="jeu-scene jeu-principal">
+      <div ref="ecran" class="mini-telephone" tabindex="-1" role="group" :aria-label="`Téléphone : message de ${message.de} dans ${message.appNom}`">
+        <span class="haut-parleur" aria-hidden="true" />
+        <header class="entete">
+          <span class="avatar" aria-hidden="true">{{ initiale }}</span>
+          <span class="qui">
+            <strong>{{ message.de }}</strong>
+            <span class="appli">{{ message.appNom }}</span>
+          </span>
+        </header>
+        <div class="fil">
+          <p :key="message.id" class="bulle jeu-entre">
+            {{ morceaux.avant
+            }}<button
+              v-if="morceaux.lien"
+              type="button"
+              class="lien"
+              :aria-expanded="inspecte"
+              :disabled="action !== null && !inspecte"
+              @click="inspecter"
+            >{{ morceaux.lien }}</button>{{ morceaux.apres }}
+          </p>
+          <p v-if="message.lien" class="astuce" :class="{ revelee: inspecte }">
+            <Link aria-hidden="true" class="icone-texte" />
+            <span v-if="!inspecte">Touche le lien pour voir où il mène, sans l’ouvrir</span>
+            <span v-else>Adresse réelle : <strong class="adresse">{{ message.lien.reel }}</strong></span>
+          </p>
+        </div>
+        <div class="gestes" role="group" aria-label="Que fais-tu de ce message ?">
+          <button
+            v-for="g in GESTES"
+            :key="g.id"
+            type="button"
+            class="geste"
+            :aria-pressed="action === g.id"
+            :disabled="action !== null"
+            @click="agir(g.id)"
+          >
+            <component :is="g.icone" aria-hidden="true" class="icone-geste" />
+            <span>{{ g.libelle }}</span>
+          </button>
+        </div>
+        <button type="button" class="geste montrer" :aria-pressed="action === 'montrer'" :disabled="action !== null" @click="agir('montrer')">
+          <Users aria-hidden="true" class="icone-geste" />
+          <span>Montrer à un adulte</span>
         </button>
       </div>
     </div>
 
-    <div v-if="action" ref="retour" class="retour encadre" :class="juste || repare ? 'encadre-bon' : 'encadre-aide'" tabindex="-1">
-      <p v-if="juste"><CircleCheck aria-hidden="true" class="icone-texte" /> <strong>Bon geste !</strong></p>
-      <p v-else-if="message.piege && !repare"><strong>Oups, c’était un piège.</strong> Pas de panique : ça se répare.</p>
-      <p v-else-if="message.piege"><Wrench aria-hidden="true" class="icone-texte" /> <strong>Réparé !</strong> Réparer vite, c’est aussi un réflexe.</p>
-      <p v-else><strong>Ce message était sans danger.</strong> Tu pouvais l’ouvrir.</p>
+    <div class="jeu-panneau">
+    <p class="jeu-consigne">{{ config.consigne }}</p>
+    <div class="jeu-statut">
+      <ProgressionJeu :etats="etats" :courant="index" :libelle="`Message ${index + 1} sur ${config.messages.length}`" />
+    </div>
+
+    <div v-if="action" ref="retour" class="jeu-retour encadre" :class="juste || repare ? 'encadre-bon' : 'encadre-aide'" tabindex="-1">
+      <p class="jeu-retour-titre">
+        <template v-if="juste"><CircleCheck aria-hidden="true" class="icone-texte" /> Bon geste</template>
+        <template v-else-if="message.piege && !repare"><TriangleAlert aria-hidden="true" class="icone-texte" /> C’était un piège. Pas de panique : ça se répare.</template>
+        <template v-else-if="message.piege"><Wrench aria-hidden="true" class="icone-texte" /> Réparé. Réparer vite, c’est aussi un réflexe.</template>
+        <template v-else>Ce message était sans danger. Tu pouvais l’ouvrir.</template>
+      </p>
       <p>{{ message.explication }}</p>
     </div>
-    <div class="actions">
+    <div v-if="action" class="jeu-actions">
       <button v-if="aReparer" type="button" class="btn btn-primaire" @click="reparer">
         <Wrench aria-hidden="true" class="icone-texte" /> Réparer : {{ message.reparation }}
       </button>
-      <button v-else-if="action" type="button" class="btn btn-primaire" @click="suivant">
+      <button v-else type="button" class="btn btn-primaire" @click="suivant">
         {{ derniere ? 'Terminer le mini-jeu' : 'Message suivant' }}
       </button>
+    </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.consigne { color: var(--texte-doux); }
 .mini-telephone {
-  max-width: 24rem; margin: 1rem auto; padding: 1rem; border-radius: 28px;
-  border: 6px solid var(--bord-fort); background: var(--fond); box-shadow: var(--ombre-carte);
+  position: relative; display: grid; gap: 0.75rem; width: min(100%, 22rem);
+  padding: 2rem 0.75rem 0.75rem; border-radius: 2.5rem;
+  background: var(--fond); border: 8px solid var(--bord-fort); box-shadow: var(--ombre-flottante);
 }
-.entete { margin: 0 0 0.6rem; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-.appli { color: var(--texte-doux); font-size: 0.9em; }
-.bulle { background: var(--surface); border: 1px solid var(--bord); border-radius: 18px 18px 18px 4px; padding: 0.8rem 1rem; margin: 0; }
+.mini-telephone:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.haut-parleur { position: absolute; top: 0.75rem; left: 50%; width: 3.5rem; height: 0.25rem; margin-left: -1.75rem; border-radius: 2px; background: var(--bord-fort); }
+.entete { display: flex; align-items: center; gap: 0.75rem; padding: 0 0.25rem 0.75rem; border-bottom: 1px solid var(--bord); }
+.avatar {
+  display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--surface-2); color: var(--texte); font-weight: 600; border: 1px solid var(--bord);
+}
+.qui { display: grid; line-height: 1.3; min-width: 0; }
+.qui strong { font-weight: 600; overflow-wrap: anywhere; }
+.appli { font-size: 0.8125rem; color: var(--texte-doux); }
+.fil { display: grid; gap: 0.5rem; min-height: 7rem; align-content: start; }
+.bulle {
+  justify-self: start; max-width: 92%; margin: 0; padding: 0.75rem 1rem;
+  background: var(--surface); border: 1px solid var(--bord); border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+}
 .lien {
-  font: inherit; font-weight: 700; color: var(--texte); background: none; border: none; padding: 0.1em 0.15em;
-  text-decoration: underline; cursor: pointer; border-radius: 4px; min-height: 0;
+  font: inherit; font-weight: 600; color: var(--texte); background: none; border: none; padding: 0 0.125rem; min-height: 0;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: pointer; border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 .lien:focus-visible { outline: 3px solid var(--focus); }
-.astuce { font-size: 0.92em; color: var(--texte-doux); margin: 0.6rem 0; }
-.adresse { color: var(--texte); word-break: break-all; }
-.barre-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: 0.4rem; margin-top: 0.8rem; }
-.action {
-  display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-height: 64px; padding: 0.4rem;
-  font: inherit; font-size: 0.85em; font-weight: 600; color: var(--texte); background: var(--surface);
-  border: 2px solid var(--bord); border-radius: 14px; cursor: pointer;
+.astuce { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; padding: 0 0.25rem; font-size: 0.875rem; color: var(--texte-doux); }
+.astuce .icone-texte { flex: none; margin-top: 0.125rem; }
+.astuce.revelee { color: var(--texte); }
+.adresse { font-weight: 600; overflow-wrap: anywhere; }
+.gestes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+.geste {
+  display: grid; justify-items: center; gap: 0.25rem; min-height: 4rem; padding: 0.5rem 0.25rem;
+  font: inherit; font-size: 0.8125rem; font-weight: 500; color: var(--texte);
+  background: var(--surface); border: 1px solid var(--bord); border-radius: 1rem; cursor: pointer;
+  transition: background-color var(--duree) var(--courbe), border-color var(--duree) var(--courbe), transform var(--duree) var(--courbe);
 }
-.action:hover:not(:disabled) { border-color: var(--primaire); }
-.action:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.action:disabled { cursor: default; opacity: 0.55; }
-.action.choisie { opacity: 1; border-color: var(--primaire); box-shadow: inset 0 -4px 0 var(--primaire); }
-.icone-action { width: 1.5rem; height: 1.5rem; }
-.retour { margin: 1rem 0; }
-.retour p { margin: 0.3rem 0; }
+.geste:not(:disabled):active { transform: scale(0.96); }
+@media (hover: hover) { .geste:not(:disabled):hover { background: var(--surface-2); border-color: var(--bord-fort); } }
+.geste:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.geste:disabled { cursor: default; color: var(--texte-doux); }
+.geste[aria-pressed='true'] { color: var(--texte); background: var(--surface-2); border: 2px solid var(--primaire); }
+.montrer { grid-auto-flow: column; justify-content: center; align-items: center; gap: 0.5rem; min-height: 3rem; font-size: 0.9375rem; }
+.icone-geste { width: 1.25rem; height: 1.25rem; }
 </style>

@@ -15,6 +15,7 @@ const places = reactive<Record<string, Place>>({})
 const complet = computed(() => props.config.personnes.every((p) => places[p.id]))
 const dansLeCercle = computed(() => props.config.personnes.filter((p) => places[p.id] === 'cercle'))
 const ajuste = (p: Personne) => (places[p.id] === 'cercle') === p.confiance
+const initiale = (p: Personne) => (p.nom.match(/\p{L}/u)?.[0] ?? '#').toUpperCase()
 
 function placer(p: Personne, place: Place) {
   if (!places[p.id]) places[p.id] = place
@@ -26,52 +27,67 @@ function terminer() {
 </script>
 
 <template>
-  <div class="cercle-jeu">
-    <p class="consigne">{{ config.consigne }}</p>
-    <p class="situation encadre encadre-doux">{{ config.situation }}</p>
-
-    <div class="cercle-visuel" aria-hidden="true">
-      <span class="coeur"><HeartHandshake class="icone-coeur" /></span>
-      <span v-for="(p, i) in dansLeCercle" :key="p.id" class="membre" :style="{ '--angle': `${(i * 360) / Math.max(dansLeCercle.length, 1)}deg` }">
-        {{ p.nom.charAt(0) }}
-      </span>
+  <div class="jeu cercle-jeu">
+    <div class="jeu-scene jeu-principal">
+      <div class="cercle-visuel" aria-hidden="true">
+        <span class="centre"><HeartHandshake class="icone-centre" /></span>
+        <span
+          v-for="(p, i) in dansLeCercle"
+          :key="p.id"
+          class="membre"
+          :style="{ '--angle': `${(i * 360) / Math.max(dansLeCercle.length, 1)}deg` }"
+        >{{ initiale(p) }}</span>
+      </div>
+      <p class="legende" role="status">Dans ton cercle : {{ dansLeCercle.map((p) => p.nom).join(', ') || 'personne pour l’instant' }}</p>
     </div>
-    <p class="visually-hidden" role="status">Dans ton cercle : {{ dansLeCercle.map((p) => p.nom).join(', ') || 'personne pour l’instant' }}.</p>
 
-    <ul class="personnes">
-      <li v-for="p in config.personnes" :key="p.id" class="personne carte">
-        <p class="qui"><strong>{{ p.nom }}</strong> · {{ p.role }}</p>
-        <div v-if="!places[p.id]" class="choix" role="group" :aria-label="p.nom">
+    <div class="jeu-panneau">
+    <p class="jeu-consigne">{{ config.consigne }}</p>
+    <p class="situation">{{ config.situation }}</p>
+
+    <ul class="jeu-liste">
+      <li v-for="p in config.personnes" :key="p.id" class="personne" :data-place="places[p.id] ?? 'attente'">
+        <div class="ligne">
+          <span class="avatar" aria-hidden="true">{{ initiale(p) }}</span>
+          <p class="qui"><strong>{{ p.nom }}</strong><span>{{ p.role }}</span></p>
+        </div>
+        <div v-if="!places[p.id]" class="jeu-duo" role="group" :aria-label="p.nom">
           <button type="button" class="btn" @click="placer(p, 'cercle')">Je peux lui en parler</button>
           <button type="button" class="btn" @click="placer(p, 'dehors')">Pas pour ça</button>
         </div>
-        <p v-else class="retour encadre" :class="ajuste(p) ? 'encadre-bon' : 'encadre-doux'">
+        <p v-else class="retour">
           <template v-if="ajuste(p)">{{ p.explication }}</template>
           <template v-else-if="p.confiance">Tu peux aussi compter sur {{ p.nom }}. {{ p.explication }}</template>
           <template v-else>Bonne intention, mais ce n’est pas la personne la mieux placée. {{ p.explication }}</template>
         </p>
       </li>
     </ul>
-    <div class="actions">
+    <div class="jeu-actions">
       <button type="button" class="btn btn-primaire" :disabled="!complet" @click="terminer">Continuer</button>
+    </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.consigne { color: var(--texte-doux); }
-.situation { margin: 1rem 0; }
-.cercle-visuel { position: relative; width: 11rem; height: 11rem; margin: 1rem auto; border-radius: 50%; border: 3px dashed var(--bon); }
-.coeur { position: absolute; inset: 0; display: grid; place-items: center; }
-.icone-coeur { width: 2.5rem; height: 2.5rem; color: var(--bon); }
+.situation { padding: 1rem 1.25rem; background: var(--surface-2); border-radius: var(--rayon); }
+.cercle-visuel { position: relative; width: 11rem; height: 11rem; border-radius: 50%; border: 2px dashed var(--bon); background: var(--surface); }
+.centre { position: absolute; inset: 0; display: grid; place-items: center; }
+.icone-centre { width: 2.5rem; height: 2.5rem; color: var(--bon); }
 .membre {
-  position: absolute; top: 50%; left: 50%; width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem;
-  display: grid; place-items: center; border-radius: 50%; font-weight: 800;
-  background: var(--bon-fond); color: var(--texte); border: 2px solid var(--bon);
-  transform: rotate(var(--angle)) translateY(-4.6rem) rotate(calc(-1 * var(--angle)));
+  position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem;
+  border-radius: 50%; font-weight: 600; background: var(--bon-fond); color: var(--texte); border: 2px solid var(--bon);
+  transform: rotate(var(--angle)) translateY(-4.75rem) rotate(calc(-1 * var(--angle)));
+  transition: transform var(--duree-entree) var(--courbe);
 }
-.personnes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.qui { margin: 0 0 0.5rem; }
-.choix { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.retour { margin: 0; }
+.legende { font-size: 0.875rem; color: var(--texte-doux); text-align: center; }
+.personne { display: grid; gap: 0.75rem; padding: 1rem; background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); }
+.personne[data-place='cercle'] { border-color: var(--bon); }
+.ligne { display: flex; align-items: center; gap: 0.75rem; }
+.avatar { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--bord); font-weight: 600; }
+.qui { display: grid; margin: 0; line-height: 1.3; }
+.qui strong { font-weight: 600; }
+.qui span { font-size: 0.875rem; color: var(--texte-doux); }
+.retour { margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--bord-fort); }
+.personne[data-place='cercle'] .retour { border-left-color: var(--bon); }
 </style>

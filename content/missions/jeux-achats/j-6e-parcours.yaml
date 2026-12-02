@@ -156,7 +156,7 @@ etapes:
     id: arnaque-ou-pas
     jeu: swipe
     config:
-      consigne: 'Glisse chaque carte du bon côté, ou utilise les boutons. Enchaîne les bonnes réponses pour faire une série !'
+      consigne: 'Glisse chaque carte du bon côté, ou utilise les boutons. Enchaîne les bonnes réponses pour faire une série.'
       gauche: Arnaque
       droite: 'Pas d’arnaque'
       cartes:

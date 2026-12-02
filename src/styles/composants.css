@@ -171,3 +171,45 @@ select {
 
 /* Icône lucide posée dans une ligne de texte (à la place d’un emoji) : taille du texte, alignée sur la ligne. */
 .icone-texte { display: inline-block; flex: none; width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+
+/* ---------- Jeux ludiques (src/minigames) ----------
+   Un en-tête commun (consigne, frise de pastilles), une scène qui porte l’objet du jeu, un retour, des actions.
+   Espacements sur une grille de 4 px. */
+.jeu { display: grid; gap: 1rem; }
+.jeu > * { margin: 0; }
+.jeu-consigne { color: var(--texte-doux); max-width: 60ch; }
+.jeu-statut {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--texte-doux);
+}
+.jeu-statut-extra { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--texte); }
+.jeu-statut-extra .icone-texte { color: var(--texte-doux); }
+.jeu-scene {
+  display: grid; justify-items: center; gap: 1rem; padding: 1.5rem 1rem;
+  background: var(--surface-2); border-radius: var(--rayon-carte);
+}
+.jeu-retour { display: grid; gap: 0.25rem; }
+.jeu-retour p { margin: 0; }
+.jeu-retour-titre { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.jeu-retour:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.jeu-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.jeu-annonce:empty { display: none; }
+.jeu-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+/* Deux décisions côte à côte, de même largeur. */
+.jeu-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.jeu-duo .btn { min-height: 48px; }
+@keyframes jeu-entree { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.jeu-entre { animation: jeu-entree var(--duree-entree) var(--courbe) both; }
+
+/* Grand écran : l’objet du jeu à gauche (il reste visible), la consigne, les commandes et les retours à droite.
+   Petit écran : le panneau s’efface (display: contents), consigne et frise remontent au-dessus de l’objet. */
+.jeu-panneau { display: contents; }
+.jeu-panneau > * { margin: 0; }
+.jeu-panneau > .jeu-consigne, .jeu-panneau > .jeu-statut { order: -1; }
+@media (min-width: 64rem) {
+  .jeu:has(> .jeu-principal) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 1fr); gap: 1.5rem 2.5rem; align-items: start;
+  }
+  .jeu:has(> .jeu-principal) > .jeu-panneau { display: grid; gap: 1rem; align-content: start; }
+  .jeu > .jeu-principal { position: sticky; top: 6rem; }
+}

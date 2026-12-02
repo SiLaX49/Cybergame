@@ -18,7 +18,7 @@ async function jouerChasse(page: Page) {
   for (const passage of ['sous 2 heures', 'il sera supprimé', 'gamebox-verif.co', 'le code reçu par SMS']) {
     await page.getByRole('button', { name: passage, exact: true }).click()
   }
-  await expect(page.getByText('Tous les pièges sont trouvés !')).toBeVisible()
+  await expect(page.getByText('Tous les pièges sont trouvés')).toBeVisible()
   await page.getByRole('button', { name: 'Terminer le mini-jeu' }).click()
 }
 

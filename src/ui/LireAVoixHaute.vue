@@ -43,5 +43,5 @@ onUnmounted(arreter)
 </template>
 
 <style scoped>
-.lire { font-size: 0.95em; }
+.lire { font-size: 0.95em; padding-inline: 0.25rem; }
 </style>

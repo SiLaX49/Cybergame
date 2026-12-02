@@ -178,6 +178,9 @@
   --rayon-btn: 14px;
   --rayon-carte: 20px;
   --duree: 120ms;
+  --duree-entree: 240ms;
+  /* Une seule courbe pour les mouvements des jeux : départ vif, arrivée douce. */
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
   --police-titres: 'Sora', 'Inter', system-ui, sans-serif;
   --police-texte: 'Inter', system-ui, sans-serif;
   --taille-base: 1.0625rem;

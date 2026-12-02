@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Search, Star, Timer } from '@lucide/vue'
+import { Star, Timer } from '@lucide/vue'
 import { computed, onUnmounted, ref } from 'vue'
 import type { ChasseConfig } from '@/content/schema'
+import ProgressionJeu, { type EtatPastille } from './ProgressionJeu.vue'
 import { useAnnonce, type ResultatMinijeu } from './useAnnonce'
 
 const props = defineProps<{ config: ChasseConfig; chrono: boolean }>()
@@ -38,9 +39,12 @@ const morceaux = computed<Morceau[]>(() => {
 const total = computed(() => props.config.pieges.length)
 const fini = computed(() => revele.value || trouves.value.length === total.value)
 const etoiles = computed(() => (leurresTouches.value.length === 0 && !revele.value ? 3 : leurresTouches.value.length <= 2 ? 2 : 1))
-const expliques = computed(() =>
-  props.config.pieges.filter((p) => trouves.value.includes(p.id) || revele.value),
+const expliques = computed(() => props.config.pieges.filter((p) => trouves.value.includes(p.id) || revele.value))
+/** Une pastille par piège, dans l’ordre où ils sont trouvés ; ceux révélés par la solution restent à revoir. */
+const etats = computed<EtatPastille[]>(() =>
+  props.config.pieges.map((_, i) => (i < trouves.value.length ? 'bon' : revele.value ? 'rate' : null)),
 )
+const initiale = computed(() => (props.config.de.match(/\p{L}/u)?.[0] ?? '#').toUpperCase())
 
 let minuteur: ReturnType<typeof setInterval> | undefined
 if (props.chrono) {
@@ -75,15 +79,13 @@ function terminer() {
 </script>
 
 <template>
-  <div class="chasse">
-    <p class="consigne">{{ config.consigne }}</p>
-    <p class="compteurs">
-      <span class="badge"><Search aria-hidden="true" class="icone-texte" /> Pièges trouvés : {{ trouves.length }} sur {{ total }}</span>
-      <span v-if="chrono && !fini" class="badge badge-aide" role="timer" aria-live="off"><Timer aria-hidden="true" class="icone-texte" /> {{ restant }} s</span>
-    </p>
-    <div class="message-chasse carte">
-      <p class="entete"><strong>{{ config.de }}</strong> <span class="appli">{{ config.appNom }}</span></p>
-      <p class="bulle">
+  <div class="jeu chasse">
+    <article class="message-chasse jeu-principal">
+      <header class="entete">
+        <span class="avatar" aria-hidden="true">{{ initiale }}</span>
+        <span class="qui"><strong>{{ config.de }}</strong><span class="appli">{{ config.appNom }} · à toi</span></span>
+      </header>
+      <p class="corps">
         <template v-for="(m, i) in morceaux" :key="i">
           <button
             v-if="m.passage"
@@ -95,41 +97,54 @@ function terminer() {
           >{{ m.texte }}</button><template v-else>{{ m.texte }}</template>
         </template>
       </p>
+    </article>
+
+    <div class="jeu-panneau">
+    <p class="jeu-consigne">{{ config.consigne }}</p>
+    <div class="jeu-statut">
+      <ProgressionJeu :etats="etats" :courant="trouves.length" :libelle="`Pièges trouvés : ${trouves.length} sur ${total}`" />
+      <span v-if="chrono && !fini" class="jeu-statut-extra" role="timer" aria-live="off"><Timer aria-hidden="true" class="icone-texte" /> {{ restant }} s</span>
     </div>
-    <p role="status" class="annonce" :class="{ 'encadre encadre-info': message }">{{ message }}</p>
-    <div v-if="fini" class="bilan encadre encadre-bon">
+
+    <p role="status" class="jeu-annonce" :class="{ 'encadre encadre-info': message }">{{ message }}</p>
+
+    <div v-if="fini" class="jeu-retour encadre encadre-bon">
       <p v-if="!revele" class="etoiles" :aria-label="`${etoiles} étoiles sur 3`">
         <Star v-for="n in 3" :key="n" aria-hidden="true" class="etoile" :class="{ pleine: n <= etoiles }" />
       </p>
-      <p><strong>{{ revele ? 'Les pièges de ce message :' : 'Tous les pièges sont trouvés !' }}</strong></p>
-      <ul>
+      <p class="jeu-retour-titre">{{ revele ? 'Les pièges de ce message' : 'Tous les pièges sont trouvés' }}</p>
+      <ul class="explications">
         <li v-for="p in expliques" :key="p.id"><strong>« {{ p.passage }} »</strong> : {{ p.explication }}</li>
       </ul>
     </div>
-    <div class="actions">
+    <div class="jeu-actions">
       <button v-if="!fini" type="button" class="btn" @click="reveler">Voir la solution</button>
       <button v-else type="button" class="btn btn-primaire" @click="terminer">Terminer le mini-jeu</button>
+    </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.consigne { color: var(--texte-doux); }
-.compteurs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.message-chasse { margin: 1rem 0; }
-.entete { margin: 0 0 0.6rem; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-.appli { color: var(--texte-doux); font-size: 0.9em; }
-.bulle { font-size: 1.1em; line-height: 1.9; margin: 0; }
+.message-chasse { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon-carte); box-shadow: var(--ombre-carte); overflow: hidden; }
+.entete { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--bord); background: var(--surface-2); }
+.avatar { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--surface); border: 1px solid var(--bord); font-weight: 600; }
+.qui { display: grid; line-height: 1.3; }
+.qui strong { font-weight: 600; }
+.appli { font-size: 0.8125rem; color: var(--texte-doux); }
+.corps { margin: 0; padding: 1.25rem; font-size: 1.0625rem; line-height: 2; }
 .passage {
-  font: inherit; color: inherit; background: none; padding: 0 0.1em; min-height: 0; cursor: pointer;
-  border: none; border-bottom: 2px dotted var(--texte-doux); border-radius: 3px;
+  font: inherit; color: inherit; background: none; padding: 0 0.125rem; min-height: 0; cursor: pointer;
+  border: none; border-bottom: 2px dotted var(--texte-doux); border-radius: 4px;
+  transition: background-color var(--duree) var(--courbe), border-color var(--duree) var(--courbe);
 }
-.passage:hover { background: var(--surface-2); }
+@media (hover: hover) { .passage:hover { background: var(--surface-2); } }
 .passage:focus-visible { outline: 3px solid var(--focus); }
-.passage.piege { background: var(--aide-fond); border-bottom: 3px solid var(--aide); font-weight: 700; }
-.passage.leurre { border-bottom-style: solid; border-bottom-color: var(--bord); color: var(--texte-doux); }
-.annonce:empty { display: none; }
-.etoiles { display: flex; gap: 0.25rem; margin: 0; }
-.etoile { width: 2rem; height: 2rem; color: var(--bord-fort); }
+/* Un piège trouvé est surligné, comme au feutre. */
+.passage.piege { background: var(--aide-fond); border-bottom: 3px solid var(--aide); font-weight: 600; }
+.passage.leurre { border-bottom: 1px solid var(--bord); color: var(--texte-doux); }
+.etoiles { display: flex; gap: 0.25rem; }
+.etoile { width: 1.75rem; height: 1.75rem; color: var(--bord-fort); }
 .etoile.pleine { color: var(--or); fill: var(--or); }
+.explications { margin: 0.25rem 0 0; padding-left: 1.25rem; }
 </style>

@@ -2,6 +2,7 @@
 import { CircleCheck, Flag, Inbox, MailOpen, Trash2, TriangleAlert, Wrench } from '@lucide/vue'
 import { computed, nextTick, onUnmounted, ref } from 'vue'
 import type { RushAction, RushConfig } from '@/content/schema'
+import ProgressionJeu, { type EtatPastille } from './ProgressionJeu.vue'
 import { useAnnonce, type ResultatMinijeu } from './useAnnonce'
 
 type Message = RushConfig['messages'][number]
@@ -30,6 +31,15 @@ const boite = computed(() =>
   props.config.messages.slice(0, arrives.value).filter((m) => !traites.value.some((t) => t.message.id === m.id)),
 )
 const fini = computed(() => traites.value.length === props.config.messages.length && !aReparer.value)
+/** Une pastille par message, dans l’ordre où ils ont été traités. */
+const etats = computed<EtatPastille[]>(() =>
+  props.config.messages.map((_, i) => {
+    const t = traites.value[i]
+    if (!t) return null
+    return t.juste ? 'bon' : t.repare ? 'repare' : 'rate'
+  }),
+)
+const initiale = (de: string) => (de.match(/\p{L}/u)?.[0] ?? '#').toUpperCase()
 
 let minuteur: ReturnType<typeof setInterval> | undefined
 function demarrer() {
@@ -59,7 +69,7 @@ function traiter(m: Message, action: RushAction) {
       // Pause pendant la réparation : on ne laisse pas la boîte déborder.
       clearInterval(minuteur)
       aReparer.value = m
-      void annoncer('Oups, ce message était un piège.')
+      void annoncer('Ce message était un piège.')
       void nextTick(() => zoneReparation.value?.focus())
     } else void annoncer(`Ce message était sans danger. ${m.explication}`)
   }
@@ -69,7 +79,7 @@ function reparer() {
   const t = traites.value.find((x) => x.message.id === aReparer.value?.id)
   if (t) t.repare = true
   reussites.value += 1
-  void annoncer(`Réparé ! ${aReparer.value?.explication ?? ''}`)
+  void annoncer(`Réparé. ${aReparer.value?.explication ?? ''}`)
   aReparer.value = null
   demarrer()
   remplir()
@@ -85,60 +95,83 @@ function remplir() {
 </script>
 
 <template>
-  <div class="rush">
-    <p class="consigne">{{ config.consigne }}</p>
-    <p class="compteurs">
-      <span class="badge"><Inbox aria-hidden="true" class="icone-texte" /> Traités : {{ traites.length }} sur {{ config.messages.length }}</span>
-      <span v-if="boite.length > 1" class="badge badge-aide">{{ boite.length }} messages en attente</span>
-    </p>
+  <div class="jeu rush">
+    <section v-if="!fini" class="boite jeu-principal" aria-label="Boîte de réception">
+      <header class="boite-entete" aria-hidden="true"><Inbox class="icone-texte" /> Boîte de réception</header>
+      <ul class="courriers">
+        <li v-for="m in boite" :key="m.id" class="courrier jeu-entre" :class="{ grise: aReparer }">
+          <span class="avatar" aria-hidden="true">{{ initiale(m.de) }}</span>
+          <div class="contenu">
+            <p class="de">{{ m.de }}</p>
+            <p class="texte">{{ m.texte }}</p>
+          </div>
+          <div class="gestes" role="group" :aria-label="`Message de ${m.de}`">
+            <button v-for="a in ACTIONS" :key="a.id" type="button" class="btn geste" :disabled="aReparer !== null" @click="traiter(m, a.id)">
+              <component :is="a.icone" aria-hidden="true" class="icone-texte" /> {{ a.libelle }}
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-    <div v-if="aReparer" ref="zoneReparation" class="reparation encadre encadre-aide" tabindex="-1">
-      <p><TriangleAlert aria-hidden="true" class="icone-texte" /> <strong>Tu as ouvert le message de {{ aReparer.de }}.</strong> Ça se répare !</p>
-      <button type="button" class="btn btn-primaire" @click="reparer">
-        <Wrench aria-hidden="true" class="icone-texte" /> Réparer : {{ aReparer.reparation }}
-      </button>
+    <div class="jeu-panneau">
+    <p class="jeu-consigne">{{ config.consigne }}</p>
+    <div class="jeu-statut">
+      <ProgressionJeu :etats="etats" :courant="traites.length" :libelle="`Traités : ${traites.length} sur ${config.messages.length}`" />
+      <span v-if="!fini && boite.length > 1" class="jeu-statut-extra"><Inbox aria-hidden="true" class="icone-texte" /> {{ boite.length }} en attente</span>
     </div>
 
-    <ul v-if="!fini" class="boite" aria-label="Boîte de réception">
-      <li v-for="m in boite" :key="m.id" class="courrier carte" :class="{ grise: aReparer }">
-        <p class="de"><strong>{{ m.de }}</strong></p>
-        <p class="texte">{{ m.texte }}</p>
-        <div class="gestes" role="group" :aria-label="`Message de ${m.de}`">
-          <button v-for="a in ACTIONS" :key="a.id" type="button" class="btn geste" :disabled="aReparer !== null" @click="traiter(m, a.id)">
-            <component :is="a.icone" aria-hidden="true" class="icone-texte" /> {{ a.libelle }}
-          </button>
-        </div>
-      </li>
-    </ul>
+    <div v-if="aReparer" ref="zoneReparation" class="jeu-retour encadre encadre-aide" tabindex="-1">
+      <p class="jeu-retour-titre"><TriangleAlert aria-hidden="true" class="icone-texte" /> Tu as ouvert le message de {{ aReparer.de }}. Ça se répare.</p>
+      <div class="jeu-actions">
+        <button type="button" class="btn btn-primaire" @click="reparer"><Wrench aria-hidden="true" class="icone-texte" /> Réparer : {{ aReparer.reparation }}</button>
+      </div>
+    </div>
 
-    <p role="status" class="annonce" :class="{ 'encadre encadre-info': annonce && !fini }">{{ fini ? '' : annonce }}</p>
+    <p role="status" class="jeu-annonce" :class="{ 'encadre encadre-info': annonce && !fini }">{{ fini ? '' : annonce }}</p>
 
-    <div v-if="fini" class="bilan">
-      <p class="encadre encadre-bon"><CircleCheck aria-hidden="true" class="icone-texte" /> <strong>Boîte vidée !</strong></p>
-      <ul class="recap">
-        <li v-for="t in traites" :key="t.message.id" class="encadre" :class="t.juste ? 'encadre-bon' : t.repare ? 'encadre-aide' : 'encadre-doux'">
-          <p><strong>{{ t.message.de }}</strong> : {{ t.juste ? 'bien traité' : t.repare ? 'ouvert, puis réparé' : 'à revoir' }}</p>
+    <template v-if="fini">
+      <div class="jeu-retour encadre encadre-bon">
+        <p class="jeu-retour-titre"><CircleCheck aria-hidden="true" class="icone-texte" /> Boîte vidée</p>
+      </div>
+      <ul class="jeu-liste">
+        <li v-for="t in traites" :key="t.message.id" class="bilan-ligne" :data-etat="t.juste ? 'bon' : t.repare ? 'repare' : 'rate'">
+          <p><strong>{{ t.message.de }}</strong> · {{ t.juste ? 'bien traité' : t.repare ? 'ouvert, puis réparé' : 'à revoir' }}</p>
           <p>{{ t.message.explication }}</p>
         </li>
       </ul>
-      <button ref="terminerEl" type="button" class="btn btn-primaire" @click="emit('termine', { reussites, erreurs })">Terminer le mini-jeu</button>
+      <div class="jeu-actions">
+        <button ref="terminerEl" type="button" class="btn btn-primaire" @click="emit('termine', { reussites, erreurs })">Terminer le mini-jeu</button>
+      </div>
+    </template>
     </div>
   </div>
 </template>
 
 <style scoped>
-.consigne { color: var(--texte-doux); }
-.compteurs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.boite, .recap { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.courrier { animation: arrivee 0.35s ease-out; }
+.boite { border: 1px solid var(--bord); border-radius: var(--rayon-carte); background: var(--surface); overflow: hidden; }
+.boite-entete {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem;
+  font-size: 0.875rem; font-weight: 600; color: var(--texte-doux); background: var(--surface-2); border-bottom: 1px solid var(--bord);
+}
+.courriers { list-style: none; margin: 0; padding: 0; }
+.courrier { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; padding: 1rem; }
+.courrier + .courrier { border-top: 1px solid var(--bord); }
 .courrier.grise { opacity: 0.6; }
-.courrier p { margin: 0.2rem 0; }
-.de { font-size: 0.95em; }
-.gestes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
-.geste { flex: 1 1 7rem; }
-.reparation { margin: 1rem 0; }
-.reparation:focus-visible { outline: 3px solid var(--focus); }
-.annonce:empty { display: none; }
-.recap p { margin: 0.2rem 0; }
-@keyframes arrivee { from { transform: translateY(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.avatar {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--bord); font-weight: 600;
+}
+.contenu { display: grid; gap: 0.25rem; min-width: 0; }
+.contenu p { margin: 0; }
+.de { font-weight: 600; }
+.texte { color: var(--texte-doux); overflow-wrap: anywhere; }
+.gestes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+/* Icône au-dessus du libellé : les trois gestes tiennent sur une ligne, même sur un petit téléphone. */
+.geste { flex-direction: column; gap: 0.25rem; min-height: 52px; padding: 0.5rem 0.25rem; font-size: 0.8125rem; box-shadow: none; }
+.bilan-ligne { padding: 0.75rem 1rem; border: 1px solid var(--bord); border-left: 4px solid var(--bord-fort); border-radius: var(--rayon); background: var(--surface); }
+.bilan-ligne[data-etat='bon'] { border-left-color: var(--bon); }
+.bilan-ligne[data-etat='repare'] { border-left-color: var(--aide); }
+.bilan-ligne p { margin: 0; }
+.bilan-ligne p + p { margin-top: 0.25rem; color: var(--texte-doux); }
 </style>

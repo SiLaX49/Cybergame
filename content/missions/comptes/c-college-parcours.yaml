@@ -280,7 +280,7 @@ etapes:
     id: rush-boite
     jeu: rush
     config:
-      consigne: 'Ta boîte de réception déborde ! Ouvre les vrais messages. Supprime ou signale les pièges.'
+      consigne: 'Ta boîte de réception déborde. Ouvre les vrais messages. Supprime ou signale les pièges.'
       messages:
         - { id: note, de: Mon Collège, texte: 'Nouvelle note en histoire-géo, à voir dans l’appli du collège.', bonne: ouvrir, explication: 'Un message de l’appli officielle du collège, sans lien bizarre.' }
         - { id: expire, de: Securite-Compte, texte: 'Ton mot de passe expire aujourd’hui ! Change-le ici : compte-verif.net', bonne: signaler, explication: 'Un mot de passe n’expire pas par un lien reçu par mail. Signale-le.', reparation: 'changer ton mot de passe depuis l’appli officielle' }

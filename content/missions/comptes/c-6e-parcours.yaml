@@ -157,7 +157,7 @@ etapes:
     id: coffre-fort
     jeu: coffre
     config:
-      consigne: 'Inès est née en 2014 et son chat s’appelle Caramel. Aide-la : assemble une phrase de passe avec les blocs, puis lance le robot. Le coffre doit tenir !'
+      consigne: 'Inès est née en 2014 et son chat s’appelle Caramel. Aide-la : assemble une phrase de passe avec les blocs, puis lance le robot. Le coffre doit tenir.'
       objectif: solide
       blocs:
         - { id: girafe, texte: girafe }

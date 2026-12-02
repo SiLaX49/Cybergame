@@ -4,7 +4,7 @@ import { choisirPersonnageSiDemande, verifierA11y } from './helpers'
 /** Chaque jeu ludique, dans la mission qui l’utilise, avec un premier geste qui affiche son retour. */
 const JEUX = [
   { mission: 'p-6e-parcours', titre: 'Téléphone jouable', geste: (p: Page) => p.getByRole('button', { name: 'colis-expres-livraison.info' }).click() },
-  { mission: 'j-6e-parcours', titre: 'Arnaque ou pas ?', geste: (p: Page) => p.locator('.boutons-swipe button').first().click() },
+  { mission: 'j-6e-parcours', titre: 'Arnaque ou pas ?', geste: (p: Page) => p.locator('.swipe .jeu-duo button').first().click() },
   { mission: 'c-6e-parcours', titre: 'Le coffre-fort', geste: (p: Page) => p.getByRole('button', { name: 'girafe', exact: true }).click() },
   { mission: 'v-6e-parcours', titre: 'Le puzzle de ton identité', geste: (p: Page) => p.getByRole('button', { name: 'Garder pour moi' }).click() },
   { mission: 'd-6e-parcours', titre: 'La loupe', geste: (p: Page) => p.getByRole('button', { name: 'La main qui salue' }).click() },
@@ -51,7 +51,7 @@ test('téléphone jouable : ouvrir un piège, puis réparer', async ({ page }) =
   await page.getByRole('button', { name: 'Ouvrir' }).click()
   await expect(page.getByText('Pas de panique : ça se répare.')).toBeVisible()
   await page.getByRole('button', { name: /^Réparer :/ }).click()
-  await expect(page.getByText('Réparé !')).toBeVisible()
+  await expect(page.getByText('Réparé.', { exact: false })).toBeVisible()
 })
 
 test('swipe : la carte se glisse au doigt', async ({ page }) => {
