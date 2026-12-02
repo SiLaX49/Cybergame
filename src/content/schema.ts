@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { NOMS_APPLIS } from '../phone/applis'
 import { verifierRoutes } from '../engine/routes'
+import { IMAGES_LOUPE, NOMS_IMAGES_LOUPE } from '../minigames/loupe-images'
 import { CODES_CRCN } from './crcn'
 
 export const TRANCHES = ['6e', '5e-3e', 'lycee'] as const
@@ -380,6 +381,217 @@ export const permissionsConfigSchema = z
     c.apps.forEach((a, i) => idsUniques(a.permissions.map((p) => p.id), ctx, ['apps', i, 'permissions'], 'permission'))
   })
 
+/** Le passage doit figurer tel quel dans le texte (comme les indices des scénarios). */
+function passagePresent<T>(texteComplet: string, passage: string, ctx: z.RefinementCtx<T>, chemin: (string | number)[]) {
+  if (!texteComplet.includes(passage)) {
+    ctx.addIssue({ code: 'custom', path: chemin, message: `passage absent du texte : « ${passage} »` })
+  }
+}
+
+/** Téléphone jouable : l’élève agit dans le téléphone (inspecter le lien, bloquer, montrer à un adulte…). */
+export const TELEPHONE_ACTIONS = ['ouvrir', 'supprimer', 'bloquer', 'signaler', 'montrer'] as const
+export type TelephoneAction = (typeof TELEPHONE_ACTIONS)[number]
+export const telephoneConfigSchema = z
+  .object({
+    consigne: texte,
+    messages: z
+      .array(
+        z.object({
+          id: slug,
+          appNom: z.enum(NOMS_APPLIS),
+          de: texte,
+          texte,
+          lien: z.object({ affiche: texte, reel: texte }).optional(),
+          piege: z.boolean(),
+          explication: texte,
+          /** Geste de réparation proposé si l’élève a ouvert un message piège. */
+          reparation: texte.optional(),
+        }),
+      )
+      .min(2)
+      .max(5),
+  })
+  .superRefine((c, ctx) => {
+    idsUniques(c.messages.map((m) => m.id), ctx, ['messages'], 'message')
+    c.messages.forEach((m, i) => {
+      if (m.lien) passagePresent(m.texte, m.lien.affiche, ctx, ['messages', i, 'lien', 'affiche'])
+      if (m.piege && !m.reparation) {
+        ctx.addIssue({ code: 'custom', path: ['messages', i, 'reparation'], message: 'un message piège doit proposer une réparation' })
+      }
+    })
+    if (!c.messages.some((m) => m.piege) || c.messages.every((m) => m.piege)) {
+      ctx.addIssue({ code: 'custom', path: ['messages'], message: 'il faut au moins un message piège et un message sans danger' })
+    }
+  })
+
+/** Chasse aux pièges : l’élève touche les passages louches d’un message ; les leurres n’ont rien de suspect. */
+export const chasseConfigSchema = z
+  .object({
+    consigne: texte,
+    appNom: z.enum(NOMS_APPLIS),
+    de: texte,
+    texte,
+    pieges: z.array(z.object({ id: slug, passage: texte, explication: texte })).min(2).max(5),
+    leurres: z.array(z.object({ id: slug, passage: texte, explication: texte })).default([]),
+  })
+  .superRefine((c, ctx) => {
+    const tous = [...c.pieges, ...c.leurres]
+    idsUniques(tous.map((p) => p.id), ctx, ['pieges'], 'passage')
+    c.pieges.forEach((p, i) => passagePresent(c.texte, p.passage, ctx, ['pieges', i, 'passage']))
+    c.leurres.forEach((p, i) => passagePresent(c.texte, p.passage, ctx, ['leurres', i, 'passage']))
+    // Deux passages ne se chevauchent pas : chacun devient un bouton distinct.
+    const plages = tous
+      .map((p) => ({ id: p.id, debut: c.texte.indexOf(p.passage), fin: c.texte.indexOf(p.passage) + p.passage.length }))
+      .filter((p) => p.debut >= 0)
+      .sort((a, b) => a.debut - b.debut)
+    for (let i = 1; i < plages.length; i++) {
+      if (plages[i]!.debut < plages[i - 1]!.fin) {
+        ctx.addIssue({ code: 'custom', path: ['pieges'], message: `les passages ${plages[i - 1]!.id} et ${plages[i]!.id} se chevauchent` })
+      }
+    }
+  })
+
+/** Swipe : des cartes d’une ligne à envoyer à gauche ou à droite, en rafale. */
+export const COTES = ['gauche', 'droite'] as const
+export const swipeConfigSchema = z
+  .object({
+    consigne: texte,
+    gauche: texte,
+    droite: texte,
+    cartes: z.array(z.object({ id: slug, texte, cote: z.enum(COTES), explication: texte })).min(4).max(12),
+  })
+  .superRefine((c, ctx) => {
+    idsUniques(c.cartes.map((x) => x.id), ctx, ['cartes'], 'carte')
+    for (const cote of COTES) {
+      if (!c.cartes.some((x) => x.cote === cote)) {
+        ctx.addIssue({ code: 'custom', path: ['cartes'], message: `il faut au moins une carte à envoyer à ${cote}` })
+      }
+    }
+  })
+
+/** Boîte aux lettres en rush : les messages arrivent, l’élève les ouvre, les supprime ou les signale. */
+export const RUSH_ACTIONS = ['ouvrir', 'supprimer', 'signaler'] as const
+export type RushAction = (typeof RUSH_ACTIONS)[number]
+export const rushConfigSchema = z
+  .object({
+    consigne: texte,
+    messages: z
+      .array(
+        z.object({
+          id: slug,
+          de: texte,
+          texte,
+          bonne: z.enum(RUSH_ACTIONS),
+          explication: texte,
+          /** Geste de réparation quand l’élève a ouvert un message qu’il ne fallait pas ouvrir. */
+          reparation: texte.optional(),
+        }),
+      )
+      .min(4)
+      .max(10),
+  })
+  .superRefine((c, ctx) => {
+    idsUniques(c.messages.map((m) => m.id), ctx, ['messages'], 'message')
+    c.messages.forEach((m, i) => {
+      if (m.bonne !== 'ouvrir' && !m.reparation) {
+        ctx.addIssue({ code: 'custom', path: ['messages', i, 'reparation'], message: 'un message à ne pas ouvrir doit proposer une réparation' })
+      }
+    })
+    if (!c.messages.some((m) => m.bonne === 'ouvrir')) {
+      ctx.addIssue({ code: 'custom', path: ['messages'], message: 'il faut au moins un message sans danger, à ouvrir' })
+    }
+  })
+
+/** Le coffre-fort : l’élève assemble une phrase de passe avec des blocs, puis un robot l’attaque. */
+export const coffreConfigSchema = z
+  .object({
+    consigne: texte,
+    objectif: z.enum(['solide', 'tres-solide']),
+    blocs: z.array(z.object({ id: slug, texte, perso: z.boolean().default(false) })).min(6).max(14),
+  })
+  .superRefine((c, ctx) => {
+    idsUniques(c.blocs.map((b) => b.id), ctx, ['blocs'], 'bloc')
+    if (c.blocs.filter((b) => !b.perso).length < 4) {
+      ctx.addIssue({ code: 'custom', path: ['blocs'], message: 'il faut au moins 4 blocs non personnels' })
+    }
+    if (!c.blocs.some((b) => b.perso)) {
+      ctx.addIssue({ code: 'custom', path: ['blocs'], message: 'il faut au moins un bloc personnel (prénom, date…) à éviter' })
+    }
+  })
+
+/** Le puzzle de ton identité : chaque publication peut donner une pièce à un inconnu. */
+export const puzzleConfigSchema = z
+  .object({
+    consigne: texte,
+    pieces: z.array(z.object({ id: slug, libelle: texte })).min(3).max(5),
+    publications: z
+      .array(z.object({ id: slug, texte, pieces: z.array(slug).default([]), explication: texte }))
+      .min(4)
+      .max(8),
+  })
+  .superRefine((c, ctx) => {
+    idsUniques(c.pieces.map((p) => p.id), ctx, ['pieces'], 'pièce')
+    idsUniques(c.publications.map((p) => p.id), ctx, ['publications'], 'publication')
+    c.publications.forEach((p, i) =>
+      p.pieces.forEach((id, j) => {
+        if (!c.pieces.some((x) => x.id === id)) {
+          ctx.addIssue({ code: 'custom', path: ['publications', i, 'pieces', j], message: `pièce inconnue : ${id}` })
+        }
+      }),
+    )
+    if (!c.publications.some((p) => p.pieces.length === 0) || !c.publications.some((p) => p.pieces.length > 0)) {
+      ctx.addIssue({ code: 'custom', path: ['publications'], message: 'il faut des publications sans risque et des publications qui donnent une pièce' })
+    }
+    c.pieces.forEach((piece, i) => {
+      if (!c.publications.some((p) => p.pieces.includes(piece.id))) {
+        ctx.addIssue({ code: 'custom', path: ['pieces', i], message: `aucune publication ne donne la pièce ${piece.id}` })
+      }
+    })
+  })
+
+/** La loupe : l’élève cherche ce qui cloche sur une image dessinée (liste `IMAGES_LOUPE`). */
+export const loupeConfigSchema = z
+  .object({
+    consigne: texte,
+    image: z.enum(NOMS_IMAGES_LOUPE),
+    /** Description complète de l’image, pour qui ne la voit pas. */
+    description: texte,
+    zones: z.array(z.object({ id: slug, anomalie: z.boolean(), explication: texte })),
+  })
+  .superRefine((c, ctx) => {
+    const attendues: readonly { id: string }[] = IMAGES_LOUPE[c.image].zones
+    const ids = c.zones.map((z) => z.id)
+    idsUniques(ids, ctx, ['zones'], 'zone')
+    for (const z of attendues) {
+      if (!ids.includes(z.id)) ctx.addIssue({ code: 'custom', path: ['zones'], message: `zone non décrite : ${z.id}` })
+    }
+    c.zones.forEach((z, i) => {
+      if (!attendues.some((a) => a.id === z.id)) {
+        ctx.addIssue({ code: 'custom', path: ['zones', i, 'id'], message: `zone inconnue pour l’image ${c.image} : ${z.id}` })
+      }
+    })
+    if (c.zones.filter((z) => z.anomalie).length < 2) {
+      ctx.addIssue({ code: 'custom', path: ['zones'], message: 'il faut au moins 2 anomalies à trouver' })
+    }
+  })
+
+/** Le cercle de confiance (thèmes sensibles) : à qui parler ? Ni chrono, ni score affiché. */
+export const cercleConfigSchema = z
+  .object({
+    consigne: texte,
+    situation: texte,
+    personnes: z
+      .array(z.object({ id: slug, nom: texte, role: texte, confiance: z.boolean(), explication: texte }))
+      .min(4)
+      .max(8),
+  })
+  .superRefine((c, ctx) => {
+    idsUniques(c.personnes.map((p) => p.id), ctx, ['personnes'], 'personne')
+    if (c.personnes.filter((p) => p.confiance).length < 2) {
+      ctx.addIssue({ code: 'custom', path: ['personnes'], message: 'il faut au moins 2 personnes de confiance' })
+    }
+  })
+
 export const minijeuSchema = z.discriminatedUnion('jeu', [
   z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('tri'), config: triConfigSchema }),
   z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('repere'), config: repereConfigSchema }),
@@ -387,6 +599,15 @@ export const minijeuSchema = z.discriminatedUnion('jeu', [
   z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('confidentialite'), config: confidentialiteConfigSchema }),
   z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('verification'), config: verificationConfigSchema }),
   z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('permissions'), config: permissionsConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('telephone'), config: telephoneConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('chasse'), config: chasseConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('swipe'), config: swipeConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('rush'), config: rushConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('coffre'), config: coffreConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('videur'), config: permissionsConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('puzzle'), config: puzzleConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('loupe'), config: loupeConfigSchema }),
+  z.object({ type: z.literal('minijeu'), id: slug, jeu: z.literal('cercle'), config: cercleConfigSchema }),
 ])
 
 export const filSchema = z
@@ -506,6 +727,14 @@ export type MotdepasseConfig = z.infer<typeof motdepasseConfigSchema>
 export type ConfidentialiteConfig = z.infer<typeof confidentialiteConfigSchema>
 export type VerificationConfig = z.infer<typeof verificationConfigSchema>
 export type PermissionsConfig = z.infer<typeof permissionsConfigSchema>
+export type TelephoneConfig = z.infer<typeof telephoneConfigSchema>
+export type ChasseConfig = z.infer<typeof chasseConfigSchema>
+export type SwipeConfig = z.infer<typeof swipeConfigSchema>
+export type RushConfig = z.infer<typeof rushConfigSchema>
+export type CoffreConfig = z.infer<typeof coffreConfigSchema>
+export type PuzzleConfig = z.infer<typeof puzzleConfigSchema>
+export type LoupeConfig = z.infer<typeof loupeConfigSchema>
+export type CercleConfig = z.infer<typeof cercleConfigSchema>
 export type Verdict = (typeof VERDICTS)[number]
 export type Minijeu = z.infer<typeof minijeuSchema>
 export type Fil = z.infer<typeof filSchema>
