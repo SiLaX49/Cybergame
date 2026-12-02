@@ -152,6 +152,23 @@ etapes:
     aRetenirSimple: 'N’achète jamais un compte. Un code de carte cadeau, c’est de l’argent.'
     recuperation: { action: demander-aide, siChoix: [paie] }
 
+  - type: minijeu
+    id: arnaque-ou-pas
+    jeu: swipe
+    config:
+      consigne: 'Glisse chaque carte du bon côté, ou utilise les boutons. Enchaîne les bonnes réponses pour faire une série.'
+      gauche: Arnaque
+      droite: 'Pas d’arnaque'
+      cartes:
+        - { id: generateur, texte: 'Générateur de Coins gratuits : entre ton pseudo et ton mot de passe', cote: gauche, explication: 'Aucun site ne crée des Coins gratuits. Il veut ton mot de passe.' }
+        - { id: boutique, texte: 'Acheter des Coins dans la boutique du jeu, avec un adulte', cote: droite, explication: 'La boutique officielle du jeu, avec l’accord d’un adulte : c’est sûr.' }
+        - { id: modo, texte: 'Un « modérateur » te demande le code reçu par SMS', cote: gauche, explication: 'Un vrai modérateur ne demande jamais ton code.' }
+        - { id: compte, texte: 'Compte niveau 80 à vendre 5 €, payé en carte cadeau', cote: gauche, explication: 'Avec une carte cadeau, impossible de récupérer ton argent.' }
+        - { id: mise-a-jour, texte: 'Mise à jour du jeu dans le magasin d’applis officiel', cote: droite, explication: 'Le magasin officiel est le bon endroit pour mettre à jour un jeu.' }
+        - { id: echange, texte: 'Un inconnu veut échanger ton skin rare en dehors du jeu', cote: gauche, explication: 'En dehors du jeu, rien ne te protège : il peut partir avec ton skin.' }
+        - { id: tournoi, texte: 'Le club du collège annonce un tournoi sur l’appli du collège', cote: droite, explication: 'Un tournoi annoncé par le collège, sur son appli officielle : c’est fiable.' }
+        - { id: double, texte: 'Envoie 10 € de Coins, on te renvoie le double', cote: gauche, explication: 'Personne ne double ton argent. C’est une arnaque très connue.' }
+
   - type: lieu
     id: acheteur
     lieu: La cuisine

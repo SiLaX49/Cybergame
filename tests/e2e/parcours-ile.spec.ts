@@ -33,7 +33,7 @@ test('un lieu : choix risqué, pourquoi, réaction, puis geste de récupération
   await page.getByRole('button', { name: 'Enregistrer' }).click()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
   // Après un piège, on reste sur la même plateforme : le choix risqué est barré.
-  await expect(page.getByText('Étape 1 sur 5')).toBeVisible()
+  await expect(page.getByText('Étape 1 sur 6')).toBeVisible()
   const barre = page.locator('[data-choix="ecrit"]')
   await expect(barre).toBeDisabled()
   // Lisible malgré tout : pas d’opacité réduite, bordure en tirets, texte barré sauf « (déjà essayé) ».
@@ -45,7 +45,7 @@ test('un lieu : choix risqué, pourquoi, réaction, puis geste de récupération
   await expect(page.locator('article.lieu h2')).toHaveAccessibleDescription('Retour au même moment : essaie un autre choix.')
   await page.locator('[data-qualite="aide"]').click()
   await page.getByRole('button', { name: 'Continuer', exact: true }).click()
-  await expect(page.getByText('Étape 2 sur 5')).toBeVisible()
+  await expect(page.getByText('Étape 2 sur 6')).toBeVisible()
   await expect(page.locator('[aria-current="step"]')).toContainText('Ta chambre')
   await expect(page.locator('article.lieu')).toBeFocused()
 })
@@ -74,7 +74,7 @@ test('un lieu complet au clavier', async ({ page, browserName }) => {
   await tabJusqua(page, 'Continuer')
   await page.keyboard.press('Enter')
   await focusConserve(page)
-  await expect(page.getByText('Étape 2 sur 5')).toBeVisible()
+  await expect(page.getByText('Étape 2 sur 6')).toBeVisible()
   await expect(page.locator('article.lieu')).toBeFocused()
 })
 

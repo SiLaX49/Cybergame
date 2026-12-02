@@ -93,6 +93,39 @@ function textesSansVersionSimple(m: Mission): [string, string][] {
           ]),
         ]),
       ]
+    if (e.jeu === 'videur')
+      return [
+        consigne,
+        ...e.config.apps.flatMap((a): [string, string][] => [
+          [`${e.id}.${a.id}.description`, a.description],
+          ...a.permissions.map((p): [string, string] => [`${e.id}.${a.id}.${p.id}.explication`, p.explication]),
+        ]),
+      ]
+    if (e.jeu === 'telephone')
+      return [
+        consigne,
+        ...e.config.messages.flatMap((m): [string, string][] => [
+          [`${e.id}.${m.id}.explication`, m.explication],
+          [`${e.id}.${m.id}.reparation`, m.reparation ?? ''],
+        ]),
+      ]
+    if (e.jeu === 'chasse')
+      return [consigne, ...[...e.config.pieges, ...e.config.leurres].map((p): [string, string] => [`${e.id}.${p.id}.explication`, p.explication])]
+    if (e.jeu === 'swipe') return [consigne, ...e.config.cartes.map((c): [string, string] => [`${e.id}.${c.id}.explication`, c.explication])]
+    if (e.jeu === 'rush')
+      return [
+        consigne,
+        ...e.config.messages.flatMap((m): [string, string][] => [
+          [`${e.id}.${m.id}.explication`, m.explication],
+          [`${e.id}.${m.id}.reparation`, m.reparation ?? ''],
+        ]),
+      ]
+    if (e.jeu === 'coffre') return [consigne]
+    if (e.jeu === 'puzzle') return [consigne, ...e.config.publications.map((p): [string, string] => [`${e.id}.${p.id}.explication`, p.explication])]
+    if (e.jeu === 'loupe')
+      return [consigne, [`${e.id}.description`, e.config.description], ...e.config.zones.map((z): [string, string] => [`${e.id}.${z.id}.explication`, z.explication])]
+    if (e.jeu === 'cercle')
+      return [consigne, [`${e.id}.situation`, e.config.situation], ...e.config.personnes.map((p): [string, string] => [`${e.id}.${p.id}.explication`, p.explication])]
     return e.config.lignes.map((l): [string, string] => [`${e.id}.${l.id}.explication`, l.explication ?? ''])
   })
 }
@@ -133,7 +166,15 @@ function textesDesFauxEcrans(m: Mission): string[] {
       const { auteur, texte, date, image } = e.config.publication
       return [auteur, texte, date ?? '', image?.description ?? '', ...e.config.actions.flatMap((a) => [a.libelle, a.resultat])]
     }
-    if (e.jeu === 'permissions') return e.config.apps.flatMap((a) => [a.nom, a.description, ...a.permissions.map((p) => p.libelle)])
+    if (e.jeu === 'permissions' || e.jeu === 'videur') return e.config.apps.flatMap((a) => [a.nom, a.description, ...a.permissions.map((p) => p.libelle)])
+    if (e.jeu === 'telephone') return e.config.messages.flatMap((m) => [m.appNom, m.de, m.texte, m.lien?.reel ?? ''])
+    if (e.jeu === 'chasse') return [e.config.appNom, e.config.de, e.config.texte]
+    if (e.jeu === 'swipe') return e.config.cartes.map((c) => c.texte)
+    if (e.jeu === 'rush') return e.config.messages.flatMap((m) => [m.de, m.texte])
+    if (e.jeu === 'coffre') return e.config.blocs.map((b) => b.texte)
+    if (e.jeu === 'puzzle') return [...e.config.pieces.map((p) => p.libelle), ...e.config.publications.map((p) => p.texte)]
+    if (e.jeu === 'loupe') return [e.config.description]
+    if (e.jeu === 'cercle') return e.config.personnes.flatMap((p) => [p.nom, p.role])
     return [e.config.titre, ...e.config.lignes.map((l) => l.texte)]
   })
 }
@@ -383,6 +424,20 @@ describe('contenu réel', () => {
       expect(atteint(niveau, e.config.objectif), niveau).toBe(true)
     },
   )
+
+  it.each(
+    missions.flatMap((m) => m.etapes.flatMap((e) => (e.type === 'minijeu' && e.jeu === 'coffre' ? [[`${m.id}.${e.id}`, e.config] as const] : []))),
+  )('%s : le coffre peut tenir avec 3 blocs non personnels', (_id, config) => {
+    const mots = config.blocs.filter((b) => !b.perso && /^\p{L}{4,}$/u.test(b.texte)).slice(0, 3)
+    expect(mots).toHaveLength(3)
+    const { niveau } = evaluerRobustesse(mots.map((b) => b.texte).join('-'), config.blocs.filter((b) => b.perso).map((b) => b.texte))
+    expect(atteint(niveau, config.objectif), niveau).toBe(true)
+  })
+
+  // Le cercle de confiance attend une mission sensible relue avant d’être utilisé.
+  it.each(['telephone', 'chasse', 'swipe', 'rush', 'coffre', 'videur', 'puzzle', 'loupe'])('le jeu « %s » est utilisé dans au moins une mission', (jeu) => {
+    expect(missions.some((m) => m.etapes.some((e) => e.type === 'minijeu' && e.jeu === jeu))).toBe(true)
+  })
 
   const THEMES_PARCOURS = ['phishing', 'jeux-achats', 'comptes', 'vie-privee', 'desinformation', 'appareils']
 

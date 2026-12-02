@@ -5,6 +5,7 @@ import { getLeviers, getMission, getTheme } from '@/content'
 import { FIL_ACTIONS } from '@/content/schema'
 import { ordreAffichage } from '@/engine/ordre'
 import { bifurcation, choixDeBifurcation, numerosLieux, routesDe, successeurs } from '@/engine/routes'
+import { IMAGES_LOUPE } from '@/minigames/loupe-images'
 import { CONSEILS, EXEMPLE_PHRASE, LIBELLES_NIVEAU } from '@/minigames/robustesse'
 import { citationUtile } from '@/mission/citation'
 import { lignesPapier } from '@/phone/papier'
@@ -162,6 +163,73 @@ const VERDICT_PAPIER = { fiable: 'Fiable', douteux: 'Douteux', faux: 'Faux' } as
             <tbody><tr v-for="p in a.permissions" :key="p.id"><td>{{ p.libelle }}</td><td>☐</td><td>☐</td></tr></tbody>
           </table>
         </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'telephone'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <table>
+            <thead><tr><th scope="col">Message</th><th scope="col">Ouvrir</th><th scope="col">Supprimer, bloquer ou signaler</th><th scope="col">Montrer à un adulte</th></tr></thead>
+            <tbody>
+              <tr v-for="m in e.config.messages" :key="m.id">
+                <td><strong>{{ m.de }}</strong> ({{ m.appNom }}) : {{ m.texte }}<template v-if="m.lien"> [le lien mène en réalité à : {{ m.lien.reel }}]</template></td>
+                <td>☐</td><td>☐</td><td>☐</td>
+              </tr>
+            </tbody>
+          </table>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'chasse'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <p>Souligne les passages louches.</p>
+          <div class="message-papier"><p><strong>{{ e.config.de }}</strong> ({{ e.config.appNom }})</p><p>{{ e.config.texte }}</p></div>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'swipe'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <table>
+            <thead><tr><th scope="col">Carte</th><th scope="col">{{ e.config.gauche }}</th><th scope="col">{{ e.config.droite }}</th></tr></thead>
+            <tbody><tr v-for="c in e.config.cartes" :key="c.id"><td>{{ c.texte }}</td><td>☐</td><td>☐</td></tr></tbody>
+          </table>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'rush'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <table>
+            <thead><tr><th scope="col">Message</th><th scope="col">Ouvrir</th><th scope="col">Supprimer</th><th scope="col">Signaler</th></tr></thead>
+            <tbody><tr v-for="m in e.config.messages" :key="m.id"><td><strong>{{ m.de }}</strong> : {{ m.texte }}</td><td>☐</td><td>☐</td><td>☐</td></tr></tbody>
+          </table>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'coffre'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <p>Blocs : {{ e.config.blocs.map((b) => b.texte).join(' · ') }}</p>
+          <p>Ta phrase de passe (3 blocs ou plus, reliés par des tirets) : ______________________________</p>
+          <ul class="cases"><li v-for="c in CONSEILS" :key="c.id">☐ {{ c.libelle }}</li></ul>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'videur'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <table v-for="a in e.config.apps" :key="a.id">
+            <caption>{{ a.nom }} : {{ a.description }}</caption>
+            <thead><tr><th scope="col">Badge demandé</th><th scope="col">Donner</th><th scope="col">Refuser</th></tr></thead>
+            <tbody><tr v-for="p in a.permissions" :key="p.id"><td>{{ p.libelle }}</td><td>☐</td><td>☐</td></tr></tbody>
+          </table>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'puzzle'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <p>Les pièces que l’inconnu cherche : {{ e.config.pieces.map((p) => p.libelle).join(', ') }}.</p>
+          <table>
+            <thead><tr><th scope="col">Publication</th><th scope="col">Publier</th><th scope="col">Garder pour moi</th></tr></thead>
+            <tbody><tr v-for="p in e.config.publications" :key="p.id"><td>{{ p.texte }}</td><td>☐</td><td>☐</td></tr></tbody>
+          </table>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'loupe'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <p><strong>{{ IMAGES_LOUPE[e.config.image].titre }}</strong> (image décrite) : {{ e.config.description }}</p>
+          <p>Coche les détails qui clochent :</p>
+          <ul class="cases"><li v-for="z in IMAGES_LOUPE[e.config.image].zones" :key="z.id">☐ {{ z.libelle }}</li></ul>
+        </template>
+        <template v-else-if="e.type === 'minijeu' && e.jeu === 'cercle'">
+          <h2>Mini-jeu {{ i + 1 }} : {{ e.config.consigne }}</h2>
+          <p>{{ e.config.situation }}</p>
+          <table>
+            <thead><tr><th scope="col">Personne</th><th scope="col">Je peux lui en parler</th><th scope="col">Pas pour ça</th></tr></thead>
+            <tbody><tr v-for="p in e.config.personnes" :key="p.id"><td>{{ p.nom }} · {{ p.role }}</td><td>☐</td><td>☐</td></tr></tbody>
+          </table>
+        </template>
         <template v-else-if="e.type === 'fil'">
           <h2>Notifications {{ i + 1 }} : {{ e.consigne }}</h2>
           <table>
@@ -251,6 +319,60 @@ const VERDICT_PAPIER = { fiable: 'Fiable', douteux: 'Douteux', faux: 'Faux' } as
                 </li>
               </template>
             </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'telephone'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul>
+              <li v-for="m in e.config.messages" :key="m.id">
+                {{ m.de }} → {{ m.piege ? 'ne pas ouvrir' : 'ouvrir (ou montrer)' }} ({{ m.explication }})<template v-if="m.reparation"> Si ouvert : {{ m.reparation }}.</template>
+              </li>
+            </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'chasse'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul><li v-for="p in e.config.pieges" :key="p.id">« {{ p.passage }} » : {{ p.explication }}</li></ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'swipe'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul>
+              <li v-for="c in e.config.cartes" :key="c.id">{{ c.texte }} → {{ c.cote === 'gauche' ? e.config.gauche : e.config.droite }} ({{ c.explication }})</li>
+            </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'rush'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul>
+              <li v-for="m in e.config.messages" :key="m.id">{{ m.de }} → {{ m.bonne === 'ouvrir' ? 'ouvrir' : 'ne pas ouvrir (supprimer ou signaler)' }} ({{ m.explication }})</li>
+            </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'coffre'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <p>Objectif : {{ LIBELLES_NIVEAU[e.config.objectif].toLowerCase() }}. Au moins 3 blocs, sans {{ e.config.blocs.filter((b) => b.perso).map((b) => b.texte).join(', ') }} (on les devine en connaissant l’élève).</p>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'videur'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul>
+              <template v-for="a in e.config.apps" :key="a.id">
+                <li v-for="p in a.permissions" :key="p.id">{{ a.nom }} · {{ p.libelle }} → {{ p.necessaire ? 'Donner' : 'Refuser' }} ({{ p.explication }})</li>
+              </template>
+            </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'puzzle'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul>
+              <li v-for="p in e.config.publications" :key="p.id">{{ p.texte }} → {{ p.pieces.length ? 'garder pour soi' : 'peut être publiée' }} ({{ p.explication }})</li>
+            </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'loupe'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul>
+              <li v-for="z in e.config.zones.filter((x) => x.anomalie)" :key="z.id">
+                {{ IMAGES_LOUPE[e.config.image].zones.find((x) => x.id === z.id)?.libelle }} : {{ z.explication }}
+              </li>
+            </ul>
+          </template>
+          <template v-else-if="e.type === 'minijeu' && e.jeu === 'cercle'">
+            <h3>Mini-jeu {{ i + 1 }}</h3>
+            <ul><li v-for="p in e.config.personnes" :key="p.id">{{ p.nom }} → {{ p.confiance ? 'oui' : 'pas pour ça' }} ({{ p.explication }})</li></ul>
           </template>
           <template v-else-if="e.type === 'fil'">
             <h3>Notifications {{ i + 1 }}</h3>

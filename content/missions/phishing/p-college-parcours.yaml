@@ -124,7 +124,7 @@ etapes:
     id: groupe-classe
     lieu: Le parc
     decor: parc
-    suite: tournoi
+    suite: chasse-mail
     guide: 'Après les cours, au parc, tu viens de signaler le faux compte zelie.nova.officiel. Dans le groupe « 3eA 🔥 », Enzo écrit : « Moi aussi j’ai gagné un casque 😎 Je paie les frais ce soir, ça a l’air réglo. » Deux autres répondent « moi aussi ! ». Tu sais que c’est faux, mais Enzo est populaire, et le contredire devant toute la classe peut le vexer.'
     question: Le groupe s’emballe. Que fais-tu ?
     choix:
@@ -189,7 +189,7 @@ etapes:
     id: bus-preuves
     lieu: Le bus
     decor: bus
-    suite: tournoi
+    suite: chasse-mail
     guide: 'Le lendemain matin, dans le bus, ta carte est bloquée et tes parents ont contesté l’achat avec la banque. Dans le groupe « 3eA 🔥 », Enzo écrit : « Le compte de Zélie m’a écrit aussi, je paie les frais ce soir 😎 » Tu as encore la conversation avec le faux compte zelie.nova.officiel, et tu as un peu honte d’en parler.'
     question: Le bus arrive au collège dans dix minutes. Que fais-tu ?
     choix:
@@ -281,6 +281,24 @@ etapes:
         parade: 'Aider un ami, c’est aussi lui dire franchement qu’il faut agir vite. Propose-lui d’aller voir un adulte avec toi.'
     aRetenir: 'Si quelqu’un a payé sur un faux site, il faut faire bloquer la carte tout de suite (faire opposition), même pour un petit achat inconnu, puis contester les achats auprès de la banque. Se faire avoir n’est pas une faute : on ne punit pas quelqu’un qui demande de l’aide.'
     recuperation: { action: demander-aide, siChoix: [attendre] }
+
+  - type: minijeu
+    id: chasse-mail
+    jeu: chasse
+    config:
+      consigne: 'Ce mail a l’air officiel. Touche les passages qui trahissent le piège. Attention : certains passages sont normaux.'
+      appNom: Mail
+      de: Service Sécurité GameBox
+      texte: 'Bonjour, une connexion inconnue a été détectée sur ton compte. Sans réponse de ta part sous 2 heures, il sera supprimé. Confirme ton identité ici : gamebox-verif.co, puis indique le code reçu par SMS. L’équipe GameBox'
+      pieges:
+        - { id: urgence, passage: sous 2 heures, explication: 'On te presse pour que tu agisses sans réfléchir.' }
+        - { id: menace, passage: il sera supprimé, explication: 'La menace fait peur : c’est un levier classique des arnaques.' }
+        - { id: lien, passage: gamebox-verif.co, explication: 'Ce n’est pas l’adresse officielle du jeu. Ouvre toi-même l’appli pour vérifier.' }
+        - { id: code, passage: le code reçu par SMS, explication: 'Personne ne doit te demander ce code, pas même le support.' }
+      leurres:
+        - { id: bonjour, passage: Bonjour, explication: 'Une formule de politesse : les vrais et les faux mails en ont.' }
+        - { id: connexion, passage: une connexion inconnue a été détectée, explication: 'Les vraies alertes disent aussi ça. Ce n’est pas ce qui trahit le piège.' }
+        - { id: signature, passage: L’équipe GameBox, explication: 'Une signature ne prouve rien, mais elle n’est pas louche en soi.' }
 
   - type: lieu
     id: tournoi

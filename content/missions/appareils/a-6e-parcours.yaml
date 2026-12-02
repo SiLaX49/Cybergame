@@ -152,6 +152,33 @@ etapes:
     aRetenirSimple: 'Installe seulement depuis le magasin d’applis officiel.'
     recuperation: { action: changer-mdp, siChoix: [installe] }
 
+  - type: minijeu
+    id: videur
+    jeu: videur
+    config:
+      consigne: 'Tu es le videur de ton téléphone. Chaque appli demande des badges pour entrer : donne seulement ceux dont elle a vraiment besoin.'
+      apps:
+        - id: lampe
+          nom: Lumi Lampe
+          description: Une lampe torche.
+          permissions:
+            - { id: flash, libelle: Flash, necessaire: true, explication: 'Une lampe a besoin du flash pour éclairer.' }
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Une lampe n’a rien à faire de tes contacts.' }
+            - { id: position, libelle: Position, necessaire: false, explication: 'Pour éclairer, pas besoin de savoir où tu es.' }
+        - id: dessin
+          nom: Croquis Pro
+          description: Une appli pour dessiner et garder tes dessins.
+          permissions:
+            - { id: fichiers, libelle: Photos et fichiers, necessaire: true, explication: 'Pour enregistrer tes dessins, elle a besoin de tes fichiers.' }
+            - { id: micro, libelle: Micro, necessaire: false, explication: 'Dessiner ne demande pas d’écouter ce qui se dit autour de toi.' }
+        - id: velo
+          nom: Rando Vélo
+          description: Un GPS pour suivre tes balades à vélo.
+          permissions:
+            - { id: position, libelle: Position, necessaire: true, explication: 'Un GPS a besoin de ta position pour te guider.' }
+            - { id: camera, libelle: Caméra, necessaire: false, explication: 'Pour te guider, pas besoin de la caméra.' }
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Tes contacts ne servent à rien pour une balade.' }
+
   - type: lieu
     id: cle-usb
     lieu: Le CDI

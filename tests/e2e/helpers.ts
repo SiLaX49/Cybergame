@@ -35,7 +35,18 @@ export async function jouerMission(page: Page) {
   for (let i = 0; i < 300; i++) {
     if (await fin.isVisible()) return
     await personnageSiAffiche(page)
-    const suivant = page.getByRole('button', { name: /^(Suivant|Terminer le mini-jeu|Appli suivante)$/ })
+    const suivant = page.getByRole('button', {
+      name: /^(Suivant|Terminer le mini-jeu|Appli suivante|Message suivant|Client suivant|Publication suivante|Voir le bilan)$/,
+    })
+    // Jeux ludiques : un geste sûr à chaque fois (montrer à un adulte, garder pour soi…), ou le premier bouton.
+    const montrer = page.getByRole('button', { name: 'Montrer à un adulte' })
+    const swipe = page.locator('.swipe .jeu-duo button').first()
+    const courrier = page.locator('.courrier .geste:not([disabled])').nth(1)
+    const reparer = page.getByRole('button', { name: /^Réparer :/ })
+    const badge = page.locator('.demande .choix button').first()
+    const garder = page.getByRole('button', { name: 'Garder pour moi' })
+    const lancerRobot = page.getByRole('button', { name: 'Lancer le robot' })
+    const motsDuCoffre = page.locator('.bloc').filter({ hasText: /^\s*\p{Ll}{4,}\s*$/u })
     const validerClasse = page.getByRole('button', { name: 'Valider le choix de la classe' })
     const aide = page.locator('[data-qualite="aide"]')
     const continuer = page.getByRole('button', { name: 'Continuer', exact: true })
@@ -57,7 +68,16 @@ export async function jouerMission(page: Page) {
     const envoyer = page.getByRole('button', { name: 'Envoyer', exact: true })
 
     if (await notification.isVisible()) await notification.click()
-    else if (await suivant.isVisible()) await suivant.click()
+    else if ((await montrer.isVisible()) && (await montrer.isEnabled())) await montrer.click()
+    else if (await reparer.isVisible()) await reparer.click()
+    else if (await swipe.isVisible()) await swipe.click()
+    else if (await courrier.isVisible()) await courrier.click()
+    else if (await badge.isVisible()) await badge.click()
+    else if (await garder.isVisible()) await garder.click()
+    else if (await lancerRobot.isVisible()) {
+      for (let n = 0; n < 3; n++) await motsDuCoffre.nth(n).click()
+      await lancerRobot.click()
+    } else if (await suivant.isVisible()) await suivant.click()
     else if ((await validerClasse.isVisible()) && (await validerClasse.isEnabled())) await validerClasse.click()
     else if (await aide.isVisible()) await aide.click()
     else if (await page.locator('[data-levier="autre"]').isVisible()) await page.locator('[data-levier="autre"]').click()

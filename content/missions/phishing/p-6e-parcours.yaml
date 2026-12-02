@@ -153,6 +153,41 @@ etapes:
     aRetenirSimple: 'On ne donne jamais son mot de passe par mail. Ouvre toi-même l’appli.'
     recuperation: { action: changer-mdp, siChoix: [confirme] }
 
+  - type: minijeu
+    id: telephone-jouable
+    jeu: telephone
+    config:
+      consigne: 'Ton téléphone reçoit quatre messages. Touche les liens pour voir où ils mènent vraiment, puis choisis quoi faire.'
+      messages:
+        - id: rappel-colis
+          appNom: Messages
+          de: '+33 6 39 98 41 07'
+          texte: 'Colis Express : dernier rappel ! Paie 2,49 € ici : colis-expres-livraison.info'
+          lien: { affiche: colis-expres-livraison.info, reel: colis-expres-livraison.info/carte-bancaire }
+          piege: true
+          explication: 'Un transporteur ne fait jamais payer par SMS. Le lien mène à une page qui demande une carte bancaire.'
+          reparation: 'prévenir un adulte pour faire bloquer la carte'
+        - id: maman
+          appNom: Messages
+          de: Maman
+          texte: 'Je finis à 18 h. Les pâtes sont dans le placard !'
+          piege: false
+          explication: 'C’est un vrai message de ta mère, sans lien ni demande bizarre. Tu peux l’ouvrir.'
+        - id: coins
+          appNom: GameBox Chat
+          de: GameBox_Cadeaux
+          texte: 'Tu as gagné 5 000 Coins ! Récupère-les vite : gamebox-coins.xyz'
+          lien: { affiche: gamebox-coins.xyz, reel: gamebox-coins.xyz/connexion }
+          piege: true
+          explication: 'Un cadeau surprise qui demande de se connecter par un lien : il sert à voler ton mot de passe.'
+          reparation: 'changer ton mot de passe avec un adulte'
+        - id: sortie
+          appNom: Mon Collège
+          de: Vie scolaire
+          texte: 'Rappel : sortie au musée jeudi. Pense à ton pique-nique.'
+          piege: false
+          explication: 'Un message de l’appli officielle du collège, sans lien ni argent demandé.'
+
   - type: lieu
     id: alerte-virus
     lieu: Le bus

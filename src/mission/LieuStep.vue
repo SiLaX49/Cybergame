@@ -7,6 +7,7 @@ import type { ContexteSensible } from '@/recovery/textes'
 import type { Mode } from '@/store/progress'
 import { focusAuChangement, focusAuMontage } from '@/ui/focus'
 import Hulotte from '@/ui/Hulotte.vue'
+import LireAVoixHaute from '@/ui/LireAVoixHaute.vue'
 import { useTexte } from '@/ui/useTexte'
 import ChoixList from './ChoixList.vue'
 import DecorScene from './DecorScene.vue'
@@ -55,7 +56,10 @@ focusAuChangement(() => props.phase, titre)
       <div class="lieu-panneau">
         <div class="recit carte">
           <Hulotte :expression="phase === 'situation' ? 'reflechit' : 'encourage'" :taille="56" class="recit-icone" />
-          <p>{{ t(lieu.guide, lieu.guideSimple) }}</p>
+          <div class="recit-texte">
+            <p>{{ t(lieu.guide, lieu.guideSimple) }}</p>
+            <LireAVoixHaute v-if="phase === 'situation'" :texte="`${t(lieu.guide, lieu.guideSimple)} ${lieu.question}`" />
+          </div>
         </div>
         <h2 ref="titre" tabindex="-1" :aria-describedby="retour ? idRester : undefined">
           {{ phase === 'situation' ? lieu.question : TITRES[phase] }}
@@ -115,6 +119,7 @@ focusAuChangement(() => props.phase, titre)
 .lieu-panneau > h2 { margin-top: 1.25rem; }
 .lieu-decor figcaption { margin-top: 0.4rem; font-weight: 700; font-size: 1.1em; }
 .recit { display: flex; gap: 0.75rem; align-items: flex-start; padding: 1rem; background: var(--surface-2); box-shadow: none; border-radius: 16px 16px 16px 4px; }
-.recit p { margin: 0; align-self: center; }
+.recit-texte { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; align-self: center; }
+.recit p { margin: 0; }
 .recit-icone { flex: none; }
 </style>

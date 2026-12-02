@@ -153,6 +153,23 @@ etapes:
     aRetenirSimple: 'Après une fuite, change ton mot de passe partout. La boîte mail d’abord.'
     recuperation: { action: changer-mdp, siChoix: [pixelia-seul] }
 
+  - type: minijeu
+    id: coffre-fort
+    jeu: coffre
+    config:
+      consigne: 'Inès est née en 2014 et son chat s’appelle Caramel. Aide-la : assemble une phrase de passe avec les blocs, puis lance le robot. Le coffre doit tenir.'
+      objectif: solide
+      blocs:
+        - { id: girafe, texte: girafe }
+        - { id: ines, texte: Inès, perso: true }
+        - { id: violette, texte: violette }
+        - { id: suite, texte: '1234' }
+        - { id: guitare, texte: guitare }
+        - { id: caramel, texte: Caramel, perso: true }
+        - { id: nuage, texte: nuage }
+        - { id: annee, texte: '2014', perso: true }
+        - { id: banane, texte: banane }
+
   - type: lieu
     id: tablette
     lieu: La gare
