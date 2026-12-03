@@ -71,8 +71,8 @@ function validerClasse() {
 .choix-scene { display: grid; gap: 0.75rem; margin-block: 1rem; }
 .gestes { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
 .geste {
-  position: relative; display: grid; justify-items: center; align-content: start; gap: 0.5rem;
-  min-height: 7.5rem; padding: 1.25rem 0.75rem 1rem; text-align: center;
+  position: relative; display: grid; justify-items: center; gap: 0.5rem;
+  min-height: 6.5rem; padding: 1.25rem 0.75rem 1rem; text-align: center; align-content: center;
   font: inherit; color: var(--texte); background: var(--surface);
   border: 1px solid var(--bord-fort); border-radius: var(--rayon-carte); box-shadow: var(--ombre-legere); cursor: pointer;
   transition: background-color var(--duree) var(--courbe), border-color var(--duree) var(--courbe), transform var(--duree) var(--courbe);

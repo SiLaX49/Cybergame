@@ -7,11 +7,14 @@ import type { Mode } from '@/store/progress'
 
 /** Choix d’un scénario ou d’un lieu : seuls l’identifiant, le texte et la qualité servent ici. */
 const props = withDefaults(
-  defineProps<{ choix: { id: string; texte: string; qualite: Qualite }[]; graine: string; mode: Mode; essayes?: string[] }>(),
+  defineProps<{ choix: { id: string; texte: string; court?: string; qualite: Qualite }[]; graine: string; mode: Mode; essayes?: string[] }>(),
   { essayes: () => [] },
 )
 const emit = defineEmits<{ choisir: [choixId: string] }>()
 const selection = ref<string | null>(null)
+/** Le bouton affiche l’action courte ; « Lire les réponses en entier » rend les phrases complètes. */
+const enEntier = ref(false)
+const aDesCourts = computed(() => props.choix.some((c) => c.court))
 const choixAffiches = computed(() => ordreAffichage(props.choix, props.graine))
 
 function cliquer(id: string) {
@@ -41,10 +44,13 @@ function validerClasse() {
           :aria-pressed="mode === 'classe' ? selection === c.id : undefined"
           @click="cliquer(c.id)"
         >
-          {{ c.texte }}<span v-if="essayes.includes(c.id)" class="deja"> (déjà essayé)</span>
+          {{ enEntier || !c.court ? c.texte : c.court }}<span v-if="essayes.includes(c.id)" class="deja"> (déjà essayé)</span>
         </button>
       </li>
     </ol>
+    <button v-if="aDesCourts" type="button" class="btn btn-discret lire-entier" :aria-pressed="enEntier" @click="enEntier = !enEntier">
+      {{ enEntier ? 'Masquer les phrases' : 'Lire les réponses en entier' }}
+    </button>
     <button v-if="mode === 'classe'" type="button" class="btn btn-primaire" :disabled="!selection" @click="validerClasse">
       Valider le choix de la classe
     </button>
@@ -58,4 +64,5 @@ function validerClasse() {
 .choix-btn.essaye { --btn-fond: var(--surface-2); --btn-texte: var(--texte-doux); text-decoration: line-through; border-style: dashed; }
 .deja { text-decoration: none; display: inline-block; font-weight: 400; font-style: italic; }
 .consigne-mode { font-weight: 700; margin: 0; }
+.lire-entier { justify-self: start; padding-inline: 0.25rem; }
 </style>

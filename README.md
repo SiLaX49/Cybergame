@@ -152,6 +152,11 @@ citations « … » d’un `truc` doivent figurer dans le récit. Un décor diff
 
 Exemple de référence : `content/missions/comptes/c-6e-parcours.yaml`.
 
+Chaque choix de lieu a un `court` (6e et 5e – 3e, testé) : l’action seule, 8 mots au plus, sans point final, affichée
+sur le bouton. La phrase entière (`texte`) reste dans la fiche, le Plan B et derrière « Lire les réponses en entier ».
+Dans un scénario, le choix s’affiche comme un geste (icône et verbe du `geste`, liste `LIBELLES_GESTES` dans
+`src/phone/gestes.ts`), avec la bulle `reponse` pour « Répondre » et le `texte` seulement si deux choix ont le même geste.
+
 Règle de progression : l’élève n’avance d’une plateforme que sur un choix `bon` ou `aide`. Après un piège, il voit
 le pourquoi, la réaction et le geste de récupération éventuel, puis il reste sur le même lieu et réessaie, le choix
 risqué déjà essayé étant barré. Au premier parcours, l’élève choisit son personnage (conservé ensuite, modifiable dans

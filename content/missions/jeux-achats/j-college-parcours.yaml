@@ -21,14 +21,17 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: ecrit
+        court: 'J’écris à Vexo pour réserver'
         texte: 'J’écris à Vexo en privé pour réserver un des trois Dragons.'
         qualite: risque
         reaction: 'Vexo répond en dix secondes : « Envoie la photo du code, je te donne le Dragon juste après. » Tu l’envoies. Le Dragon n’arrive jamais, et les 15 € de la carte sont dépensés dans la minute. Ces offres « limitées » pressent tout le monde. Parles-en vite à un adulte : avec le ticket de caisse, il peut contacter le service client de la carte.'
       - id: passe
+        court: 'Je laisse passer'
         texte: 'Un skin rare à moitié prix, ça cache quelque chose : je laisse passer.'
         qualite: bon
         reaction: 'Un code de carte cadeau, c’est comme de l’argent liquide : une fois envoyé, il ne revient pas. Et un objet rare bradé à des inconnus, c’est presque toujours un appât.'
       - id: aide
+        court: 'Je demande à mon cousin'
         texte: 'Je demande de l’aide à mon cousin, qui joue à GameBox depuis des années.'
         qualite: aide
         reaction: 'Ton cousin lève les yeux au ciel : « Moitié prix, en carte cadeau, en privé ? C’est l’arnaque classique. » Il te montre les alertes épinglées par les modérateurs du serveur.'
@@ -53,18 +56,21 @@ etapes:
     question: Garant_Trade t’attend pour l’échange. Que fais-tu ?
     choix:
       - id: donne
+        court: 'Je donne mon Néon à Garant_Trade'
         texte: 'Je donne mon Néon à Garant_Trade : avec 2 300 échanges, il est sérieux.'
         qualite: risque
         suite: neon-perdu
         route: je donne mon Néon
         reaction: 'Garant_Trade reçoit ton Néon… puis plus rien. Nyx_Trader et lui quittent le serveur : c’étaient deux comptes du même arnaqueur. Le badge « Trusted », il l’avait écrit lui-même dans son pseudo. Cette arnaque piège même des joueurs expérimentés. Tu peux encore les signaler aux modérateurs et au support du jeu.'
       - id: bloque
+        court: 'Je bloque et je signale les deux'
         texte: 'Je bloque Nyx_Trader et Garant_Trade, puis je les signale aux modérateurs.'
         qualite: bon
         suite: recup-ilyes
         route: je bloque et je signale
         reaction: 'Un modérateur te répond : « Le serveur n’a aucun intermédiaire officiel. Merci, on les bannit. » Il épingle une alerte pour les autres joueurs.'
       - id: aide
+        court: 'Je demande à mes parents'
         texte: 'Je demande de l’aide à mes parents avant de répondre quoi que ce soit.'
         qualite: aide
         suite: preuves
@@ -90,14 +96,17 @@ etapes:
     question: Ilyes compte sur toi. Que fais-tu ?
     choix:
       - id: prete
+        court: 'Je prête les 10 € à Ilyes'
         texte: 'Je lui prête les 10 € : c’est mon pote, il veut juste récupérer son skin.'
         qualite: risque
         reaction: 'Ilyes envoie le code à Recup_Pro, qui réclame ensuite « 30 € de frais de déblocage ». Le skin ne revient jamais : Recup_Pro est un arnaqueur de plus. Vouloir aider un ami, c’est normal, et l’arnaque compte là-dessus. Parlez-en vite à un adulte : avec le ticket, il peut contacter le service client de la carte.'
       - id: aide-signaler
+        court: 'J’aide Ilyes à bloquer et signaler'
         texte: 'Je l’aide à bloquer Recup_Pro et à signaler le vol au support du jeu.'
         qualite: bon
         reaction: 'Vous signalez Recup_Pro aux modérateurs, puis vous écrivez au support officiel depuis l’appli du jeu. Le support ne rend pas toujours un objet perdu dans une arnaque, mais il peut bloquer les comptes des arnaqueurs, et lui ne demande jamais d’argent.'
       - id: aide
+        court: 'Je demande aux parents d’Ilyes'
         texte: 'Je demande de l’aide aux parents d’Ilyes avec lui, ce soir, avant tout achat.'
         qualite: aide
         reaction: 'Le père d’Ilyes lit les messages : « Ceux qui promettent de récupérer contre de l’argent sont souvent les arnaqueurs eux-mêmes. » Il signale le compte avec vous et écrit au support du jeu.'
@@ -123,14 +132,17 @@ etapes:
     question: Ton père est dans la pièce à côté. Que fais-tu ?
     choix:
       - id: paie
+        court: 'Je paie avec la carte enregistrée'
         texte: 'Je paie avec la carte enregistrée : je rendrai les 9,99 € à papa ce soir.'
         qualite: risque
         reaction: 'Le Dragon n’arrive jamais. Le site a gardé les numéros de la carte, et deux jours plus tard, ton père découvre 240 € d’achats inconnus. Un petit prix et un seul clic : c’est ce qui rend ce piège efficace. Préviens ton père tout de suite, c’est lui qui fait opposition auprès de sa banque. Toi, bloque ce nouveau compte.'
       - id: rebloque
+        court: 'Je bloque et je signale ce compte'
         texte: 'Je reconnais Nyx : je bloque aussi ce nouveau compte et je le signale.'
         qualite: bon
         reaction: 'Les modérateurs bannissent Nyx_Shop. Tu préviens les joueurs du serveur : « Nyx revient avec de nouveaux comptes, ne payez rien. » Le site ne verra jamais la carte de ton père.'
       - id: aide
+        court: 'Je montre le message à mon père'
         texte: 'Je demande de l’aide à mon père et je lui montre le message avant tout.'
         qualite: aide
         reaction: 'Ton père regarde l’adresse : « Ce n’est pas la boutique du jeu. » Il retire sa carte enregistrée du navigateur, et vous signalez le compte ensemble.'
@@ -155,14 +167,17 @@ etapes:
     question: Par quoi commences-tu ?
     choix:
       - id: efface
+        court: 'J’efface la conversation'
         texte: 'J’efface la conversation : je ne veux plus repenser à ce skin.'
         qualite: risque
         reaction: 'La conversation disparaît, et avec elle les pseudos et les messages. Sans preuve, les modérateurs ont du mal à agir, et les deux comptes recommencent le soir même avec d’autres joueurs. Avoir envie d’oublier, c’est normal. Il reste peut-être des messages dans le salon public du serveur : fais-en des captures.'
       - id: signale
+        court: 'Je capture et je signale'
         texte: 'Je fais des captures, puis je signale les deux comptes aux modérateurs et au support du jeu.'
         qualite: bon
         reaction: 'Les captures gardent les pseudos et les messages. Un modérateur bannit les deux comptes et épingle une alerte pour les autres joueurs. Tu écris aussi au support officiel depuis l’appli du jeu. Il ne rend pas toujours un objet perdu dans une arnaque, mais il peut bloquer les comptes des arnaqueurs.'
       - id: aide
+        court: 'Je demande à mon grand frère'
         texte: 'Je demande de l’aide à mon grand frère, qui joue à ce jeu depuis des années.'
         qualite: aide
         reaction: 'Ton frère ne se moque pas : « Ce coup de l’intermédiaire a piégé plein de monde. » Vous faites ensemble des captures, puis vous signalez les deux comptes aux modérateurs et au support du jeu, depuis son appli officielle.'
@@ -188,14 +203,17 @@ etapes:
     question: Recup_Pro attend ta réponse. Que fais-tu ?
     choix:
       - id: paie
+        court: 'J’envoie un code de carte cadeau'
         texte: 'J’achète une carte cadeau avec mon argent de poche et j’envoie le code à Recup_Pro.'
         qualite: risque
         reaction: 'Recup_Pro réclame ensuite « 30 € de frais de déblocage ». Le Néon ne revient jamais : c’est une deuxième arnaque, qui vise justement ceux qui viennent de perdre quelque chose. Vouloir récupérer son skin, c’est normal. Parles-en vite à un parent : avec le ticket, il peut contacter le service client de la carte.'
       - id: bloque
+        court: 'Je bloque et je signale Recup_Pro'
         texte: 'Le support officiel ne fait jamais payer : je bloque et je signale Recup_Pro.'
         qualite: bon
         reaction: 'Bien vu. Personne ne récupère un objet volé contre des frais. Les modérateurs bannissent Recup_Pro à son tour. Ton signalement au support du jeu suit son cours, sans rien payer.'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: 'Je demande de l’aide à ma mère avant de répondre quoi que ce soit.'
         qualite: aide
         reaction: 'Ta mère met le film en pause et lit le message : « Ceux qui promettent de récupérer contre de l’argent sont souvent les arnaqueurs eux-mêmes. » Vous bloquez et signalez Recup_Pro ensemble. Elle ajoute : « Tu as bien fait de m’en parler. »'
@@ -220,14 +238,17 @@ etapes:
     question: Ta mère te demande ce que tu proposes. Que fais-tu ?
     choix:
       - id: repond
+        court: 'Je réponds à Nyx'
         texte: 'Je réponds à Nyx que je ne suis pas un arnaqueur et qu’il me laisse tranquille.'
         qualite: risque
         reaction: 'Nyx répond aussitôt : « Prouve-le : fais l’échange maintenant. » Plus tu te justifies, plus il insiste. Avoir peur pour son compte, c’est normal : il comptait là-dessus. Bloque-le et signale-le, avec ta mère.'
       - id: captures
+        court: 'Je capture, je bloque, je signale'
         texte: 'Avec ma mère, on fait des captures, puis on bloque et on signale les deux comptes.'
         qualite: bon
         reaction: 'Les captures gardent les pseudos et les messages. Ta mère t’explique : « Si tu avais donné ma carte, j’aurais appelé la banque tout de suite pour faire opposition. Là, pas besoin. »'
       - id: aide
+        court: 'Je demande à mon père'
         texte: 'Je demande de l’aide à mon père pour savoir si mon compte risque vraiment quelque chose.'
         qualite: aide
         reaction: 'Ton père lit les règles du jeu avec toi : un signalement est examiné avant toute sanction, et des captures montreront qui a menacé qui. Vous signalez les deux comptes aux modérateurs du serveur.'
@@ -252,14 +273,17 @@ etapes:
     question: La carte est dans ta main. Que fais-tu du code ?
     choix:
       - id: envoie
+        court: 'J’envoie la photo du code'
         texte: 'J’envoie la photo du code : le Dragon et un bonus pour 15 €, c’est une affaire.'
         qualite: risque
         reaction: 'Le code est dépensé dans la minute, et Nyx_Shop disparaît. Ton père garde son calme : avec le ticket, il appelle le service client de la carte pour tenter de bloquer le code, et vous signalez le compte. Ces « bonus » font craquer beaucoup de joueurs.'
       - id: boutique
+        court: 'J’entre le code dans la boutique'
         texte: 'Ce code, c’est l’argent de la carte : je l’entre moi-même dans la boutique.'
         qualite: bon
         reaction: 'Les 15 € s’ajoutent à ton compte GameBox. Le Dragon coûte 30 € en boutique : tu continues d’économiser, mais personne ne peut te prendre cet argent.'
       - id: aide
+        court: 'Je montre le message à mon père'
         texte: 'Je demande de l’aide à mon père et je lui montre ce message tout de suite.'
         qualite: aide
         reaction: 'Ton père lit le message, puis te montre l’affiche du présentoir : « Ne communiquez jamais le code d’une carte cadeau. » Il ajoute : « Le code, c’est l’argent de la carte. » Vous bloquez Nyx_Shop ensemble.'
@@ -283,14 +307,17 @@ etapes:
     question: Quelle règle mets-tu en premier sur l’affiche ?
     choix:
       - id: intermediaire-sur
+        court: 'Un intermédiaire avec beaucoup d’échanges'
         texte: 'Je reprends l’idée de Sami : un intermédiaire avec beaucoup d’échanges.'
         qualite: risque
         reaction: 'L’affiche est collée. Une semaine plus tard, un élève de 6e fait confiance à un « intermédiaire » aux 5 000 échanges… écrits par l’arnaqueur lui-même. Un chiffre affiché ne prouve rien. Vous pouvez encore corriger l’affiche.'
       - id: outil-jeu
+        court: 'Échanges dans l’outil du jeu'
         texte: 'J’écris : échanges dans l’outil du jeu, jamais de code ni de carte.'
         qualite: bon
         reaction: 'La documentaliste écrit la règle en gros. En dessous, vous ajoutez : « Un doute ? On bloque, on signale, on en parle. »'
       - id: aide
+        court: 'Je demande à la documentaliste'
         texte: 'Je demande de l’aide à la documentaliste pour lire les conseils de cybermalveillance.gouv.fr.'
         qualite: aide
         reaction: 'Sur cybermalveillance.gouv.fr, vous lisez les conseils contre les arnaques en ligne. Vous en tirez trois règles pour l’affiche, et la documentaliste les imprime.'

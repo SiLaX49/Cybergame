@@ -21,14 +21,17 @@ etapes:
     question: Ton ami Malik, en 4e A, ne l’a pas encore reçu. Que fais-tu ?
     choix:
       - id: transfere
+        court: 'Je transfère le vocal à Malik'
         texte: 'Malik doit le savoir avant demain : je lui transfère le vocal.'
         qualite: risque
         reaction: 'Malik le fait suivre à toute la 4e A, et des parents commencent à s’inquiéter. Pourtant, personne ne sait qui parle dans ce vocal, et le collège n’a rien annoncé. Beaucoup d’élèves auraient transféré : la voix avait l’air si sûre d’elle. Tu peux encore prévenir Malik que rien n’est confirmé.'
       - id: source
+        court: 'Je cherche si le collège en parle'
         texte: 'Personne ne sait qui parle : je cherche d’abord si le collège a annoncé quelque chose.'
         qualite: bon
         reaction: 'Bonne idée. « Transféré plusieurs fois » : le vocal a voyagé de groupe en groupe, et personne ne sait qui parle. Sur l’ENT, aucun message du collège. Tu ne relaies rien pour l’instant.'
       - id: aide
+        court: 'Je demande à mes parents'
         texte: 'Je demande de l’aide à mes parents pour savoir s’ils ont reçu un message du collège.'
         qualite: aide
         reaction: 'Ton père ouvre l’ENT et ses messages : le collège n’a rien envoyé aux familles. « Une vraie annulation, on la recevrait du collège, pas d’une voix inconnue. »'
@@ -53,18 +56,21 @@ etapes:
     question: Tout le monde parle déjà de ce qu’on fera jeudi à la place. Que fais-tu ?
     choix:
       - id: confirme
+        court: 'J’écris « confirmé ✅ »'
         texte: 'Cette fois, il y a une preuve : j’écris « confirmé ✅ » dans le groupe.'
         qualite: risque
         suite: source
         route: je confirme dans le groupe
         reaction: 'Ton « confirmé » fait le tour du groupe, et quelques élèves annoncent déjà à leurs parents qu’ils n’iront pas. Pourtant, une capture d’écran se modifie en deux minutes avec une appli photo. Tu peux encore vérifier à la source avant que ça aille plus loin.'
       - id: verifie
+        court: 'Je vérifie sur le site du musée'
         texte: 'Je vérifie moi-même sur le site du musée et sur l’ENT.'
         qualite: bon
         suite: photo
         route: je vérifie moi-même
         reaction: 'Sur le site du musée, aucun bandeau : il est ouvert toute la semaine. Sur l’ENT, le dernier message de Mme Roussel rappelle : « Départ du car à 8 h 15. » Reste la photo de la salle inondée. D’où vient-elle ?'
       - id: prof
+        court: 'Je demande à Mme Roussel'
         texte: 'Je demande de l’aide à Mme Roussel, la prof qui organise la sortie.'
         qualite: aide
         suite: doute
@@ -90,14 +96,17 @@ etapes:
     question: Que fais-tu de cette photo ?
     choix:
       - id: croit-photo
+        court: 'Je crois la photo'
         texte: 'Je laisse tomber la recherche : la photo parle d’elle-même.'
         qualite: risque
         reaction: 'Tu recommences à douter : et si le site n’était pas à jour ? Une image forte fait cet effet à tout le monde. Pourtant, une photo prouve seulement qu’une scène a existé quelque part, un jour. Il te reste dix minutes pour chercher d’où elle sort.'
       - id: inversee
+        court: 'Je lance une recherche d’image inversée'
         texte: 'Je lance une recherche d’image inversée sur la photo de la salle.'
         qualite: bon
         reaction: 'Le moteur de recherche d’images retrouve la même photo dans un article de 2016 : l’inondation d’un autre musée, à 600 kilomètres d’ici. Quelqu’un a collé un faux bandeau au-dessus d’une vieille image. Tu gardes le lien de l’article.'
       - id: aide
+        court: 'Je demande à la documentaliste'
         texte: 'Je demande de l’aide à la documentaliste pour savoir d’où vient cette photo.'
         qualite: aide
         reaction: 'La documentaliste te montre la recherche d’image inversée : la photo vient d’un article de 2016, sur l’inondation d’un autre musée. « Une vieille image et un nouveau bandeau : c’est un montage très courant. » Tu gardes le lien.'
@@ -122,14 +131,17 @@ etapes:
     question: Comment corriges-tu la rumeur dans le groupe ?
     choix:
       - id: moque
+        court: 'Je me moque du groupe'
         texte: 'J’envoie les preuves avec « Bande de moutons, vous gobez tout 🐑 ».'
         qualite: risque
         reaction: 'Ta réponse fait rire quelques élèves, mais Inès et d’autres se sentent humiliés. Ils se braquent : « De toute façon, tu te crois plus malin que tout le monde. » Tes preuves passent au second plan. Se moquer, c’est tentant quand on a raison. Tu peux retirer ton message et le réécrire autrement.'
       - id: explique
+        court: 'J’envoie les preuves calmement'
         texte: 'J’envoie le lien de l’article et le message de l’ENT, calmement.'
         qualite: bon
         reaction: 'Ton message est clair : la photo, l’article de 2016, le message de l’ENT. Inès répond : « Ah… je l’avais reçue d’une autre classe, désolée. » Plusieurs élèves suppriment leurs messages.'
       - id: aide
+        court: 'Je demande à ma grande sœur'
         texte: 'Je demande de l’aide à ma grande sœur pour écrire un message qui ne lance pas de dispute.'
         qualite: aide
         reaction: 'Ta sœur t’aide à écrire : « La photo date de 2016, voici l’article. Et l’ENT confirme la sortie. » Pas de moquerie, juste les preuves. Inès remercie, et plusieurs élèves suppriment leurs messages.'
@@ -154,14 +166,17 @@ etapes:
     question: Par quoi commences-tu ?
     choix:
       - id: efface
+        court: 'J’efface mon message en silence'
         texte: 'Je supprime discrètement mon message, et je ne dis rien de plus.'
         qualite: risque
         reaction: 'Ton message disparaît, mais ceux qui l’ont lu croient toujours que la sortie est annulée, et l’un d’eux l’a déjà transféré à la 4e A. Effacer sans rien dire, c’est tentant quand on s’est trompé. Vérifie, puis dis-le dans le groupe.'
       - id: verifie
+        court: 'Je vérifie sur le site du musée'
         texte: 'Je vérifie moi-même sur le site du musée et sur l’ENT.'
         qualite: bon
         reaction: 'Sur le site du musée, aucun bandeau : il est ouvert toute la semaine. Sur l’ENT, Mme Roussel a publié : « La sortie au musée de jeudi est maintenue. Départ du car à 8 h 15. » Tu sais maintenant ce qui est vrai.'
       - id: aide
+        court: 'Je demande à Mme Roussel'
         texte: 'Je demande de l’aide à Mme Roussel pour savoir si la sortie est maintenue.'
         qualite: aide
         reaction: 'Mme Roussel ouvre l’ENT devant toi : « La sortie est maintenue, je viens de l’écrire. Merci de venir vérifier : ça arrive à tout le monde de relayer trop vite. »'
@@ -187,14 +202,17 @@ etapes:
     question: Tu veux corriger ton message. Que fais-tu ?
     choix:
       - id: fake
+        court: 'Je reposte avec « FAKE ❌ »'
         texte: 'Je reposte la capture et la photo avec un gros « FAKE ❌ » dessus.'
         qualite: risque
         reaction: 'Ton « FAKE » fait circuler la photo encore plus loin, et certains ne regardent que l’image, sans lire ton texte. Republier le faux pour le corriger le montre à de nouvelles personnes. C’est un réflexe très courant. Tu peux retirer ta publication et écrire un message avec seulement la bonne info.'
       - id: rectifie
+        court: 'Je corrige sous mon message'
         texte: 'Je réponds sous mon « confirmé » : la sortie est maintenue, avec le message de l’ENT.'
         qualite: bon
         reaction: 'Ton message est court, avec le lien de l’ENT et sans la fausse capture. Les trois élèves préviennent leurs parents que la sortie a bien lieu. Inès répond : « Ah… je l’avais reçue d’une autre classe, désolée. »'
       - id: aide
+        court: 'Je demande à ma grande sœur'
         texte: 'Je demande de l’aide à ma grande sœur pour écrire une correction qui ne lance pas de dispute.'
         qualite: aide
         reaction: 'Ta sœur t’aide à écrire : « J’ai relayé trop vite. La sortie est maintenue, voici le message de l’ENT. » Pas de capture, pas de moquerie. Les élèves qui n’y allaient plus préviennent leurs parents.'
@@ -219,14 +237,17 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: rien-croire
+        court: 'Je poste « On ne peut rien savoir »'
         texte: 'Elle a raison : je poste « On ne peut rien savoir 🤷 » dans le groupe.'
         qualite: risque
         reaction: 'Ton message fait le tour du groupe, et plusieurs élèves décident de ne plus rien croire, pas même l’ENT. Douter, c’est un bon début, et beaucoup s’arrêtent là. Mais douter de tout, c’est laisser gagner la rumeur. Tu peux encore corriger ton message.'
       - id: page
+        court: 'J’ouvre l’ENT avec eux'
         texte: 'J’ouvre l’ENT avec eux sur mon téléphone : là, rien n’est retouché.'
         qualite: bon
         reaction: 'Sur ton téléphone, l’ENT affiche le message de Mme Roussel, avec son nom et l’heure. Inès lit par-dessus ton épaule : « Bon, d’accord. Là, c’est la vraie page. »'
       - id: aide
+        court: 'Je demande à Mme Roussel'
         texte: 'Je demande de l’aide à Mme Roussel pour qu’elle l’annonce elle-même à toute la classe.'
         qualite: aide
         reaction: 'En début de cours, Mme Roussel ouvre l’ENT au tableau : « La sortie est maintenue. Si vous doutez d’une capture, allez lire la source vous-mêmes. » Inès lève le pouce.'
@@ -251,14 +272,17 @@ etapes:
     question: Le car part demain à 8 h 15. Que fais-tu ?
     choix:
       - id: laisse
+        court: 'Je ne dis rien'
         texte: 'Je ne dis rien et je ne prépare pas mon sac.'
         qualite: risque
         reaction: 'Pas de pique-nique, pas de réveil. Jeudi matin, ta mère lit l’ENT par hasard et découvre que la sortie est maintenue : course contre la montre jusqu’au car. Les rumeurs touchent aussi les adultes. Tu peux encore lui montrer le message ce soir.'
       - id: ent
+        court: 'Je lui montre l’ENT'
         texte: 'Je lui montre le message de Mme Roussel, directement sur l’ENT.'
         qualite: bon
         reaction: 'Ta mère lit : « La sortie au musée de jeudi est maintenue. » Elle rit : « Bon, je vais dire aux autres parents d’aller voir l’ENT. » Le pique-nique sera prêt.'
       - id: aide
+        court: 'Je demande à mon père'
         texte: 'Je demande de l’aide à mon père pour qu’on regarde l’ENT des parents avec elle.'
         qualite: aide
         reaction: 'Ton père se connecte à l’ENT des parents : le message de Mme Roussel est là. Ta mère le transmet au groupe des parents, puis prépare le pique-nique.'
@@ -282,14 +306,17 @@ etapes:
     question: Sami ouvre déjà une appli de montage. Que fais-tu ?
     choix:
       - id: montage
+        court: 'Je l’aide pour le montage'
         texte: 'Je l’aide à faire le montage : c’est juste pour rire.'
         qualite: risque
         reaction: 'Le montage est réussi : en une heure, il tourne chez les 5e, et des parents appellent le collège. Sami ne pensait pas que ça irait si vite, et toi non plus. Une fausse annonce, même pour rire, inquiète de vraies personnes. Tu peux encore prévenir que c’était faux.'
       - id: rappelle
+        court: 'Je lui rappelle la rumeur'
         texte: 'Je lui rappelle combien de gens la rumeur a inquiétés cette semaine.'
         qualite: bon
         reaction: 'Sami hésite, puis range son téléphone : « Ouais, t’as raison. On a eu assez de rumeurs pour l’année. » Vous passez à la salle suivante.'
       - id: aide
+        court: 'Je demande à la guide'
         texte: 'Je demande de l’aide à la guide pour qu’elle raconte à Sami l’histoire de cette photo.'
         qualite: aide
         reaction: 'La guide raconte : l’homme effacé était tombé en disgrâce, et on a voulu faire croire qu’il n’avait jamais été là. « Truquer une image, c’est aussi vieux que la photo. » Sami range son appli.'

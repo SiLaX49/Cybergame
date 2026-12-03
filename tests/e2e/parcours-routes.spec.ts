@@ -64,7 +64,7 @@ test('parcours collège : route de réparation, « Tu avances quand même » pui
   await ouvrirParcours(page)
   await jouerLieu(page, 'bon')
   await expect(page.getByRole('status').filter({ hasText: /Étape 2 sur 6/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Un casque à 150 € pour 2,99 € de frais : je paie vite avec ma carte ado.' }).click()
+  await page.locator('[data-choix="paie"]').click()
   await page.locator('[data-levier="autre"]').click()
   await expect(page.getByText('Tu avances quand même.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Réessayer' })).toBeVisible()

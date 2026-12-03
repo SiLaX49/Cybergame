@@ -22,15 +22,18 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: donne
+        court: 'Je donne mon mot de passe'
         texte: 'Ça a marché pour son cousin : je lui donne mon mot de passe.'
         qualite: risque
         reaction: 'Aucun Coin n’arrive. Le site a gardé ton pseudo et ton mot de passe. Le lendemain, quelqu’un a pris tes objets et ton compte. Maëlle ne voulait pas te piéger : elle s’est fait avoir aussi. Avec un adulte, tu peux reprendre ton compte.'
         reactionSimple: 'Pas de Coins. Le site a volé ton mot de passe, et quelqu’un a pris ton compte. Avec un adulte, tu peux le récupérer.'
       - id: garde
+        court: 'Je garde mon mot de passe'
         texte: 'Un site ne peut pas fabriquer des Coins : je garde mon mot de passe.'
         qualite: bon
         reaction: 'Bien vu ! Les Coins se gagnent en jouant ou s’achètent dans la boutique du jeu. Un générateur, ça n’existe pas.'
       - id: aide
+        court: 'Je demande à l’animateur'
         texte: 'Je demande de l’aide à l’animateur de la salle, et je propose à Maëlle de venir.'
         qualite: aide
         reaction: 'Bonne idée. L’animateur explique que ce site vole les comptes. Maëlle change vite son mot de passe et prévient son cousin.'
@@ -57,15 +60,18 @@ etapes:
     question: Tu n’as jamais triché. Que fais-tu ?
     choix:
       - id: code
+        court: 'Je donne le code'
         texte: 'Je donne le code pour prouver que je n’ai pas triché.'
         qualite: risque
         reaction: 'Le code ouvrait ton compte. Le faux modérateur s’y connecte et change ton mot de passe. Vouloir prouver qu’on est honnête, c’est normal : il comptait là-dessus. Bloque-le et signale-le, puis récupère ton compte avec un adulte.'
         reactionSimple: 'Ce code ouvrait ton compte. Le faux modérateur l’a pris. Bloque-le et signale-le.'
       - id: signale
+        court: 'Je signale ce joueur'
         texte: 'Un vrai modérateur ne demande pas de code : je signale ce joueur.'
         qualite: bon
         reaction: 'Bien vu ! Un vrai modérateur ne demande jamais de code par message. Ton signalement aide aussi les autres joueurs.'
       - id: aide
+        court: 'Je demande à mon frère'
         texte: 'Je demande de l’aide à mon frère, et je ne donne rien en attendant.'
         qualite: aide
         reaction: 'Ton frère lit le message : « Les vrais modérateurs ne demandent jamais de code. » Vous signalez le joueur ensemble.'
@@ -92,15 +98,18 @@ etapes:
     question: Tu rêves de ce pack. Que fais-tu ?
     choix:
       - id: achete
+        court: 'J’achète le pack'
         texte: 'J’achète le pack avec la carte enregistrée de ma mère.'
         qualite: risque
         reaction: 'Le pack arrive. Mais ta mère découvre l’achat sur son compte et n’est pas contente : elle aurait voulu décider. Beaucoup d’enfants l’ont déjà fait sans penser à mal. Parles-en avec elle : vous pouvez ajouter un code pour les achats.'
         reactionSimple: 'Ta mère découvre l’achat. Elle aurait voulu décider. Parlez-en ensemble.'
       - id: attends
+        court: 'J’attends ma mère'
         texte: 'J’attends ma mère pour lui demander si je peux l’acheter.'
         qualite: bon
         reaction: 'Bien vu ! Ta mère dit oui pour ton anniversaire, et elle ajoute un code pour les achats. Plus d’achat par erreur.'
       - id: aide
+        court: 'J’écris à ma mère'
         texte: 'Je demande de l’aide à ma mère par message pour savoir si j’ai le droit.'
         qualite: aide
         reaction: 'Ta mère répond : « On en parle ce soir. » Le soir, vous regardez ensemble ce que contient vraiment le pack.'
@@ -126,15 +135,18 @@ etapes:
     question: Ces tenues sont introuvables. Que fais-tu ?
     choix:
       - id: paie
+        court: 'J’envoie le code de la carte'
         texte: 'Des tenues rares pour 5 €, c’est une affaire : j’envoie le code.'
         qualite: risque
         reaction: 'Hugo reçoit le code et dépense la carte. Le mot de passe qu’il donne ne marche pas, ou il reprend le compte une semaine après. Acheter un compte est interdit par le jeu, et l’argent d’une carte cadeau ne se récupère pas. Parles-en à un adulte.'
         reactionSimple: 'Hugo a pris ton argent. Le compte ne marche pas. Parles-en à un adulte.'
       - id: refuse
+        court: 'Je refuse'
         texte: 'Un compte acheté peut être repris à tout moment : je refuse.'
         qualite: bon
         reaction: 'Bien vu ! Le vendeur garde toujours la boîte mail du compte : il peut le reprendre quand il veut. Et le jeu interdit de vendre les comptes.'
       - id: aide
+        court: 'Je demande à un adulte'
         texte: 'Je demande de l’aide à un adulte avant d’envoyer le moindre code de carte cadeau.'
         qualite: aide
         reaction: 'Ton père t’explique : « Personne ne vend un compte rare à ce prix. Et un code de carte cadeau, c’est comme de l’argent liquide. »'
@@ -178,15 +190,18 @@ etapes:
     question: Le lien demande la carte de ta mère. Que fais-tu ?
     choix:
       - id: carte
+        court: 'J’entre la carte de Maman'
         texte: 'J’entre la carte de Maman pour recevoir les 30 € : il paie tout de suite.'
         qualite: risque
         reaction: 'Le lien n’envoyait pas d’argent : il en prenait. Les numéros de la carte sont partis, et des achats apparaissent sur le compte de ta mère. Cette arnaque piège beaucoup d’adultes aussi. Ta mère fait bloquer la carte, et toi, bloque et signale l’acheteur.'
         reactionSimple: 'Le lien prenait de l’argent au lieu d’en donner. Ta mère fait bloquer la carte. Bloque et signale l’acheteur.'
       - id: appli
+        court: 'Je reste dans l’appli Revendo'
         texte: 'Je reste dans l’appli Revendo : on y reçoit l’argent sans lien.'
         qualite: bon
         reaction: 'Bien vu ! Pour recevoir de l’argent, on ne donne jamais sa carte. La vraie appli Revendo verse l’argent toute seule après la vente.'
       - id: aide
+        court: 'Je montre le message à ma mère'
         texte: 'Je demande de l’aide à ma mère avant de cliquer, en lui montrant le message de l’acheteur.'
         qualite: aide
         reaction: 'Ta mère lit le message : « Pour recevoir de l’argent, on ne donne pas sa carte. » Vous signalez l’acheteur dans l’appli.'
