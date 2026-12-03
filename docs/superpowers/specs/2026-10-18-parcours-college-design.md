@@ -3,7 +3,7 @@
 - **Date** : 2026-10-18
 - **Statut** : à valider
 - **Prérequis** : parcours « îles » 6e, parcours « on n’avance que sur une bonne réponse », carte de l’archipel, refonte visuelle livrés
-- **Origine** : projet 2 de la partie B (les îles se remplissent pour les autres niveaux). Choix de Noa : **5e – 3e d’abord** (le lycée fera une PR suivante) ; **3 nouveaux décors** ; parcours collège avec **pièges plus subtils**, **vie de groupe et réseaux**, **sans version simplifiée obligatoire** ; **vrais embranchements** sous la forme **« deux bonnes routes »** : la réponse `bon` et la réponse `aide` mènent à des lieux différents, qui se rejoignent à la fin.
+- **Origine** : projet 2 de la partie B (les îles se remplissent pour les autres niveaux). Choix de l’équipe : **5e – 3e d’abord** (le lycée fera une PR suivante) ; **3 nouveaux décors** ; parcours collège avec **pièges plus subtils**, **vie de groupe et réseaux**, **sans version simplifiée obligatoire** ; **vrais embranchements** sous la forme **« deux bonnes routes »** : la réponse `bon` et la réponse `aide` mènent à des lieux différents, qui se rejoignent à la fin.
 
 ## 1. Objectif
 
@@ -100,7 +100,7 @@ Chaque route montre l’effet de la réponse choisie (ce qu’on règle soi-mêm
 - Faits vérifiés (sources habituelles : CNIL, cybermalveillance.gouv.fr, e-Enfance / 3018 pour l’aide humaine).
 
 ### 5.4 Relecture
-Rédaction par sous-agents, relecture « pédagogie et exactitude » dédiée, puis relecture de Noa. Thèmes non sensibles : publiés directement, comme les parcours 6e.
+Rédaction par sous-agents, relecture « pédagogie et exactitude » dédiée, puis relecture de l’équipe. Thèmes non sensibles : publiés directement, comme les parcours 6e.
 
 ## 6. Tests
 - **Moteur** : `etapeSuivante` (choix avec `suite`, lieu avec `suite`, étape suivante du fichier), route `bon` et route `aide` jouées jusqu’au bout, passer une bifurcation, rejouer, mode Classe entière, badges sur une route.

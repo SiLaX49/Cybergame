@@ -135,14 +135,13 @@ function terminer() {
 .corps { margin: 0; padding: 1.25rem; font-size: 1.0625rem; line-height: 2; }
 .passage {
   font: inherit; color: inherit; background: none; padding: 0 0.125rem; min-height: 0; cursor: pointer;
-  border: none; border-bottom: 2px dotted var(--texte-doux); border-radius: 4px;
+  border: 1px solid var(--bord-fort); border-radius: 6px; background: var(--surface-2);
   transition: background-color var(--duree) var(--courbe), border-color var(--duree) var(--courbe);
 }
 @media (hover: hover) { .passage:hover { background: var(--surface-2); } }
 .passage:focus-visible { outline: 3px solid var(--focus); }
-/* Un piège trouvé est surligné, comme au feutre. */
-.passage.piege { background: var(--aide-fond); border-bottom: 3px solid var(--aide); font-weight: 600; }
-.passage.leurre { border-bottom: 1px solid var(--bord); color: var(--texte-doux); }
+.passage.piege { background: var(--aide-fond); border-color: var(--aide); font-weight: 600; }
+.passage.leurre { background: none; border-color: var(--bord); color: var(--texte-doux); }
 .etoiles { display: flex; gap: 0.25rem; }
 .etoile { width: 1.75rem; height: 1.75rem; color: var(--bord-fort); }
 .etoile.pleine { color: var(--or); fill: var(--or); }

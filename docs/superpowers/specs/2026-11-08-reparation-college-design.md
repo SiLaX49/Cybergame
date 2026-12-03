@@ -11,7 +11,7 @@ moteur, l’interface, la fiche enseignant et le plan B savent l’afficher pour
 
 ## Décisions
 
-- **Une île d’abord** : l’île aux hameçons (`p-college-parcours`, « le grand concours »), puis, à la demande de Noa
+- **Une île d’abord** : l’île aux hameçons (`p-college-parcours`, « le grand concours »), puis, à la demande de l’équipe
   (7 novembre), les cinq autres îles 5e – 3e sur le même modèle. Chaque route de réparation part du choix risqué de la
   bifurcation, montre deux gestes dans l’ordre et ne reprend que des faits déjà présents dans son parcours.
 - **Règles du lycée reprises telles quelles** : le choix risqué de la bifurcation (« je paie les 2,99 € ») porte `suite`

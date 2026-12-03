@@ -5749,11 +5749,11 @@ etapes:
     ecran:
       app: social
       appNom: StreamTube
-      contact: 'NoaGaming_Officiel'
+      contact: 'LumaGaming_Officiel'
       messages:
         - de: contact
-          texte: 'BRAVO 🎉 Tu fais partie des 10 gagnants de la console NovaStation ! Pour la recevoir, envoie ton nom, ton adresse et 2 € de frais de port ici : noagaming-cadeaux.shop'
-          texteSimple: 'Bravo, tu as gagné une console ! Envoie ton adresse et 2 € sur noagaming-cadeaux.shop'
+          texte: 'BRAVO 🎉 Tu fais partie des 10 gagnants de la console NovaStation ! Pour la recevoir, envoie ton nom, ton adresse et 2 € de frais de port ici : lumagaming-cadeaux.shop'
+          texteSimple: 'Bravo, tu as gagné une console ! Envoie ton adresse et 2 € sur lumagaming-cadeaux.shop'
     question: Ce message privé vient d’un compte qui ressemble à celui de ton youtubeur préféré. Que fais-tu ?
     choix:
       - id: donne
@@ -5764,7 +5764,7 @@ etapes:
       - id: verifie
         texte: Je vais sur la vraie chaîne du youtubeur pour voir s’il a annoncé un concours.
         qualite: bon
-        consequence: 'Sur sa vraie chaîne, NoaGaming a épinglé un message : « Des faux comptes se font passer pour moi. Je ne demande JAMAIS d’argent. » Le compte qui t’a écrit était un imposteur.'
+        consequence: 'Sur sa vraie chaîne, LumaGaming a épinglé un message : « Des faux comptes se font passer pour moi. Je ne demande JAMAIS d’argent. » Le compte qui t’a écrit était un imposteur.'
       - id: aide
         texte: Je demande de l’aide à quelqu’un avant de répondre.
         qualite: aide

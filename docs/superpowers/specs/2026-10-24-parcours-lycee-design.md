@@ -1,10 +1,10 @@
 # Cyber Réflexes : parcours lycée à trois routes (dont une route de réparation)
 
 - **Date** : 2026-10-24
-- **Statut** : validée (Noa, 2026-10-24)
+- **Statut** : validée (équipe, 2026-10-24)
 - **Prérequis** : parcours à deux routes (collège) livrés (PR #10).
 - **Source** : `docs/recherche/2026-10-24-dossier-lycee.md` (dossier de recherche, sources officielles datées, points non vérifiés signalés). Toute affirmation factuelle du contenu lycée doit s’y appuyer.
-- **Choix de Noa** : ne pas recopier le modèle du collège ; partir des données. Ajouter, pour le lycée, une **route de réparation** : à la bifurcation, un choix risqué mène vers une route où l’élève vit la conséquence et répare, puis termine la mission.
+- **Choix de l’équipe** : ne pas recopier le modèle du collège ; partir des données. Ajouter, pour le lycée, une **route de réparation** : à la bifurcation, un choix risqué mène vers une route où l’élève vit la conséquence et répare, puis termine la mission.
 
 ## 1. Objectif
 
@@ -18,7 +18,7 @@ Donner aux lycéens (seconde à terminale, voies générale, technologique et pr
 - Les parcours 6e et 5e – 3e et toutes les missions classiques sont inchangés ; leurs tests restent verts.
 - Une route de réparation se joue entièrement au clavier, en Solo, Binôme et Classe entière, et passe l’audit axe en clair et en sombre.
 - Fiche enseignant, plan B papier et export de relecture couvrent les 3 routes.
-- Les parcours lycée `vie-privee` et `appareils` sont des brouillons (absents du site publié) jusqu’à la relecture de Noa ; les 4 autres sont publiés.
+- Les parcours lycée `vie-privee` et `appareils` sont des brouillons (absents du site publié) jusqu’à la relecture de l’équipe ; les 4 autres sont publiés.
 - Aucune affirmation de contenu ne contredit le dossier ; aucun chiffre sur « les lycéens » (le dossier n’en établit aucun).
 
 ## 2. Modèle : la route de réparation
@@ -97,9 +97,9 @@ Chaque **mini-jeu `tri` « le bon recours »** classe 6 situations de l’île v
 - Pièges subtils, pas de tic de forme : contrôles existants (longueurs équilibrées, etc.). Version simplifiée facultative.
 
 ### 5.4 Relecture
-Rédaction par sous-agents, relecture « pédagogie et exactitude » dédiée **confrontée au dossier**, puis relecture de Noa.
+Rédaction par sous-agents, relecture « pédagogie et exactitude » dédiée **confrontée au dossier**, puis relecture de l’équipe.
 
-**Choix de Noa (option A)** : les parcours `vie-privee` et `appareils` lycée enseignent, sur leur route de réparation, des procédures que le dossier ne valide pas (C3 « procédure pédagogique à valider », C6 « proposition »). Ils sont donc écrits avec ces procédures mais restent **brouillons** (`relecture: { statut: a-relire }`) jusqu’à la relecture de Noa. Les quatre autres parcours lycée sont publiés directement.
+**Choix de l’équipe (option A)** : les parcours `vie-privee` et `appareils` lycée enseignent, sur leur route de réparation, des procédures que le dossier ne valide pas (C3 « procédure pédagogique à valider », C6 « proposition »). Ils sont donc écrits avec ces procédures mais restent **brouillons** (`relecture: { statut: a-relire }`) jusqu’à la relecture de l’équipe. Les quatre autres parcours lycée sont publiés directement.
 
 Conséquence technique : le mécanisme de brouillon, aujourd’hui réservé aux thèmes sensibles, s’applique à **toute mission qui porte un bloc `relecture` au statut `a-relire`** :
 - le bloc `relecture` devient facultatif (et non plus interdit ou ignoré) hors thème sensible ; il reste obligatoire pour un thème sensible ;

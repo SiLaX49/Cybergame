@@ -409,7 +409,7 @@ const VERDICT_PAPIER = { fiable: 'Fiable', douteux: 'Douteux', faux: 'Faux' } as
 .question-papier { font-weight: 600; }
 .cases { list-style: none; margin: 0.5rem 0 1rem; padding: 0; display: grid; gap: 0.35rem; }
 .cases li { padding: 0.45rem 0.75rem; border: 1px solid var(--bord); border-radius: 10px; }
-.renvoi { padding: 0.75rem 1rem; border-left: 4px solid var(--primaire); background: var(--surface-2); border-radius: 0 10px 10px 0; }
+.renvoi { padding: 0.75rem 1rem; border: 1px solid var(--bord); background: var(--surface-2); border-radius: 10px; }
 
 table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 0; font-size: 0.95em; }
 th, td { border-bottom: 1px solid var(--bord); padding: 0.55rem 0.6rem; text-align: left; }
@@ -419,7 +419,7 @@ thead th {
 }
 caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; }
 
-.corrige { border-top: 4px solid var(--primaire); }
+.corrige { border-top: 1px solid var(--bord-fort); }
 .corrige h3 { margin: 1.5rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--bord); font-size: 1em; }
 .corrige > div:first-of-type h3 { border-top: 0; padding-top: 0; }
 

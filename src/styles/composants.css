@@ -43,11 +43,11 @@
 }
 .btn.choix-btn[aria-pressed='true'], .btn.choix-btn[aria-checked='true'] {
   --btn-fond: var(--surface-2); --btn-bord: var(--primaire);
-  box-shadow: inset 4px 0 0 var(--primaire), var(--ombre-carte);
+  box-shadow: 0 0 0 1px var(--primaire), var(--ombre-carte);
   font-weight: 600;
 }
 .btn.choix-btn[aria-pressed='true']:focus-visible, .btn.choix-btn[aria-checked='true']:focus-visible {
-  box-shadow: inset 4px 0 0 var(--primaire), 0 0 0 6px var(--focus-lisere);
+  box-shadow: 0 0 0 1px var(--primaire), 0 0 0 6px var(--focus-lisere);
 }
 
 /* ---------- Cartes, tuiles, badges ---------- */
@@ -58,7 +58,6 @@
   padding: 1.5rem;
 }
 .panneau > h2 { font-size: 1.1em; margin: 0 0 0.6rem; }
-.tuile { border-top: 4px solid var(--accent, var(--primaire)); }
 /* Petite étiquette au-dessus d’un titre (« Aujourd’hui sur ton parcours »). */
 .surtitre {
   margin: 0 0 0.35rem; color: var(--texte-doux);
@@ -98,7 +97,7 @@ progress.barre-degrade::-moz-progress-bar { background: var(--primaire); }
 .encadre {
   --encadre-fond: var(--surface-2); --encadre-trait: var(--primaire);
   background: var(--encadre-fond); color: var(--texte);
-  border: 1px solid var(--encadre-trait); border-left-width: 4px;
+  border: 1px solid var(--encadre-trait);
   border-radius: 16px; padding: 1rem 1.25rem;
 }
 .encadre > :first-child { margin-top: 0; }
@@ -124,7 +123,7 @@ legend { font-family: var(--police-titres); font-weight: 600; padding: 0 0.4em; 
 }
 .option:has(input:checked) {
   border-color: var(--primaire); background: var(--surface-2);
-  box-shadow: inset 4px 0 0 var(--primaire);
+  box-shadow: 0 0 0 1px var(--primaire);
   font-weight: 600;
 }
 .option:has(input:focus-visible) { outline: 3px solid var(--focus); box-shadow: 0 0 0 6px var(--focus-lisere); }

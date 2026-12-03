@@ -1,7 +1,7 @@
 # Situations fiables à 40 % : conception
 
 Suite de `2026-10-28-messages-legitimes-design.md`. Source : `docs/recherche/2026-10-28-messages-legitimes.md`. Décidé par
-Noa le 30 octobre 2026 (« Fiables vers 40 % »), sans attendre la séance pilote.
+l’équipe le 30 octobre 2026 (« Fiables vers 40 % »), sans attendre la séance pilote.
 
 ## Ce qui change
 

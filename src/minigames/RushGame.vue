@@ -169,9 +169,9 @@ function remplir() {
 .gestes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 /* Icône au-dessus du libellé : les trois gestes tiennent sur une ligne, même sur un petit téléphone. */
 .geste { flex-direction: column; gap: 0.25rem; min-height: 52px; padding: 0.5rem 0.25rem; font-size: 0.8125rem; box-shadow: none; }
-.bilan-ligne { padding: 0.75rem 1rem; border: 1px solid var(--bord); border-left: 4px solid var(--bord-fort); border-radius: var(--rayon); background: var(--surface); }
-.bilan-ligne[data-etat='bon'] { border-left-color: var(--bon); }
-.bilan-ligne[data-etat='repare'] { border-left-color: var(--aide); }
+.bilan-ligne { padding: 0.75rem 1rem; border: 1px solid var(--bord); border-radius: var(--rayon); background: var(--surface); }
+.bilan-ligne[data-etat='bon'] { border-color: var(--bon); }
+.bilan-ligne[data-etat='repare'] { border-color: var(--aide); }
 .bilan-ligne p { margin: 0; }
 .bilan-ligne p + p { margin-top: 0.25rem; color: var(--texte-doux); }
 </style>

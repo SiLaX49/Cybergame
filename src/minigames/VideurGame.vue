@@ -113,11 +113,11 @@ function suivante() {
 .identite p { margin: 0; color: var(--texte-doux); }
 .demande {
   display: grid; gap: 0.5rem; padding: 0.75rem 1rem; background: var(--surface);
-  border: 1px solid var(--bord); border-left: 4px solid var(--bord-fort); border-radius: var(--rayon);
+  border: 1px solid var(--bord); border-radius: var(--rayon);
   transition: border-color var(--duree-entree) var(--courbe);
 }
-.demande[data-etat='juste'] { border-left-color: var(--bon); }
-.demande[data-etat='a-revoir'] { border-left-color: var(--aide); }
+.demande[data-etat='juste'] { border-color: var(--bon); }
+.demande[data-etat='a-revoir'] { border-color: var(--aide); }
 .ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
 .libelle { margin: 0; }
 .choix { display: flex; gap: 0.5rem; }

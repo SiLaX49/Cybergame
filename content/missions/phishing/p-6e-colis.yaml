@@ -69,35 +69,35 @@ etapes:
     ecran:
       app: chat
       appNom: StreamTube
-      contact: 'NoaGaming_Officiel'
+      contact: 'LumaGaming_Officiel'
       messages:
         - de: contact
-          texte: 'BRAVO 🎉 Tu fais partie des 10 gagnants de la console NovaStation ! Pour la recevoir, envoie ton nom, ton adresse et 2 € de frais de port ici : noagaming-cadeaux.shop'
-          texteSimple: 'Bravo, tu as gagné une console ! Envoie ton adresse et 2 € sur noagaming-cadeaux.shop'
+          texte: 'BRAVO 🎉 Tu fais partie des 10 gagnants de la console NovaStation ! Pour la recevoir, envoie ton nom, ton adresse et 2 € de frais de port ici : lumagaming-cadeaux.shop'
+          texteSimple: 'Bravo, tu as gagné une console ! Envoie ton adresse et 2 € sur lumagaming-cadeaux.shop'
           heure: '15:27'
     question: Ce message privé vient d’un compte qui ressemble à celui de ton youtubeur préféré. Que fais-tu ?
     choix:
       - id: donne
-        texte: 'C’est NoaGaming ! Une console pour 2 €, je ne peux pas rater ça : j’envoie mes infos et l’argent.'
+        texte: 'C’est LumaGaming ! Une console pour 2 €, je ne peux pas rater ça : j’envoie mes infos et l’argent.'
         qualite: risque
         geste: payer
         consequence: 'Aucune console n’arrive. Par contre, ton nom et ton adresse circulent maintenant : tu reçois d’autres faux messages qui les citent pour paraître vrais.'
         consequenceSimple: 'Pas de console. Mais ton nom et ton adresse sont partis chez des arnaqueurs.'
         reaction: 'Merci pour les 2 € 😈 La console ? Tu peux toujours attendre !'
       - id: verifie
-        texte: Avant de répondre, je vais sur la vraie chaîne de NoaGaming pour voir s’il a vraiment annoncé ce concours.
+        texte: Avant de répondre, je vais sur la vraie chaîne de LumaGaming pour voir s’il a vraiment annoncé ce concours.
         qualite: bon
         geste: verifier
-        consequence: 'Sur sa vraie chaîne, NoaGaming a épinglé un message : « Des faux comptes se font passer pour moi. Je ne demande JAMAIS d’argent. » Le compte qui t’a écrit était un imposteur.'
+        consequence: 'Sur sa vraie chaîne, LumaGaming a épinglé un message : « Des faux comptes se font passer pour moi. Je ne demande JAMAIS d’argent. » Le compte qui t’a écrit était un imposteur.'
         reaction: 'Plus que 1 heure pour réclamer ta console !'
       - id: aide
-        texte: Je demande de l’aide à un adulte avant de répondre, pour savoir si ce message vient vraiment de NoaGaming.
+        texte: Je demande de l’aide à un adulte avant de répondre, pour savoir si ce message vient vraiment de LumaGaming.
         qualite: aide
         consequence: 'Ton prof de techno t’explique que c’est une arnaque très courante et te montre comment signaler le faux compte.'
     indices:
       - { id: frais, libelle: 'On me demande de l’argent pour recevoir un cadeau', passage: 'ton adresse et 2 €' }
-      - { id: nom-compte, libelle: 'Le nom du compte a « _Officiel » en plus', passage: 'NoaGaming_Officiel' }
-      - { id: lien, libelle: 'Le lien n’est pas celui de la plateforme', passage: 'noagaming-cadeaux.shop' }
+      - { id: nom-compte, libelle: 'Le nom du compte a « _Officiel » en plus', passage: 'LumaGaming_Officiel' }
+      - { id: lien, libelle: 'Le lien n’est pas celui de la plateforme', passage: 'lumagaming-cadeaux.shop' }
     explicationIndices: 'Un faux compte peut copier le nom et la photo d’une personne connue. Le vrai signal, c’est la demande d’argent et le lien vers un autre site. Le « _Officiel » ne prouve rien : n’importe qui peut l’ajouter.'
     aRetenir: 'Un vrai concours ne te demande jamais de payer pour recevoir ton lot. Vérifie sur le compte officiel de la personne.'
     aRetenirSimple: 'Un vrai cadeau ne se paie pas. Vérifie sur le vrai compte.'
@@ -110,7 +110,7 @@ etapes:
         truc: '2 €, ça semble peu pour une console. Mais on veut surtout ton adresse et les numéros d’une carte bancaire.'
         parade: 'Un vrai concours paie lui-même l’envoi du lot. Si on te demande même 2 €, n’envoie rien.'
       - levier: confiance
-        truc: 'Le compte s’appelle NoaGaming, comme ton youtubeur préféré. Tu as l’impression de le connaître.'
+        truc: 'Le compte s’appelle LumaGaming, comme ton youtubeur préféré. Tu as l’impression de le connaître.'
         parade: 'Va voir sa vraie chaîne sur StreamTube. S’il organise un concours, il l’annonce là.'
       - levier: autorite
         truc: 'Le mot « _Officiel » ajouté au nom fait vrai. Mais il ne prouve rien : n’importe qui peut l’ajouter.'

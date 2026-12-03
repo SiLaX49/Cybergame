@@ -196,7 +196,7 @@ route :
 
 Le contenu lycée s'appuie sur le dossier de recherche `docs/recherche/2026-10-24-dossier-lycee.md` : chaque fait,
 dispositif et formulation juridique y est sourcé. Les parcours lycée « vie privée » et « appareils » ont été
-relus par Noa le 2026-10-28 et sont publiés.
+relus par l’équipe le 2026-10-28 et sont publiés.
 
 Les routes sont calculées et vérifiées dans `src/engine/routes.ts` (longueur égale, bifurcation unique, cibles
 valides), puis par `tests/unit/node/content-real.test.ts` sur le vrai contenu. Parcours de bout en bout :
@@ -214,7 +214,7 @@ chronomètre du tri n’y tourne jamais.
 ```yaml
 relecture:
   statut: a-relire        # a-relire | relue-interne | relue-association
-  par: Noa M. ; relecture protection de l’enfance   # obligatoire sauf a-relire
+  par: Équipe Cyber Réflexes ; relecture protection de l’enfance   # obligatoire sauf a-relire
   date: 2026-10-20                                   # obligatoire sauf a-relire
 ```
 
@@ -230,7 +230,7 @@ Les tests de contenu chargent toujours tous les brouillons.
 **Les 3 verrous de la relecture interne** (une mission passe à `relue-interne` quand ils sont tous passés) :
 1. les tests automatiques sont verts (formules culpabilisantes, 3018, vocabulaire explicite, rôles, récupérations…) ;
 2. une relecture « protection de l’enfance » dédiée est faite, et toutes ses remarques sont traitées ;
-3. une relecture humaine par Noa, si possible aussi par un enseignant, un ou une CPE ou un infirmier scolaire, à
+3. une relecture humaine par l’équipe, si possible aussi par un enseignant, un ou une CPE ou un infirmier scolaire, à
    partir de la fiche enseignant imprimable et de l’export ci-dessous.
 
 **Exporter pour la relecture.** `npm run export:relecture` écrit un fichier Markdown par mission sensible ou `a-relire` dans
@@ -244,7 +244,7 @@ leviers avec leur parade (dont « Autre chose »), textes de fin de mission. Ces
 ```yaml
 relecture:
   statut: relue-interne
-  par: Noa M. ; relecture protection de l’enfance
+  par: Équipe Cyber Réflexes ; relecture protection de l’enfance
   date: 2026-10-20
 ```
 

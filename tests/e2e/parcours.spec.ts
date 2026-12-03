@@ -48,7 +48,7 @@ test('un scénario complet au clavier', async ({ page, browserName }) => {
     await expect(page.locator('.telephone .ecran')).toBeFocused()
   }
   await ouvrirAuClavier()
-  await activer('Je demande de l’aide')
+  await activer('Demander de l’aide')
   // Le panneau s’affiche à la fin de la séquence jouée dans le téléphone.
   await expect(page.getByRole('heading', { name: 'Et alors, que se passe-t-il ?' })).toBeFocused()
   await activer('Continuer')

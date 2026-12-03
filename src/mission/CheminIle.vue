@@ -55,7 +55,7 @@ const etapes = computed<Halte[]>(() => {
   border: 3px solid var(--bord-fort); background: var(--surface); color: var(--texte); font-weight: 700;
 }
 .visite .pastille { background: var(--bon); border-color: var(--bon); color: var(--surface); }
-.ici .pastille { background: var(--primaire); border-color: var(--primaire); color: var(--primaire-texte); box-shadow: 0 3px 0 var(--primaire-ombre); }
+.ici .pastille { background: var(--primaire); border-color: var(--primaire); color: var(--primaire-texte); }
 .ici .nom { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
 .a-venir .nom { color: var(--texte-doux); }
 .nom.inconnu { font-style: italic; }

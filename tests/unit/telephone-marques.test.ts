@@ -123,9 +123,9 @@ describe('coques de marque : marqueurs', () => {
   })
 
   it('les autres applis gardent l’en-tête simple, sans coque', () => {
-    const w = monter(conversation({ appNom: 'StreamTube', contact: 'NoaGaming_Officiel' }))
+    const w = monter(conversation({ appNom: 'StreamTube', contact: 'LumaGaming_Officiel' }))
     expect(w.find('[data-marque]').exists()).toBe(false)
-    expect(w.find('.entete-app').text()).toContain('NoaGaming_Officiel')
+    expect(w.find('.entete-app').text()).toContain('LumaGaming_Officiel')
   })
 })
 
@@ -201,7 +201,7 @@ describe('coques de marque : surlignage de l’en-tête', () => {
   it.each([
     ['SnapTalk', 'Léo_R (ami de Sarah)', 'Léo_R'],
     ['ChatCord', 'Nova_Dev', 'Nova_Dev'],
-    ['StreamTube', 'NoaGaming_Officiel', 'NoaGaming_Officiel'],
+    ['StreamTube', 'LumaGaming_Officiel', 'LumaGaming_Officiel'],
   ])('%s : le passage du contact est surligné dans l’en-tête', async (appNom, contact, passage) => {
     const w = monter(conversation({ appNom, contact }), { indices: indices(passage), indiceVisible: true })
     const mark = w.find('.entete-app .passage')

@@ -18,6 +18,6 @@ const plusTard = () => {
 </template>
 
 <style scoped>
-.maj { position: fixed; inset: auto 1rem 1rem auto; max-width: 24rem; z-index: 20; box-shadow: 0 4px 0 var(--bord-fort); }
+.maj { position: fixed; inset: auto 1rem 1rem auto; max-width: 24rem; z-index: 20; box-shadow: var(--ombre-flottante); }
 .maj p { margin-top: 0; }
 </style>

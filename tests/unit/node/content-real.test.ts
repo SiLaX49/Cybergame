@@ -634,7 +634,7 @@ describe('contenu réel', () => {
       }
     })
 
-    it.each(lycee)('%s : relu (vie-privee et appareils relus par Noa le 2026-10-28), aucun brouillon', (_id, m) => {
+    it.each(lycee)('%s : relu (vie-privee et appareils relus par l’équipe le 2026-10-28), aucun brouillon', (_id, m) => {
       if (m.theme === 'vie-privee' || m.theme === 'appareils') expect(m.relecture?.statut).toBe('relue-interne')
       else if (m.relecture) expect(m.relecture.statut).not.toBe('a-relire')
     })

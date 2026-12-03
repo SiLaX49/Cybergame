@@ -19,7 +19,7 @@ describe('relecture', () => {
   })
   it('refuse une date qui n’existe pas ou mal formée', () => {
     for (const date of ['2026-02-30', '2026-13-01', '2026-10-1', '20-10-2026']) {
-      const p = problemes(rawMission({ relecture: { statut: 'relue-interne', par: 'Noa', date } }))
+      const p = problemes(rawMission({ relecture: { statut: 'relue-interne', par: 'Équipe Cyber Réflexes', date } }))
       expect(p.map((x) => x.chemin), date).toContain('relecture.date')
     }
   })
