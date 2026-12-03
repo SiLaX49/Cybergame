@@ -21,14 +21,17 @@ etapes:
     question: Le car arrive. Que fais-tu ?
     choix:
       - id: tout
+        court: 'Je touche « Tout autoriser »'
         texte: 'Je touche « Tout autoriser », comme le reste de la classe.'
         qualite: risque
         reaction: 'L’album marche. Mais PhotoBocal voit maintenant toutes tes photos, même celles qui n’ont rien à voir avec la sortie, ainsi que tes contacts et ta position. Beaucoup d’élèves acceptent sans lire. Avec un adulte, tu peux retirer ces accès dans les réglages.'
       - id: choisir
+        court: 'J’autorise seulement quelques photos'
         texte: 'J’autorise seulement les photos que je choisis, et je refuse le reste.'
         qualite: bon
         reaction: 'Bien réglé ! Ton téléphone te laisse choisir les photos que l’appli peut voir. Contacts, position, micro : un album n’en a pas besoin, et il marche quand même.'
       - id: aide
+        court: 'Je demande à mon père'
         texte: 'Je demande de l’aide à mon père, encore devant le collège, pour lire ce que l’appli demande.'
         qualite: aide
         reaction: 'Ton père lit avec toi : « Un album photo n’a pas besoin de savoir où tu es. » Vous choisissez ensemble les photos à partager, et vous refusez le reste.'
@@ -53,18 +56,21 @@ etapes:
     question: L’image revient pour la troisième fois. Que fais-tu ?
     choix:
       - id: accepte
+        court: 'J’accepte pour voir'
         texte: 'J’accepte pour voir ce que c’est : je pourrai l’effacer après.'
         qualite: risque
         suite: aire
         route: j’accepte l’image
         reaction: 'L’image est un montage moqueur d’un élève de 3e, et elle est maintenant dans ta galerie. D’autres l’ont acceptée et la font déjà tourner. La curiosité, tout le monde connaît. Tu peux encore l’effacer sans la transférer, prévenir M. Lambert, puis changer ton réglage. Ce montage vise quelqu’un : il n’a pas à circuler.'
       - id: regle
+        court: 'Je règle le partage sur « Contacts »'
         texte: 'Ça ne s’arrêtera pas tout seul : je règle moi-même le partage sur « Contacts uniquement ».'
         qualite: bon
         suite: wifi
         route: je règle le partage moi-même
         reaction: 'Dans les réglages, tu passes le partage sans fil sur « Contacts uniquement », et tu renommes ton téléphone avec ton prénom seulement. Plus rien n’arrive : Le_Boss_du_fond ne voit même plus ton téléphone.'
       - id: accompagnateur
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert, l’accompagnateur assis à l’avant du car.'
         qualite: aide
         suite: profil
@@ -90,14 +96,17 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: plus-fort
+        court: 'Je prends le réseau le plus fort'
         texte: 'Je prends celui qui capte le mieux et je me connecte à mon compte.'
         qualite: risque
         reaction: 'Ton téléphone se connecte, mais « AireDuVal_Gratuit_5G » n’est pas le réseau de l’aire : la boutique n’en a qu’un. N’importe qui peut créer un réseau avec un nom rassurant, et y afficher de fausses pages de connexion : l’appli chiffre ses échanges, mais une fausse page, elle, peut voler ton mot de passe. Cette fois, rien de grave. Beaucoup de gens choisissent le réseau qui capte le mieux. Tu peux encore te déconnecter et chercher le vrai nom.'
       - id: affiche
+        court: 'Je cherche le nom sur l’affiche'
         texte: 'Je cherche le vrai nom du réseau sur l’affiche de la boutique.'
         qualite: bon
         reaction: 'Bien vu : l’affiche près de la caisse indique « AireDuVal ». Tu t’y connectes, et dans les réglages, tu décoches « Rejoindre automatiquement », pour que ton téléphone ne se connecte pas tout seul, ailleurs, à un réseau du même nom. Ta récompense attendra le réseau mobile : pas de mot de passe sur un Wi-Fi public.'
       - id: aide
+        court: 'Je demande à la vendeuse'
         texte: 'Je demande de l’aide à la vendeuse pour savoir lequel des deux est le réseau de l’aire.'
         qualite: aide
         reaction: 'La vendeuse montre l’affiche près de la caisse : le vrai réseau s’appelle « AireDuVal ». « L’autre, on ne sait pas qui l’a créé. Ce n’est pas la première fois. »'
@@ -122,14 +131,17 @@ etapes:
     question: Noé tend déjà la main. Que fais-tu ?
     choix:
       - id: donne
+        court: 'Je lui dis mon code'
         texte: 'Je lui dis mon code tout bas, et je continue à manger.'
         qualite: risque
         reaction: 'Noé met la musique. Mais Ethan, assis à côté, a entendu ton code. Pendant ta partie de foot, ton téléphone reste sur la nappe, et Ethan envoie depuis ton compte, au groupe de la classe : « Je paie les glaces à tout le monde au retour ! 🍦 » Toute la classe te réclame sa glace. Ce n’est pas toi qui l’as écrit. Tu peux prévenir tes contacts que ce message ne vient pas de toi, et changer ton code ce soir.'
       - id: musique
+        court: 'Je lance la musique moi-même'
         texte: 'Je lance la musique moi-même et je lui passe le téléphone.'
         qualite: bon
         reaction: 'La musique tourne, et ton code reste à toi. Avant d’aller jouer au foot, tu vérifies dans les réglages que ton téléphone se verrouille tout seul au bout de 30 secondes.'
       - id: aide
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert : il a peut-être une enceinte pour la musique.'
         qualite: aide
         reaction: 'M. Lambert sort une petite enceinte : « Connecte-la toi-même, et garde ton code pour toi. Ton ami n’en a pas besoin pour écouter. »'
@@ -154,14 +166,17 @@ etapes:
     question: Par quoi commences-tu ?
     choix:
       - id: transfere
+        court: 'Je l’envoie au groupe, puis je l’efface'
         texte: 'Je l’envoie au groupe, puis je l’efface de ma galerie.'
         qualite: risque
         reaction: 'Le montage arrive chez 28 élèves de plus, et l’élève de 3e le voit passer dans un groupe où il a des amis. L’effacer de ta galerie ne le retire pas des leurs. Faire comme le fond du car, c’est tentant. Tu peux demander au groupe de ne pas le faire tourner, et prévenir M. Lambert.'
       - id: efface
+        court: 'Je l’efface et je règle le partage'
         texte: 'Je l’efface sans l’envoyer à personne, puis je règle le partage sur « Contacts uniquement ».'
         qualite: bon
         reaction: 'Le montage disparaît de ton téléphone sans aller plus loin. Dans les réglages, tu passes le partage sans fil sur « Contacts uniquement », et tu renommes ton téléphone avec ton prénom seulement. Plus rien n’arrive.'
       - id: aide
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert avant de remonter dans le car.'
         qualite: aide
         reaction: 'M. Lambert regarde ton écran sans se fâcher : « On l’efface, et on ne le fait pas tourner. » Il t’aide à régler le partage sans fil sur « Contacts uniquement », puis il part parler à ceux du fond.'
@@ -187,14 +202,17 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: rien
+        court: 'Je ne dis rien'
         texte: 'Je ne dis rien : mon téléphone est réglé, le reste ne me regarde pas.'
         qualite: risque
         reaction: 'Lou finit par accepter, et le montage repart de son téléphone vers d’autres groupes. Penser que c’est réglé dès qu’on est protégé, beaucoup le font. Tu peux encore lui montrer le réglage, et prévenir M. Lambert.'
       - id: montre
+        court: 'Je montre le réglage à Lou et Sacha'
         texte: 'Je montre à Lou et Sacha comment passer le partage sur « Contacts uniquement ».'
         qualite: bon
         reaction: 'En trente secondes, leurs deux téléphones sont réglés, et ils les renomment aussi sans leur nom de famille. Les demandes s’arrêtent. Sacha fait passer l’astuce au rang de devant.'
       - id: aide
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert pour que les envois s’arrêtent dans toute la classe.'
         qualite: aide
         reaction: 'M. Lambert rassemble la classe sur le parking : « Réglez votre partage sans fil sur Contacts uniquement, tout de suite. » Puis il va parler à l’élève qui envoyait les images. Le montage ne circule plus.'
@@ -219,14 +237,17 @@ etapes:
     question: Ton groupe veut publier ses premières photos. Que fais-tu ?
     choix:
       - id: installe
+        court: 'J’installe le profil'
         texte: 'C’est le Wi-Fi du musée, il faut suivre ses instructions : j’installe.'
         qualite: risque
         reaction: 'Le profil s’installe. Mais il permet à celui qui l’a créé de faire passer ta connexion par chez lui, et de voir une partie de ce que tu fais en ligne. Le musée n’a jamais demandé ça : ce panneau n’est pas le sien. Beaucoup de gens suivent les instructions d’un écran qui a l’air officiel. Avec un adulte, retire ce profil dans les réglages.'
       - id: ferme
+        court: 'Je ferme la page'
         texte: 'Un Wi-Fi n’a pas besoin d’un profil : je ferme la page.'
         qualite: bon
         reaction: 'Bien vu. Tes photos attendront. À l’accueil, on te le confirme : le Wi-Fi du musée ne demande rien à installer, et ce panneau n’est pas le leur.'
       - id: aide
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert avant d’installer quoi que ce soit sur mon téléphone.'
         qualite: aide
         reaction: 'M. Lambert lit la page : « Un Wi-Fi pour les visiteurs n’a pas besoin qu’on installe quoi que ce soit. » Il interroge l’accueil : ce panneau n’est pas celui du musée. L’accueil le retire et prévient la sécurité.'
@@ -251,14 +272,17 @@ etapes:
     question: Mathis attend, la main tendue. Que fais-tu ?
     choix:
       - id: prete
+        court: 'Je lui prête mon téléphone ouvert'
         texte: 'Je le déverrouille et je le laisse sortir appeler.'
         qualite: risque
         reaction: 'Mathis appelle sa mère. Mais dehors, avec deux copains, il ouvre aussi ta messagerie et envoie au groupe de la classe, depuis ton compte : « Je quitte le groupe, vous êtes nuls. » Des élèves te répondent, vexés. Ce n’est pas toi qui l’as écrit, et prêter, c’est gentil. Tu peux prévenir tes contacts que ce message ne vient pas de toi.'
       - id: compose
+        court: 'Je compose le numéro moi-même'
         texte: 'Je compose le numéro moi-même et je reste à côté de lui.'
         qualite: bon
         reaction: 'Mathis parle à sa mère juste à côté de toi, puis te rend le téléphone. Tes messages et tes photos sont restés à leur place.'
       - id: aide
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert : il peut prêter son téléphone à Mathis.'
         qualite: aide
         reaction: 'M. Lambert prête son propre téléphone à Mathis. « Un téléphone déverrouillé, c’est toute ta vie dedans : messages, photos, comptes. Tu as bien fait de venir me voir. »'
@@ -283,14 +307,17 @@ etapes:
     question: Le car repart dans un quart d’heure. Que fais-tu ?
     choix:
       - id: autorise
+        court: 'J’appuie sur « Autoriser »'
         texte: 'J’appuie sur « Autoriser », sinon ça ne chargera peut-être pas.'
         qualite: risque
         reaction: 'Ton téléphone charge. Mais tu viens d’autoriser un appareil inconnu à lire tes photos et tes fichiers. Ce genre de piège est rare, mais une borne peut être trafiquée. Beaucoup de gens touchent « Autoriser » sans lire. Tu peux encore débrancher, puis refuser l’accès.'
       - id: refuse
+        court: 'Je refuse l’accès aux données'
         texte: 'Je refuse l’accès aux données : je veux juste de la batterie.'
         qualite: bon
         reaction: 'Ton téléphone charge sans rien partager : pour se recharger, il n’a besoin que du courant. Tu préviens ta mère : retour à 18 h 30.'
       - id: aide
+        court: 'Je demande à M. Lambert'
         texte: 'Je demande de l’aide à M. Lambert : il a peut-être une batterie externe à me prêter.'
         qualite: aide
         reaction: 'M. Lambert sort une batterie externe : « Elle ne donne que du courant, rien d’autre. » Tu préviens ta mère : retour à 18 h 30.'

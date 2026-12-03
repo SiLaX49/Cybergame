@@ -221,7 +221,7 @@ async function fermerPleinEcran() {
 .medaille {
   display: flex; align-items: flex-start; gap: 0.6rem; border-radius: 18px; white-space: normal;
   font-size: 1em; padding: 0.4em 0.9em; border-width: 2px; border-color: var(--primaire);
-  box-shadow: 0 3px 0 var(--bord-fort);
+  box-shadow: var(--ombre-carte);
 }
 .medaille svg { flex: none; margin-top: 0.15em; color: var(--primaire); }
 /* Apparition douce : jamais en thème sensible (classe absente), coupée par les réglages globaux d'animation. */

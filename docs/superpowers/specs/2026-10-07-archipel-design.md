@@ -3,7 +3,7 @@
 - **Date** : 2026-10-07
 - **Statut** : à valider
 - **Prérequis** : parcours « îles » 6e, refonte visuelle (jetons, Hulotte, mode sombre) livrés
-- **Origine** : partie B des parcours, inspirée d’Interland (Google). Choix de Noa : la carte **remplace la page « Choisis un thème »** ; **archipel libre** (mise en page A) ; les deux thèmes sensibles en **îles calmes à l’écart** ; progression montrée par **objets gagnés, personnage sur la carte, compteur par île, chemin conseillé**. Les parcours 5e – 3e et lycée font l’objet d’une spec séparée (projet 2).
+- **Origine** : partie B des parcours, inspirée d’Interland (Google). Choix de l’équipe : la carte **remplace la page « Choisis un thème »** ; **archipel libre** (mise en page A) ; les deux thèmes sensibles en **îles calmes à l’écart** ; progression montrée par **objets gagnés, personnage sur la carte, compteur par île, chemin conseillé**. Les parcours 5e – 3e et lycée font l’objet d’une spec séparée (projet 2).
 
 ## 1. Objectif
 

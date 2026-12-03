@@ -22,15 +22,18 @@ etapes:
     question: Ta vidéo charge mal. Que fais-tu ?
     choix:
       - id: tape-mdp
+        court: 'Je tape mon mot de passe'
         texte: 'C’est le Wi-Fi du magasin, il y a son logo : je tape mon mot de passe.'
         qualite: risque
         reaction: 'Beaucoup de gens se feraient avoir : la page a l’air vraie. Mais c’était un faux portail, installé par un inconnu pour voler les mots de passe. Le soir, quelqu’un se connecte à ton compte. Change vite ton mot de passe avec un adulte.'
         reactionSimple: 'La page était un piège. Quelqu’un a pris ton mot de passe. Change-le vite avec un adulte.'
       - id: ferme
+        court: 'Je ferme cette page'
         texte: 'Un Wi-Fi n’a pas besoin de mon mot de passe : je ferme cette page.'
         qualite: bon
         reaction: 'Bien vu ! Un Wi-Fi peut demander d’accepter des conditions, jamais le mot de passe d’un de tes comptes. Tu regarderas ta vidéo chez toi.'
       - id: aide
+        court: 'Je demande à un vendeur'
         texte: 'Je demande de l’aide à un vendeur pour savoir si ce Wi-Fi est vraiment celui du magasin.'
         qualite: aide
         reaction: 'Le vendeur est surpris : le magasin n’a pas de Wi-Fi gratuit. Ce réseau a été créé par quelqu’un d’autre. Il prévient le responsable.'
@@ -57,15 +60,18 @@ etapes:
     question: La partie commence dans 5 minutes. Que fais-tu ?
     choix:
       - id: plus-tard
+        court: 'Je repousse la mise à jour'
         texte: 'J’appuie encore sur « Plus tard » et je lance la partie.'
         qualite: risque
         reaction: 'C’est ce que font beaucoup de joueurs. Mais la faille reste ouverte, et les pirates connaissent les failles réparées. Ils visent justement les appareils pas à jour. Quinze minutes de retard, ça se rattrape : tu peux encore changer d’avis.'
         reactionSimple: 'La faille reste ouverte, et les pirates la connaissent. Tu peux encore changer d’avis.'
       - id: maintenant
+        court: 'Je lance la mise à jour'
         texte: 'Je lance la mise à jour et je préviens mes amis du retard.'
         qualite: bon
         reaction: 'Bien joué ! Quinze minutes plus tard, ta console est protégée et ta sauvegarde est toujours là. Tes amis t’ont attendu.'
       - id: aide
+        court: 'Je demande à mon grand frère'
         texte: 'Je demande de l’aide à mon grand frère : la mise à jour garde-t-elle ma sauvegarde ?'
         qualite: aide
         reaction: 'Ton frère te rassure : une mise à jour officielle garde ta sauvegarde. Vous la lancez ensemble avant la partie.'
@@ -91,15 +97,18 @@ etapes:
     question: La lampe s’allumera juste après. Que fais-tu ?
     choix:
       - id: accepte
+        court: 'J’accepte tout'
         texte: 'C’est juste une lampe, ce n’est pas grave : j’accepte tout.'
         qualite: risque
         reaction: 'La lampe marche. Mais l’appli lit tes contacts et sait où tu es. Elle revend ces informations à des publicitaires. Beaucoup de gens acceptent sans lire. Avec un adulte, retire ces permissions ou désinstalle l’appli.'
         reactionSimple: 'L’appli lit tes contacts et sait où tu es. Avec un adulte, retire ces permissions.'
       - id: refuse
+        court: 'Je refuse'
         texte: 'Une lampe a juste besoin du flash : je refuse.'
         qualite: bon
         reaction: 'Bien vu ! Tu désinstalles Super Lampe et tu utilises la lampe déjà prévue dans ton téléphone. Elle ne demande rien.'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: 'Je demande de l’aide à ma mère pour savoir de quoi une lampe a vraiment besoin.'
         qualite: aide
         reaction: 'Ta mère t’explique : une lampe utilise le flash, rien d’autre. Elle te montre la lampe déjà prévue dans ton téléphone.'
@@ -126,15 +135,18 @@ etapes:
     question: Ce jeu coûte 20 € d’habitude. Que fais-tu ?
     choix:
       - id: installe
+        court: 'J’installe le jeu, comme Ryan'
         texte: 'Je fais pareil que Ryan : il l’a installé et son téléphone marche.'
         qualite: risque
         reaction: 'Le jeu se lance. Mais le fichier contenait aussi un programme espion qui lit tes mots de passe. Des jours plus tard, ton compte SnapTalk est piraté. Ça arrive à beaucoup de joueurs. Avec un adulte, désinstalle tout et change tes mots de passe.'
         reactionSimple: 'Le fichier cachait un programme espion. Ton compte est piraté. Avec un adulte, change tes mots de passe.'
       - id: refuse
+        court: 'Je refuse ce jeu gratuit'
         texte: 'Je refuse : un jeu payant donné gratuitement, c’est louche.'
         qualite: bon
         reaction: 'Bien vu ! Les jeux piratés cachent souvent des programmes espions. Tu installes seulement depuis le magasin d’applis officiel.'
       - id: aide
+        court: 'Je demande à mon père'
         texte: 'Je demande de l’aide à mon père avant d’autoriser quoi que ce soit sur mon téléphone.'
         qualite: aide
         reaction: 'Ton père explique : « Les sources inconnues, c’est la porte ouverte aux virus. » Vous cherchez ensemble un jeu gratuit officiel.'
@@ -188,15 +200,18 @@ etapes:
     question: L’ordinateur est juste à côté. Que fais-tu ?
     choix:
       - id: branche
+        court: 'Je branche la clé'
         texte: 'Je la branche, juste pour trouver son propriétaire.'
         qualite: risque
         reaction: 'La clé contenait un virus. Il s’installe sur l’ordinateur du CDI et peut passer aux autres ordinateurs du collège. Tu voulais rendre service, c’est très gentil. Préviens vite la documentaliste.'
         reactionSimple: 'La clé avait un virus. Il passe sur l’ordinateur du CDI. Préviens vite la documentaliste.'
       - id: accueil
+        court: 'Je dépose la clé à l’accueil'
         texte: 'Une clé trouvée peut cacher un virus : je la dépose à l’accueil.'
         qualite: bon
         reaction: 'Bien vu ! Une clé trouvée peut contenir un virus. À l’accueil, on retrouvera son propriétaire sans risque.'
       - id: aide
+        court: 'Je donne la clé à la documentaliste'
         texte: 'Je demande de l’aide à la documentaliste et je lui donne la clé sans la brancher.'
         qualite: aide
         reaction: 'La documentaliste te remercie. Elle garde la clé et affiche un message pour retrouver son propriétaire.'

@@ -22,15 +22,18 @@ etapes:
     question: Ton père est sous la douche. Que fais-tu ?
     choix:
       - id: paie
+        court: 'Je paie les 1,99 €'
         texte: 'Je paie les 1,99 € pour rendre service à Papa, qui attend un colis.'
         qualite: risque
         reaction: 'Sur le faux site, la tablette remplit toute seule la carte de ton père. Tu valides. Le site garde les numéros, et la banque repère ensuite des achats bizarres. Tu voulais rendre service : ce piège est fait exactement pour ça. Préviens vite ton père.'
         reactionSimple: 'La tablette a rempli toute seule la carte de ton père. Des inconnus peuvent payer avec. Préviens vite ton père.'
       - id: montre
+        court: 'Je montre le SMS à Papa'
         texte: 'Je montre le SMS à Papa, pour qu’il vérifie dans l’appli Colis Express.'
         qualite: bon
         reaction: 'Bien vu ! Ton père ouvre lui-même l’appli Colis Express : aucun colis n’est bloqué. Le SMS était un piège.'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: 'Je demande de l’aide à ma mère avant de toucher à quoi que ce soit sur la tablette.'
         qualite: aide
         reaction: 'Ta mère lit le SMS : « Un vrai transporteur ne fait pas payer par SMS. » Elle le supprime avec toi.'
@@ -57,15 +60,18 @@ etapes:
     question: Ton téléphone est dans ta main. Que fais-tu ?
     choix:
       - id: remplit
+        court: 'Je remplis le formulaire'
         texte: 'Une trottinette, ça vaut le coup d’essayer : je remplis le formulaire.'
         qualite: risque
         reaction: 'Aucune trottinette n’arrive. Mais ton nom, ton adresse et ton numéro sont partis chez des inconnus. Tu vas recevoir de faux messages qui les citent pour paraître vrais. Tenter sa chance, c’est humain : l’affiche comptait justement là-dessus. Bloque et signale le prochain faux message.'
         reactionSimple: 'Pas de trottinette. Ton nom, ton adresse et ton numéro sont chez des inconnus. Bloque les faux messages qui arrivent.'
       - id: passe
+        court: 'Je ne scanne pas'
         texte: 'Un autocollant collé par-dessus, c’est louche : je ne scanne pas.'
         qualite: bon
         reaction: 'Bien vu ! Un QR code, c’est un lien caché. Celui-là a été collé par-dessus l’affiche : impossible de savoir par qui.'
       - id: aide
+        court: 'Je demande à ma grande sœur'
         texte: 'Je demande de l’aide à ma grande sœur pour savoir si ce concours existe vraiment.'
         qualite: aide
         reaction: 'Ta sœur cherche le concours sur le site officiel du magasin : il n’existe pas. Vous passez votre chemin.'
@@ -92,15 +98,18 @@ etapes:
     question: Sami attend ta réponse. Que fais-tu ?
     choix:
       - id: envoie
+        court: 'J’envoie le lien à Sami'
         texte: 'Sami adore GameBox, je lui fais plaisir : je lui envoie le lien.'
         qualite: risque
         reaction: 'Sami clique et tape son mot de passe sur une fausse page GameBox. Le soir, il ne peut plus se connecter. Tu voulais l’aider, et c’est pour ça que ce piège marche si bien. Avec un adulte, il peut récupérer son compte. Toi, préviens que ce lien est faux.'
         reactionSimple: 'Sami a tapé son mot de passe sur une fausse page. Préviens vite que ce lien est faux.'
       - id: garde
+        court: 'Je ne transfère pas'
         texte: 'Je ne transfère pas : doubler des Coins par un lien, ça n’existe pas.'
         qualite: bon
         reaction: 'Bien vu ! Les Coins se gagnent en jouant ou s’achètent dans la boutique du jeu. Tu expliques à Sami que ce lien vole les comptes.'
       - id: aide
+        court: 'Je demande à un surveillant'
         texte: 'Je demande de l’aide à un surveillant, et je propose à Sami de venir avec moi.'
         qualite: aide
         reaction: 'Le surveillant regarde le lien : il imite GameBox pour voler les comptes. Il prévient la classe.'
@@ -127,15 +136,18 @@ etapes:
     question: Tu tiens beaucoup à ton compte. Que fais-tu ?
     choix:
       - id: confirme
+        court: 'Je confirme mon mot de passe'
         texte: 'Je confirme vite mon mot de passe sur la page du mail.'
         qualite: risque
         reaction: 'La page ressemblait à GameBox, mais c’était un piège. Un pirate a ton mot de passe et se connecte à ta place. Beaucoup de gens se font avoir par la peur. Avec un adulte, change vite ton mot de passe.'
         reactionSimple: 'C’était une fausse page. Un pirate a ton mot de passe. Change-le vite avec un adulte.'
       - id: appli
+        court: 'J’ouvre moi-même l’appli'
         texte: 'J’ouvre moi-même l’appli GameBox, sans cliquer sur le mail.'
         qualite: bon
         reaction: 'Bien vu ! Dans l’appli, aucun message ne parle de suppression. Le mail était faux, et ton mot de passe est resté à toi.'
       - id: aide
+        court: 'Je montre le mail à mon père'
         texte: 'Je demande de l’aide à mon père et je lui montre l’adresse de l’expéditeur.'
         qualite: aide
         reaction: 'Ton père regarde l’adresse : « mail-verif.net, ce n’est pas GameBox. » Vous supprimez le mail ensemble.'
@@ -197,15 +209,18 @@ etapes:
     question: Le compte à rebours continue. Que fais-tu ?
     choix:
       - id: installe
+        court: 'J’installe le nettoyeur'
         texte: 'Trois virus, c’est grave : j’installe le nettoyeur pour protéger mon téléphone.'
         qualite: risque
         reaction: 'Nettoyeur Pro n’enlève aucun virus. Il remplit ton écran de publicités et lit tes contacts. Cette fenêtre fait peur exprès, et elle trompe beaucoup de monde. Parles-en à un adulte pour désinstaller l’appli.'
         reactionSimple: 'Nettoyeur Pro est une fausse appli. Elle lit tes contacts. Avec un adulte, désinstalle-la.'
       - id: ferme
+        court: 'Je ferme la fenêtre'
         texte: 'Une vidéo ne peut pas savoir ça : je ferme la fenêtre.'
         qualite: bon
         reaction: 'Bien vu ! Une page web ne peut pas voir les virus de ton téléphone. Tu fermes l’onglet et la vidéo reprend.'
       - id: aide
+        court: 'J’en parle à un adulte en rentrant'
         texte: 'Je demande de l’aide à un adulte en rentrant, sans rien installer d’ici là.'
         qualite: aide
         reaction: 'Le soir, ta mère regarde avec toi : c’était une fausse alerte. Vous fermez l’onglet, il n’y a rien à installer.'

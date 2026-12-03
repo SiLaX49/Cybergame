@@ -1,6 +1,6 @@
 # Situations fiables (messages légitimes) : conception, première version
 
-Source : `docs/recherche/2026-10-28-messages-legitimes.md`. Validé par Noa le 28 octobre 2026 (échange en conversation).
+Source : `docs/recherche/2026-10-28-messages-legitimes.md`. Validé par l’équipe le 28 octobre 2026 (échange en conversation).
 
 ## Pourquoi
 

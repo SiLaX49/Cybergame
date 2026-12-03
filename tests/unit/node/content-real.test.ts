@@ -439,6 +439,17 @@ describe('contenu réel', () => {
     expect(missions.some((m) => m.etapes.some((e) => e.type === 'minijeu' && e.jeu === jeu))).toBe(true)
   })
 
+  // En 6e et 5e – 3e, le bouton d’un lieu affiche l’action courte : moins de lecture avant de jouer.
+  it.each(parcours.filter((m) => !m.tranches.includes('lycee')).map((m) => [m.id, m] as const))(
+    '%s : chaque choix de lieu a un libellé court de 8 mots au plus',
+    (_id, m) => {
+      const fautifs = m.etapes.flatMap((e) =>
+        e.type === 'lieu' ? e.choix.filter((c) => !c.court || mots(c.court).length > 8).map((c) => `${e.id}.${c.id}`) : [],
+      )
+      expect(fautifs).toEqual([])
+    },
+  )
+
   const THEMES_PARCOURS = ['phishing', 'jeux-achats', 'comptes', 'vie-privee', 'desinformation', 'appareils']
 
   it.each(THEMES_PARCOURS)('%s : un parcours de l’île pour les 6e', (theme) => {
@@ -634,7 +645,7 @@ describe('contenu réel', () => {
       }
     })
 
-    it.each(lycee)('%s : relu (vie-privee et appareils relus par Noa le 2026-10-28), aucun brouillon', (_id, m) => {
+    it.each(lycee)('%s : relu (vie-privee et appareils relus par l’équipe le 2026-10-28), aucun brouillon', (_id, m) => {
       if (m.theme === 'vie-privee' || m.theme === 'appareils') expect(m.relecture?.statut).toBe('relue-interne')
       else if (m.relecture) expect(m.relecture.statut).not.toBe('a-relire')
     })

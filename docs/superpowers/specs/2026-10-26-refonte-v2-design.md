@@ -1,11 +1,11 @@
 # Refonte V2 : tableau de bord, défis et octets
 
 - **Statut** : réalisée (branche `feat/design-v2`)
-- **Origine** : maquette « Cyber Academy » fournie par Noa le 26 octobre 2026 : « je veux tout pareil, l’organisation de la page, le menu, les couleurs, le design ». Puis : « des compteurs peuvent être bien mais il faut qu’il gagne quelque chose, mets en place un système monétique dans le jeu qui permet de récompenser les gens qui réussissent mais aussi ceux qui apprennent de leur erreur, pas de base de données pour l’instant ».
+- **Origine** : maquette « Cyber Academy » fournie par l’équipe le 26 octobre 2026 : « je veux tout pareil, l’organisation de la page, le menu, les couleurs, le design ». Puis : « des compteurs peuvent être bien mais il faut qu’il gagne quelque chose, mets en place un système monétique dans le jeu qui permet de récompenser les gens qui réussissent mais aussi ceux qui apprennent de leur erreur, pas de base de données pour l’instant ».
 
 ## Ce qui change par rapport au cahier de conception du 24 septembre
 
-La règle « aucun score chiffré affiché, aucun classement » est levée **pour les scores** à la demande de Noa : les octets s’affichent. Le **classement entre joueurs** reste exclu. Il demanderait des comptes, un serveur et des données d’élèves mineurs, et Noa ne veut pas de base de données pour l’instant. À la place de la colonne « Leaderboard » de la maquette, il y a un classement des îles de l’élève (contre soi-même). « Aucune donnée ne quitte l’appareil » reste vrai.
+La règle « aucun score chiffré affiché, aucun classement » est levée **pour les scores** à la demande de l’équipe : les octets s’affichent. Le **classement entre joueurs** reste exclu. Il demanderait des comptes, un serveur et des données d’élèves mineurs, et l’équipe ne veut pas de base de données pour l’instant. À la place de la colonne « Leaderboard » de la maquette, il y a un classement des îles de l’élève (contre soi-même). « Aucune donnée ne quitte l’appareil » reste vrai.
 
 ## Décisions
 

@@ -88,6 +88,6 @@ function terminer() {
 .qui { display: grid; margin: 0; line-height: 1.3; }
 .qui strong { font-weight: 600; }
 .qui span { font-size: 0.875rem; color: var(--texte-doux); }
-.retour { margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--bord-fort); }
-.personne[data-place='cercle'] .retour { border-left-color: var(--bon); }
+.retour { margin: 0; padding: 0.75rem 1rem; border-radius: var(--rayon); background: var(--surface-2); }
+.personne[data-place='cercle'] .retour { background: var(--bon-fond); }
 </style>

@@ -52,7 +52,7 @@ const bientot = computed(() => parcoursBientot(infos.value))
 .ile-perso { position: absolute; left: 30%; bottom: 30%; height: 45%; width: auto; transform: translateX(-50%); }
 .ile-etiquette {
   display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--bord-fort);
-  border-radius: 14px; padding: 0.2em 0.6em; font-size: 0.85em; text-align: center; box-shadow: 0 3px 0 var(--bord-fort);
+  border-radius: 14px; padding: 0.2em 0.6em; font-size: 0.85em; text-align: center; box-shadow: var(--ombre-etiquette);
 }
 .ile-etiquette strong { font-family: var(--police-titres); }
 .ile-lien:hover .ile-etiquette { border-color: var(--primaire); }

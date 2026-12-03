@@ -46,7 +46,7 @@ function allerAuContenu() {
 .lien-evitement { position: absolute; left: -999px; }
 .lien-evitement:focus { left: 1rem; top: 1rem; z-index: 30; }
 .alerte-stockage {
-  background: var(--aide-fond); color: var(--texte); border-left: 4px solid var(--aide);
+  background: var(--aide-fond); color: var(--texte); border: 1px solid var(--aide);
   border-radius: var(--rayon-btn); padding: 0.75rem 1rem; margin-block: 1rem;
 }
 .coquille { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }

@@ -2,7 +2,7 @@
 
 - **Date** : 2026-10-07
 - **Statut** : à valider
-- **Origine** : demande de Noa — « que ça ne fasse pas trop basique et IA », « vraiment axé sur l’accessibilité », « un beau visuel », en s’inspirant de marques connues. Choix faits avec le compagnon visuel : direction **A, ludique et colorée** (façon Duolingo / Kahoot), typographie **Fredoka (titres, boutons) + Atkinson Hyperlegible (texte)**, **mode sombre** automatique avec réglage, **Hulotte** mascotte de tout le site.
+- **Origine** : demande de l’équipe — « que ça ne fasse pas trop basique et IA », « vraiment axé sur l’accessibilité », « un beau visuel », en s’inspirant de marques connues. Choix faits avec le compagnon visuel : direction **A, ludique et colorée** (façon Duolingo / Kahoot), typographie **Fredoka (titres, boutons) + Atkinson Hyperlegible (texte)**, **mode sombre** automatique avec réglage, **Hulotte** mascotte de tout le site.
 
 ## 1. Objectif
 

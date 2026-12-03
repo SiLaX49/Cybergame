@@ -159,11 +159,11 @@ function terminer() {
 .blocs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .bloc {
   min-height: 44px; padding: 0.5rem 1rem; font: inherit; font-weight: 600; color: var(--texte);
-  background: var(--surface); border: 1px solid var(--bord-fort); border-bottom-width: 4px; border-radius: 10px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--bord-fort); border-radius: 10px; box-shadow: var(--ombre-legere); cursor: pointer;
   transition: transform var(--duree) var(--courbe), background-color var(--duree) var(--courbe);
 }
 @media (hover: hover) { .bloc:not(:disabled):hover { background: var(--surface-2); } }
-.bloc:not(:disabled):active { transform: translateY(2px); }
+.bloc:not(:disabled):active { transform: scale(0.96); }
 .bloc:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .bloc:disabled { color: var(--texte-doux); cursor: not-allowed; }
 .conseils { margin: 0.25rem 0 0; padding-left: 1.25rem; }

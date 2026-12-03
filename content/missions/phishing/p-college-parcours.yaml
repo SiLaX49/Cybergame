@@ -21,14 +21,17 @@ etapes:
     question: Trois copains viennent de le partager à leur tour. Que fais-tu ?
     choix:
       - id: partage
+        court: 'Je remplis et je partage'
         texte: Je remplis le formulaire avec mes infos, puis je partage le message à dix amis.
         qualite: risque
         reaction: 'Aucun casque n’arrive. Ton nom, ta date de naissance, ton numéro et ton adresse sont dans une liste revendue à des arnaqueurs, et tes dix amis ont reçu le piège de ta part. Ces chaînes marchent justement parce que tout le monde les fait tourner. Préviens ceux à qui tu l’as envoyée.'
       - id: reglement
+        court: 'Je lis le règlement épinglé'
         texte: Avant de remplir quoi que ce soit, je lis le règlement épinglé par Zélie Nova.
         qualite: bon
         reaction: 'Bien vu. Sur le vrai compte de Zélie, le règlement est clair : pour participer, il suffit de commenter son post. Aucun formulaire, aucun partage obligatoire. Tu le dis dans le groupe, pour que personne ne remplisse le formulaire.'
       - id: aide
+        court: 'Je demande à ma tante'
         texte: 'Je demande de l’aide à ma tante, qui suit Zélie Nova depuis des années.'
         qualite: aide
         reaction: 'Ta tante fronce les sourcils : « Partager à dix amis pour valider ? C’est une chaîne, pas un concours. » Elle te montre le règlement épinglé par Zélie : il suffit de commenter son post.'
@@ -56,18 +59,21 @@ etapes:
     question: Il est 21 h 40. Que fais-tu ?
     choix:
       - id: paie
+        court: 'Je paie 2,99 € avec ma carte'
         texte: 'Un casque à 150 € pour 2,99 € de frais : je paie vite avec ma carte ado.'
         qualite: risque
         suite: carte-ado
         route: je paie les frais
         reaction: 'La « boutique » garde les numéros de ta carte. Le lendemain, trois achats que tu n’as pas faits apparaissent, et aucun casque n’arrive. Ce piège vise ceux qui ont vraiment participé au concours : il trompe beaucoup de monde. Préviens vite tes parents pour faire bloquer la carte.'
       - id: verifie
+        court: 'Je vérifie sur le vrai compte'
         texte: Je vérifie moi-même sur le vrai compte de Zélie qui sont les gagnants.
         qualite: bon
         suite: fausse-boutique
         route: je vérifie moi-même
         reaction: 'Bien vu. Sur le vrai compte, zelie.nova, une story épinglée prévient : « Je n’écris jamais aux gagnants en DM. Orkan Gear les contacte par mail. » Le compte qui t’a écrit a un mot en plus dans son nom, et il a été créé il y a neuf jours.'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: 'Je demande de l’aide à ma mère avant de payer quoi que ce soit, même 2,99 €.'
         qualite: aide
         suite: avec-maman
@@ -96,14 +102,17 @@ etapes:
     question: Le lien sponsorisé est sous ta souris. Que fais-tu ?
     choix:
       - id: premier
+        court: 'Je clique sur la « Boutique officielle »'
         texte: Je clique sur la « Boutique officielle » en tête de liste et je crée mon espace gagnants Zélie Nova.
         qualite: risque
         reaction: 'La page copie parfaitement Orkan Gear. Pour entrer dans ton « espace gagnant », elle demande ton mail et un mot de passe. Tu mets le même que pour SnapTalk, comme beaucoup de gens. Le soir, quelqu’un s’en sert pour essayer d’entrer dans ton compte SnapTalk. Change-le vite.'
       - id: adresse
+        court: 'Je retrouve la vraie adresse'
         texte: 'Une pub peut mentir : je retrouve l’adresse du site sur le compte Orkan Gear que je suis déjà.'
         qualite: bon
         reaction: 'Bien vu. Le vrai compte d’Orkan Gear renvoie vers orkan-gear.fr, où un bandeau prévient : « De faux sites utilisent notre nom. Nous ne demandons jamais de frais aux gagnants. » L’autre adresse a juste payé pour apparaître en premier. Tu signales cette publicité au moteur de recherche.'
       - id: aide
+        court: 'Je demande à la documentaliste'
         texte: Je demande de l’aide à la documentaliste pour trouver avec Lina laquelle est la vraie.
         qualite: aide
         reaction: 'La documentaliste vous montre le mot « Sponsorisé » : « C’est une publicité. N’importe qui peut en acheter une. » Sur le compte officiel de la marque, vous trouvez la vraie adresse, orkan-gear.fr, et vous signalez la fausse publicité.'
@@ -129,14 +138,17 @@ etapes:
     question: Le groupe s’emballe. Que fais-tu ?
     choix:
       - id: silence
+        court: 'Je ne dis rien'
         texte: 'Je ne dis rien dans le groupe, pour ne pas vexer Enzo devant tout le monde.'
         qualite: risque
         reaction: 'Le soir, Enzo et deux autres paient les « frais ». Le lendemain, leurs cartes servent à des achats en ligne. Se taire pour ne pas vexer, c’est très humain, et l’arnaque compte aussi là-dessus. Il est encore temps de prévenir le groupe.'
       - id: explique
+        court: 'J’explique dans le groupe'
         texte: 'Enzo risque de payer ce soir : j’explique dans le groupe comment j’ai repéré le faux compte.'
         qualite: bon
         reaction: 'Bien vu. Tu postes les deux profils côte à côte : le vrai, et le faux avec son mot en plus. Enzo répond : « Ah ouais… merci, j’allais payer. » D’autres signalent le faux compte à leur tour. Lou, elle, a déjà payé : tu lui dis de prévenir ses parents tout de suite pour faire bloquer sa carte.'
       - id: aide
+        court: 'Je demande à mon père'
         texte: Je demande de l’aide à mon père pour trouver comment le dire à Enzo sans le vexer.
         qualite: aide
         reaction: 'Ton père te conseille d’écrire d’abord à Enzo en privé : « Je crois que c’est un faux compte, regarde. » Enzo te remercie, puis prévient lui-même le groupe. Lou, elle, a déjà payé : ton père lui conseille de prévenir ses parents tout de suite pour faire bloquer sa carte.'
@@ -161,14 +173,17 @@ etapes:
     question: Il est 21 h 55. Par quoi commences-tu ?
     choix:
       - id: attendre
+        court: 'J’attends demain'
         texte: 'Je ne dis rien ce soir : demain, je regarderai si d’autres achats sont passés.'
         qualite: risque
         reaction: 'Pendant la nuit, trois achats que tu n’as pas faits passent sur ta carte. Attendre de voir, beaucoup de gens le font, surtout quand ils ont un peu honte. Mais une carte se bloque en quelques minutes : il est encore temps d’aller voir tes parents.'
       - id: parents
+        court: 'Je préviens mes parents tout de suite'
         texte: 'Je vais tout de suite dans la cuisine montrer le DM à mes parents, pour faire bloquer la carte ce soir.'
         qualite: bon
         reaction: 'C’est le premier geste : bloquer la carte, tout de suite. Ton père fait opposition depuis l’appli de la banque pendant que tu lui montres le DM. Ta mère te dit : « Tu as bien fait de venir. Demain, on regarde les achats ensemble et on conteste ceux que tu n’as pas faits. »'
       - id: aide
+        court: 'Je demande à ma grande sœur'
         texte: 'Je demande de l’aide à ma grande sœur pour savoir comment l’annoncer à mes parents.'
         qualite: aide
         reaction: 'Ta sœur te dit : « Ce piège trompe aussi des adultes. Viens, on y va ensemble, tout de suite. » Dans la cuisine, ta mère fait opposition sur la carte depuis l’appli de la banque. Demain, elle contestera les achats que tu n’as pas faits.'
@@ -194,14 +209,17 @@ etapes:
     question: Le bus arrive au collège dans dix minutes. Que fais-tu ?
     choix:
       - id: efface
+        court: 'J’efface tout sans rien dire'
         texte: 'J’efface la conversation et je ne dis rien au groupe : personne n’a besoin de savoir.'
         qualite: risque
         reaction: 'La conversation disparaît, mais le faux compte reste en ligne. Le soir, Enzo paie les frais à son tour. Avoir honte est normal, et les arnaqueurs comptent sur ce silence. Tu peux encore prévenir Enzo, et signaler le compte depuis son profil.'
       - id: signale
+        court: 'Je capture, je signale, je préviens Enzo'
         texte: 'Je fais des captures, je signale le faux compte dans SnapTalk et je préviens Enzo que c’est un piège.'
         qualite: bon
         reaction: 'Bien vu. Tu gardes les captures du DM et du profil, puis tu signales le compte pour usurpation. À Enzo, tu écris : « Moi, j’ai payé hier, et j’ai dû faire bloquer ma carte. Ne paie pas. » Enzo répond : « Merci de l’avoir dit. » Deux autres signalent le compte à leur tour.'
       - id: aide
+        court: 'Je vais voir la CPE'
         texte: 'Je demande de l’aide à la CPE en arrivant, avec mes captures, pour qu’elle prévienne les élèves.'
         qualite: aide
         reaction: 'La CPE regarde tes captures : « Merci de me l’avoir dit, ça va protéger les autres. » Elle t’aide à signaler le compte, puis passe dans les classes : « Ne payez rien. Si vous avez payé, venez me voir : vous ne serez pas punis. » Enzo ne paie pas.'
@@ -226,14 +244,17 @@ etapes:
     question: Que fais-tu de cette conversation avec le faux compte ?
     choix:
       - id: efface
+        court: 'J’efface la conversation'
         texte: J’efface la conversation avec le faux compte et je passe à autre chose.
         qualite: risque
         reaction: 'La conversation disparaît, mais le faux compte, lui, reste en ligne. Ce soir, il écrit à d’autres élèves qui ont commenté le concours. Avoir honte est normal, et les arnaqueurs comptent sur ce silence. Tu peux encore signaler le compte depuis son profil.'
       - id: signale
+        court: 'Je capture et je signale'
         texte: Je fais des captures du message et du profil, puis je signale le faux compte.
         qualite: bon
         reaction: 'Bien vu. Tu gardes les captures et tu signales le compte pour usurpation dans SnapTalk. Ta mère ajoute : « Montre-les demain à la CPE. D’autres élèves ont peut-être reçu le même message. »'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: Je demande de l’aide à ma mère pour savoir qui d’autre il faudrait prévenir.
         qualite: aide
         reaction: 'Ta mère réfléchit : « Toute ta classe a pu recevoir ce message. Demain, va voir la CPE avec des captures, elle préviendra les élèves. » Vous faites les captures, puis vous signalez le compte ensemble.'
@@ -258,14 +279,17 @@ etapes:
     question: Maël hausse déjà les épaules. Que fais-tu ?
     choix:
       - id: attendre
+        court: 'Je lui dis d’attendre ce soir'
         texte: Je lui conseille d’attendre ce soir pour voir si d’autres achats passent sur sa carte.
         qualite: risque
         reaction: 'Dans la journée, deux achats de 60 € passent sur la carte. Le petit achat du matin servait à vérifier qu’elle marchait. Attendre paraît raisonnable, et beaucoup de gens font pareil. Il est encore temps de faire bloquer la carte avec un adulte.'
       - id: parents
+        court: 'Je l’encourage à appeler ses parents'
         texte: 'Chaque heure compte : j’encourage Maël à appeler ses parents depuis la vie scolaire, à la pause.'
         qualite: bon
         reaction: 'Bien vu. À la pause, Maël appelle sa mère depuis la vie scolaire. Elle fait opposition sur la carte depuis l’appli de sa banque, puis conteste l’achat de 4 €. Le soir, Maël t’écrit : « Elle m’a même pas crié dessus. »'
       - id: aide
+        court: 'On va voir la CPE ensemble'
         texte: 'Je demande de l’aide à la CPE avec Maël, comme elle l’a proposé à la classe.'
         qualite: aide
         reaction: 'La CPE rassure Maël : « Tu n’es pas puni. On appelle tes parents ensemble. » En dix minutes, la carte est bloquée, et sa mère va contester l’achat auprès de la banque.'
@@ -308,14 +332,17 @@ etapes:
     question: Ton téléphone est dans ta poche. Que fais-tu ?
     choix:
       - id: scanne
+        court: 'Je scanne et je me connecte'
         texte: 'Les 5e le font tous et le tirage est bientôt : je scanne et je me connecte.'
         qualite: risque
         reaction: 'La page ressemble à SnapTalk, mais elle garde ton mot de passe. Pendant le match, quelqu’un entre dans ton compte et envoie la photo du QR code à tous tes contacts. Ce piège reprend tous les appâts de l’île : il est fait pour tromper. Change ton mot de passe tout de suite.'
       - id: officiel
+        court: 'Je cherche sur le compte de l’AS'
         texte: Je cherche ce tirage sur le compte de l’association sportive du collège.
         qualite: bon
         reaction: 'Bien vu. Le compte de l’association sportive ne parle d’aucun tirage. De près, tu vois que le QR code est un autocollant collé par-dessus l’affiche. Tu préviens les 5e, qui arrêtent de scanner, et un surveillant le décolle. Le tournoi se termine sans qu’aucun compte ne soit volé.'
       - id: aide
+        court: 'Je demande au prof d’EPS'
         texte: 'Je demande de l’aide au prof d’EPS qui organise, avant que d’autres élèves scannent.'
         qualite: aide
         reaction: 'Le prof regarde l’affiche : le QR code est un autocollant collé par-dessus. « Ce n’est pas nous. » Il le décolle et, au micro, entre deux matchs, il prévient tout le gymnase de ne pas scanner. Le tournoi se termine sans qu’aucun compte ne soit volé.'

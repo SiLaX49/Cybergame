@@ -8,9 +8,9 @@ const simple = (texte: string, texteSimple?: string) => texteSimple ?? texte
 const indice = (id: string, passage?: string) => ({ id, libelle: id, passage })
 
 describe('ordreLecture', () => {
-  const textes = ['NoaGaming_Officiel', 'Gagne un iPhone : clique vite sur noa-cadeaux.xyz', 'Dernier jour !']
+  const textes = ['LumaGaming_Officiel', 'Gagne un iPhone : clique vite sur leo-cadeaux.xyz', 'Dernier jour !']
   it('trie par texte, puis par position dans le texte', () => {
-    const indices = [indice('jour', 'Dernier jour'), indice('lien', 'noa-cadeaux.xyz'), indice('gain', 'Gagne un iPhone'), indice('nom', 'Noa')]
+    const indices = [indice('jour', 'Dernier jour'), indice('lien', 'leo-cadeaux.xyz'), indice('gain', 'Gagne un iPhone'), indice('nom', 'Luma')]
     expect(ordreLecture(indices, textes).map((i) => i.id)).toEqual(['nom', 'gain', 'lien', 'jour'])
   })
   it('première apparition seulement : un passage répété compte à sa première place', () => {
@@ -21,7 +21,7 @@ describe('ordreLecture', () => {
     expect(ordreLecture(indices, textes).map((i) => i.id)).toEqual(['jour', 'absent', 'sans', 'vide'])
   })
   it('ne modifie pas la liste reçue', () => {
-    const indices = [indice('jour', 'Dernier jour'), indice('nom', 'Noa')]
+    const indices = [indice('jour', 'Dernier jour'), indice('nom', 'Luma')]
     ordreLecture(indices, textes)
     expect(indices.map((i) => i.id)).toEqual(['jour', 'nom'])
   })

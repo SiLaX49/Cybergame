@@ -21,14 +21,17 @@ etapes:
     question: Ta story est prête. Que fais-tu ?
     choix:
       - id: sticker
+        court: 'Je publie avec le lieu'
         texte: 'Je laisse le sticker de lieu proposé par l’appli et je publie.'
         qualite: risque
         reaction: 'Ta story montre à 380 personnes l’adresse de Jade et le jour de la fête. Le soir, deux garçons que personne ne connaît sonnent à la porte : « On a vu la story. » La mère de Jade les renvoie, mais l’ambiance retombe d’un coup. Ce sticker proposé par l’appli, beaucoup le laissent sans y penser. Tu peux encore le retirer de ta story.'
       - id: sans-lieu
+        court: 'Je publie sans le lieu'
         texte: 'J’enlève le sticker et je publie mon cadeau sans dire où on va.'
         qualite: bon
         reaction: 'Ta story montre juste le paquet et un « Ce soir 🎉 ». Les invités ont l’adresse dans le groupe de la fête, et personne d’autre ne la voit.'
       - id: aide
+        court: 'Je demande à ma grande sœur'
         texte: 'Je demande de l’aide à ma grande sœur, assise à côté, avant de publier.'
         qualite: aide
         reaction: 'Ta sœur jette un œil : « C’est l’adresse de Jade, pas la tienne. Elle la donne à qui elle veut. » Elle te montre comment enlever le sticker avant de publier.'
@@ -52,18 +55,21 @@ etapes:
     question: Cette photo te gêne. Que fais-tu ?
     choix:
       - id: laisse
+        court: 'Je réponds « grave 😂 »'
         texte: 'Je réponds « grave 😂 » pour ne pas casser l’ambiance de la fête.'
         qualite: risque
         suite: dimanche
         route: je laisse la photo
         reaction: 'La photo reste en public, avec ton nom dessus. Lundi, des élèves d’autres classes la repartagent et t’appellent « Gâteau ». Beaucoup se taisent pour ne pas passer pour le rabat-joie de la soirée. Il n’est pas trop tard pour en parler : une photo peut toujours être retirée.'
       - id: ecrit-malo
+        court: 'Je demande à Malo de la retirer'
         texte: 'J’écris à Malo en privé pour qu’il retire la photo et mon nom.'
         qualite: bon
         suite: reglages
         route: j’écris à Malo
         reaction: 'Malo répond : « Ah, désolé, je pensais que ça te faisait rire. » Il retire la photo dans la minute. Tu as dit simplement ce qui te gênait, et ça a suffi.'
       - id: aide
+        court: 'Je demande à la mère de Jade'
         texte: 'Je demande de l’aide à la mère de Jade, qui prépare les crêpes à côté.'
         qualite: aide
         suite: cuisine
@@ -92,14 +98,17 @@ etapes:
     question: Que règles-tu ?
     choix:
       - id: suggestions
+        court: 'J’active les suggestions'
         texte: 'J’active les suggestions : comme ça, je verrai toutes les photos de moi.'
         qualite: risque
         reaction: 'Tes amis t’identifient maintenant en un clic, et ces photos arrivent seules sur ton profil, même celles où tu n’es pas à ton avantage. L’appli reconnaît ton visage partout. Cette bulle avait l’air pratique, elle est faite pour ça. Tu peux revenir dans les réglages et tout couper.'
       - id: valider
+        court: '« Mes amis », et je valide chaque photo'
         texte: 'Une photo de moi, c’est moi qui décide : « Mes amis », et je valide chaque photo.'
         qualite: bon
         reaction: 'Désormais, seuls tes amis peuvent t’identifier, et rien n’arrive sur ton profil sans ton accord. Tu laisses aussi les suggestions de visage éteintes.'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: 'Je demande de l’aide à ma mère pour comprendre ces réglages et les choisir.'
         qualite: aide
         reaction: 'Ta mère lit chaque réglage avec toi. Vous choisissez « Mes amis » et la validation avant affichage, et vous laissez les suggestions de visage éteintes.'
@@ -124,14 +133,17 @@ etapes:
     question: Ta vidéo est prête. Que fais-tu ?
     choix:
       - id: poste
+        court: 'Je la publie pour tout le monde'
         texte: 'Je la publie pour tout le monde : sur le moment, ils riaient tous.'
         qualite: risque
         reaction: 'La vidéo fait 2 000 vues en une journée. Sacha, lui, ne rit pas : sa chute tourne dans tout le collège et il te demande de l’enlever. Samedi, tu as ressenti cette gêne avec la photo de Malo. Tu peux encore retirer la vidéo et t’excuser.'
       - id: accord
+        court: 'Je leur demande d’abord'
         texte: 'J’envoie d’abord la vidéo à Sacha, Jade et Lina pour savoir s’ils sont d’accord.'
         qualite: bon
         reaction: 'Jade et Lina disent oui. Sacha préfère qu’on coupe sa chute. Tu enlèves le passage, et la vidéo part dans le groupe de la fête, pas en public.'
       - id: aide
+        court: 'Je demande à la CPE'
         texte: 'Je demande de l’aide à la CPE pour savoir ce que j’ai le droit de poster.'
         qualite: aide
         reaction: 'La CPE t’explique : chaque personne filmée doit être d’accord avant une publication. Tu poses la question à tes amis, et Sacha préfère qu’on coupe sa chute.'
@@ -156,14 +168,17 @@ etapes:
     question: Par quoi commences-tu ?
     choix:
       - id: revanche
+        court: 'Je publie une photo gênante de Malo'
         texte: 'Je publie à mon tour une photo gênante de Malo, pour qu’il voie ce que ça fait.'
         qualite: risque
         reaction: 'Malo se vexe, ses amis commentent, et il y a maintenant deux photos gênantes en ligne au lieu d’une. La tienne est toujours là. Avoir envie de se venger, c’est humain. Tu peux retirer ta publication, puis demander à Malo de retirer la sienne.'
       - id: demande
+        court: 'J’écris à Malo en privé'
         texte: 'J’écris à Malo en privé : « Cette photo me gêne, tu peux la retirer avec mon nom ? »'
         qualite: bon
         reaction: 'Malo répond dans l’heure : « Ah, désolé, je pensais que ça te faisait rire, puisque tu as mis “grave”. » Il retire la photo et ton identification. Tu as dit simplement ce qui te gênait, même après coup, et ça a suffi.'
       - id: aide
+        court: 'Je demande à ma mère'
         texte: 'Je demande de l’aide à ma mère pour savoir comment le dire à Malo.'
         qualite: aide
         reaction: 'Ta mère t’écoute : « Tu as le droit de changer d’avis sur une photo de toi. » Elle t’aide à écrire un message simple à Malo. Il retire la photo et ton identification dans l’heure.'
@@ -189,14 +204,17 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: attendre
+        court: 'Je laisse tomber'
         texte: 'Je laisse tomber : les stories disparaissent au bout de 24 heures, de toute façon.'
         qualite: risque
         reaction: 'Les stories disparaissent, mais d’autres captures ont été faites entre-temps, et n’importe qui peut encore t’identifier. Lundi, la photo circule toujours. Se dire que ça va s’effacer tout seul, c’est tentant. Tu peux encore signaler les captures dans l’appli et changer tes réglages.'
       - id: signale
+        court: 'Je signale et je règle mes identifications'
         texte: 'Je signale les deux stories dans l’appli, puis je règle qui peut m’identifier sur « Mes amis ».'
         qualite: bon
         reaction: 'Bien vu. Tu signales les deux stories : une photo de toi publiée sans ton accord. Puis, dans les réglages, tu choisis « Mes amis » et la validation de chaque photo avant qu’elle arrive sur ton profil.'
       - id: aide
+        court: 'Je demande à mon père'
         texte: 'Je demande de l’aide à mon père pour signaler les stories et choisir mes réglages.'
         qualite: aide
         reaction: 'Ton père lit les réglages avec toi. Vous signalez les deux stories, puis vous choisissez « Mes amis » et la validation avant affichage. « Si ça continue lundi, on en parle au CPE. »'
@@ -221,14 +239,17 @@ etapes:
     question: Que fais-tu ?
     choix:
       - id: commente
+        court: 'Je réponds sous la photo'
         texte: 'Je réponds sous la photo à celui qui se moque, devant tout le monde.'
         qualite: risque
         reaction: 'Ton commentaire énervé fait remonter la photo chez tout le monde, et les moqueries repartent de plus belle. Répondre à chaud, c’est tentant quand on est vexé·e. Tu peux supprimer ton commentaire, puis parler à Malo au calme.'
       - id: parle
+        court: 'Je parle à Malo au calme'
         texte: 'Au calme, Malo m’écoutera : je l’attends avec elle pour lui expliquer.'
         qualite: bon
         reaction: 'Malo arrive, un peu gêné : « Je pensais que ça te faisait rire. » Il retire la photo et ton identification devant vous. La mère de Jade lui rappelle qu’on demande toujours avant de publier quelqu’un.'
       - id: aide
+        court: 'Je demande à Jade'
         texte: 'Je demande de l’aide à Jade aussi : c’est sa fête, et Malo l’écoute.'
         qualite: aide
         reaction: 'Jade vous rejoint. À trois, vous expliquez à Malo ce qui te gêne. Il retire la photo et ton identification, et il s’excuse.'
@@ -252,14 +273,17 @@ etapes:
     question: La photo circule encore sur ce compte. Que fais-tu ?
     choix:
       - id: laisse-tomber
+        court: 'Je laisse tomber'
         texte: 'Je laisse tomber : tout le monde l’a vue, c’est trop tard de toute façon.'
         qualite: risque
         reaction: 'Le compte garde la photo et en publie d’autres, d’autres élèves. Tu avais envie que tout le monde oublie : c’est humain. Mais il n’est jamais trop tard pour signaler une photo publiée sans accord. Bloque et signale ce compte, ton père t’aide pour la suite.'
       - id: signale
+        court: 'Je capture et je signale'
         texte: 'Je fais une capture, puis je signale la story à SnapTalk avec mon père.'
         qualite: bon
         reaction: 'Ton père t’explique : publier ta photo sans ton accord porte atteinte à ton droit à l’image. Vous signalez la story pour ce motif. Si la plateforme ne la retire pas, il pourra appeler le 3018, qui peut demander le retrait à la plateforme, ou adresser une plainte à la CNIL.'
       - id: aide
+        court: 'J’appelle le 3018 avec mon père'
         texte: 'Je demande de l’aide au 3018 avec mon père, pour faire retirer la photo.'
         qualite: aide
         reaction: 'Ton père appelle le 3018, gratuit et anonyme, que tu peux aussi appeler toi-même. L’écoutante vous explique comment signaler la story, et elle peut demander elle-même son retrait à la plateforme. Deux jours plus tard, la photo a disparu.'
@@ -284,14 +308,17 @@ etapes:
     question: Jade te demande ton avis. Que lui conseilles-tu ?
     choix:
       - id: lien-ouvert
+        court: 'Un lien ouvert à tous'
         texte: 'Le lien ouvert à tous : c’est pratique, chacun ajoute ses photos.'
         qualite: risque
         reaction: 'Le lien est copié dans un groupe, puis dans un autre. Trois jours plus tard, des inconnus regardent les photos de la fête, avec vos visages et la maison de Jade. Cette option était la plus simple, c’est pour ça qu’on la choisit souvent. Jade peut encore désactiver le lien.'
       - id: invites
+        court: 'Un album entre invités'
         texte: 'Une fête entre invités, un album entre invités : chacun peut retirer sa photo.'
         qualite: bon
         reaction: 'Jade ajoute les invités un par un. Chacun peut retirer sa photo s’il ne l’aime pas. L’album reste entre vous.'
       - id: aide
+        court: 'Je demande au père de Jade'
         texte: 'Je demande de l’aide au père de Jade pour choisir qui verra l’album.'
         qualite: aide
         reaction: 'Le père de Jade vous montre l’option « Invités seulement ». Il ajoute : avant de mettre une photo, on vérifie que les personnes dessus sont d’accord.'

@@ -28,3 +28,24 @@ export const GESTES_TELEPHONE: Record<Geste, { icone: Component; banniere: strin
 
 /** Le schéma impose un geste à chaque choix sauf « aide », qui demande de l'aide par défaut. */
 export const gesteDuChoix = (c: { geste?: Geste; qualite: Qualite }): Geste => c.geste ?? 'demander-aide'
+
+/** Verbe affiché sur la carte de chaque geste, à la place d’une phrase à lire. */
+export const LIBELLES_GESTES: Record<Geste, string> = {
+  repondre: 'Répondre',
+  'ouvrir-lien': 'Ouvrir le lien',
+  'se-connecter': 'Me connecter',
+  telecharger: 'Télécharger',
+  installer: 'Installer',
+  payer: 'Payer',
+  partager: 'Partager',
+  verifier: 'Vérifier autrement',
+  bloquer: 'Bloquer',
+  signaler: 'Signaler',
+  ignorer: 'Ignorer',
+  supprimer: 'Supprimer',
+  'demander-aide': 'Demander de l’aide',
+  fermer: 'Fermer',
+  regler: 'Changer le réglage',
+  deconnecter: 'Me déconnecter',
+  'changer-mdp': 'Changer mon mot de passe',
+}

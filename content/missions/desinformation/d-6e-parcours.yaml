@@ -22,15 +22,18 @@ etapes:
     question: Que fais-tu de cette nouvelle ?
     choix:
       - id: fais-passer
+        court: 'Je préviens toute ma classe'
         texte: 'Une journée à la maison ? Je préviens vite toute ma classe.'
         qualite: risque
         reaction: 'Tu n’as rien inventé, et beaucoup d’élèves auraient fait pareil. Mais le chauffage marche très bien : le collège reste ouvert. Deux copains n’ont pas préparé leur sac pour demain. Tu peux encore les prévenir que c’était une rumeur.'
         reactionSimple: 'C’était une rumeur : le collège reste ouvert. Tu peux prévenir tes copains que c’était faux.'
       - id: attendre-college
+        court: 'Je ne répète rien'
         texte: 'Le collège ne l’a pas annoncé : je ne répète rien pour l’instant.'
         qualite: bon
         reaction: 'Bien vu ! Une vraie fermeture, le collège l’annonce lui-même aux familles, par message. Aucun message n’est arrivé.'
       - id: aide
+        court: 'Je demande à la CPE'
         texte: 'Je demande de l’aide à la CPE pour savoir si le collège est vraiment fermé.'
         qualite: aide
         reaction: 'La CPE sourit : « Le chauffage marche très bien. Si on fermait, vos parents recevraient un message. »'
@@ -57,15 +60,18 @@ etapes:
     question: Tu as envie d’en parler à toute ta classe. Que fais-tu ?
     choix:
       - id: raconte
+        court: 'Je le raconte demain'
         texte: 'Il y a des preuves en page 12, alors je le raconte demain.'
         qualite: risque
         reaction: 'Beaucoup de gens pensent comme toi : ce qui est imprimé paraît sérieux. Mais ce magazine invente des histoires pour se vendre. Aucun scientifique n’a jamais vu de sirène. Tu peux en parler comme d’une blague, pas comme d’une vraie info.'
         reactionSimple: 'Ce magazine invente des histoires pour se vendre. Les sirènes n’existent pas. Tu peux en rire, sans y croire.'
       - id: compare
+        court: 'Je cherche dans des journaux connus'
         texte: 'Je cherche si des journaux connus ou des scientifiques en parlent.'
         qualite: bon
         reaction: 'Bonne enquête ! Aucun journal connu n’en parle, et aucun scientifique. Une vraie découverte ferait la une partout.'
       - id: aide
+        court: 'Je demande à mon père'
         texte: 'Je demande de l’aide à mon père pour savoir si ce magazine raconte des choses vraies.'
         qualite: aide
         reaction: 'Ton père sourit : « Ce magazine raconte des histoires incroyables chaque semaine pour se vendre. » Vous en riez ensemble.'
@@ -91,15 +97,18 @@ etapes:
     question: Ton cousin veut l’envoyer à toute la famille. Que fais-tu ?
     choix:
       - id: partage
+        court: 'Je la partage aussi'
         texte: 'Je la partage aussi : trois millions de vues, ça ne peut pas être faux.'
         qualite: risque
         reaction: 'La vidéo a été fabriquée par une intelligence artificielle. Ta tante y croit et la montre à ses collègues. Beaucoup de gens se font avoir : ces vidéos sont de plus en plus réussies. Tu peux encore prévenir ta famille que c’était faux.'
         reactionSimple: 'La vidéo a été fabriquée par une IA. Ta tante y croit. Préviens ta famille que c’était faux.'
       - id: details
+        court: 'Je regarde les détails'
         texte: 'Je regarde les détails : les pattes et l’eau sont bizarres.'
         qualite: bon
         reaction: 'Bien vu ! Les pattes changent de forme et l’eau ne fait pas d’éclaboussures normales. C’est une vidéo fabriquée par IA.'
       - id: aide
+        court: 'Je demande à ma grande sœur'
         texte: 'Je demande de l’aide à ma grande sœur pour savoir si cette vidéo est vraie ou fabriquée.'
         qualite: aide
         reaction: 'Ta sœur regarde le compte : il ne publie que des vidéos fabriquées par IA. Vous prévenez ton cousin.'
@@ -141,15 +150,18 @@ etapes:
     question: Que fais-tu de ce message ?
     choix:
       - id: transfere
+        court: 'J’envoie le message à 10 amis'
         texte: 'J’envoie le message à 10 amis de ma liste de contacts.'
         qualite: risque
         reaction: 'SnapTalk reste gratuit : c’était un message en chaîne, une vieille rumeur qui revient souvent. Tes 10 amis l’envoient à leur tour, et il inquiète des centaines de personnes. Beaucoup tombent dans le piège. Tu peux encore prévenir tes amis que c’était faux.'
         reactionSimple: 'C’était une fausse rumeur. Tes amis l’ont envoyée à d’autres. Préviens-les que c’était faux.'
       - id: officiel
+        court: 'Je ne transfère pas'
         texte: 'Je ne transfère pas : un vrai changement serait annoncé par l’appli.'
         qualite: bon
         reaction: 'Bien vu ! Une appli annonce elle-même ses changements, dans l’appli ou sur son site. Ce message en chaîne était faux.'
       - id: aide
+        court: 'Je demande à mes parents'
         texte: 'Je demande de l’aide à mes parents pour savoir si SnapTalk devient vraiment payant.'
         qualite: aide
         reaction: 'Ta mère cherche sur le site officiel de SnapTalk : rien de tel. « Ces messages en chaîne reviennent tout le temps. »'
@@ -175,15 +187,18 @@ etapes:
     question: Ton exposé est pour vendredi. Que fais-tu ?
     choix:
       - id: copie
+        court: 'Je le recopie'
         texte: 'Tout le monde connaît ça : je le recopie dans mon exposé.'
         qualite: risque
         reaction: 'Ta prof t’explique que c’est une légende : les autruches ne cachent pas leur tête dans le sable. Elles se couchent au sol pour se cacher. Beaucoup de gens croient cette idée. Tu peux corriger ton exposé avant vendredi.'
         reactionSimple: 'C’est une légende. Les autruches se couchent au sol pour se cacher. Corrige ton exposé.'
       - id: deux-sources
+        court: 'Je vérifie dans un livre'
         texte: 'Ce site n’a ni auteur ni date : je vérifie dans un livre ou un site sérieux.'
         qualite: bon
         reaction: 'Bonne enquête ! Le livre du CDI explique que c’est une légende : l’autruche se couche au sol pour se cacher. Ton exposé est juste.'
       - id: aide
+        court: 'Je demande à ma prof'
         texte: 'Je demande de l’aide à ma prof pour trouver un site sérieux sur les animaux.'
         qualite: aide
         reaction: 'Ta prof te montre le site d’un musée d’histoire naturelle, avec un auteur et une date. Tu y trouves la bonne réponse.'

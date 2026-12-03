@@ -101,7 +101,7 @@ onUnmounted(arreterChrono)
 
 <style scoped>
 .consigne { color: var(--texte-doux); }
-.carte-tri { margin: 1rem 0; font-size: 1.15em; border-left: 8px solid var(--primaire); }
+.carte-tri { margin: 1rem 0; font-size: 1.15em; }
 .tri-categories { margin: 1rem 0; }
 .tri-categories .btn { flex: 1 1 10rem; }
 .retour { margin: 1rem 0; }

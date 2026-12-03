@@ -58,7 +58,7 @@ Nouveau champ de mission, obligatoire pour un thème sensible (règle dans `vali
 ```yaml
 relecture:
   statut: a-relire        # a-relire | relue-interne | relue-association
-  par: Noa M. ; relecture protection de l’enfance   # obligatoire sauf a-relire
+  par: Équipe Cyber Réflexes ; relecture protection de l’enfance   # obligatoire sauf a-relire
   date: 2026-10-20                                   # obligatoire sauf a-relire
 ```
 
@@ -72,7 +72,7 @@ relecture:
 Décision du 2026-10-06 : publication après relecture interne ; l’association relit plus tard, sans bloquer la publication. Une mission passe à `relue-interne` quand ces trois verrous sont passés :
 1. **Tests automatiques** de la section 5 (formules culpabilisantes, 3018, vocabulaire explicite, rôles, récupérations…) : verts.
 2. **Relecture « protection de l’enfance »** dédiée, distincte de la relecture de contenu habituelle, avec une grille écrite à partir des sources de la section 5 (nonauharcelement.education.gouv.fr, e-Enfance / 3018, CNIL, internet-signalement.gouv.fr, protocole pHARe) ; toutes ses remarques sont traitées.
-3. **Relecture humaine** par Noa, et si possible par un enseignant, un ou une CPE ou une infirmière scolaire, à partir de la fiche enseignant imprimable et d’un export lisible de tous les textes (script `npm run export:relecture` qui écrit un Markdown par mission dans `dist-relecture/`).
+3. **Relecture humaine** par l’équipe, et si possible par un enseignant, un ou une CPE ou une infirmière scolaire, à partir de la fiche enseignant imprimable et d’un export lisible de tous les textes (script `npm run export:relecture` qui écrit un Markdown par mission dans `dist-relecture/`).
 
 ### 4.4 La relecture par une association (plus tard)
 Le même export sert de dossier d’envoi (candidate naturelle : **e-Enfance**, qui opère le 3018 ; en complément : l’association Hugo !, l’Unaf pour les fiches familles). Les retours sont intégrés comme une correction de contenu ordinaire, puis le statut passe à `relue-association`.

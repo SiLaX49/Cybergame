@@ -79,10 +79,10 @@ const echeance = computed(() =>
 .outils-carte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0 0 1rem; }
 /* État « activée » visible sans la couleur seule : fond, barre à gauche et coche (comme .choix-btn). */
 .bascule-vue[aria-pressed='true'] {
-  --btn-fond: var(--surface-2); --btn-bord: var(--primaire); --btn-ombre: var(--primaire-ombre);
-  box-shadow: inset 6px 0 0 var(--primaire), 0 4px 0 var(--btn-ombre);
+  --btn-fond: var(--surface-2); --btn-bord: var(--primaire);
+  box-shadow: 0 0 0 2px var(--primaire), var(--ombre-legere);
 }
-.bascule-vue[aria-pressed='true']:focus-visible { box-shadow: inset 6px 0 0 var(--primaire), 0 0 0 6px var(--focus-lisere), 0 4px 0 var(--btn-ombre); }
+.bascule-vue[aria-pressed='true']:focus-visible { box-shadow: 0 0 0 2px var(--primaire), 0 0 0 6px var(--focus-lisere); }
 .rappel { margin-bottom: 1.5rem; }
-.rappel-du { --encadre-trait: var(--primaire); border-width: 3px; border-left-width: 10px; }
+.rappel-du { --encadre-trait: var(--primaire); }
 </style>
