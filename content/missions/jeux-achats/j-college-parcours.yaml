@@ -127,7 +127,7 @@ etapes:
     id: nouveau-compte
     lieu: Le salon
     decor: salon
-    suite: affiche
+    suite: echange-ou-arnaque
     guide: 'Le soir, dans le salon, sur l’ordinateur familial, un nouveau compte t’écrit. Il s’appelle Nyx_Shop. « Pas rancunier ! Le Dragon à 9,99 € sur ma boutique gb-skins-market, paiement par carte, livraison en 2 min. » Sur le site, la carte de ton père est déjà enregistrée dans le navigateur : il suffit de cliquer sur « Payer ».'
     question: Ton père est dans la pièce à côté. Que fais-tu ?
     choix:
@@ -198,7 +198,7 @@ etapes:
     id: recup-pro
     lieu: Le salon
     decor: salon
-    suite: affiche
+    suite: echange-ou-arnaque
     guide: 'Le soir, dans le salon, un certain Recup_Pro t’écrit : « J’ai vu ton message sur le serveur. Je récupère les skins volés. 20 € de frais en carte cadeau, résultat garanti. » Ta mère regarde un film à côté de toi. Tu as tellement envie de revoir ton Néon.'
     question: Recup_Pro attend ta réponse. Que fais-tu ?
     choix:
@@ -298,6 +298,23 @@ etapes:
         truc: 'Ton père vient de payer la carte, tout semble sous contrôle. On baisse la garde.'
         parade: 'Une carte achetée en magasin reste un piège si le code part. Montre le message à ton père.'
     aRetenir: 'Le code d’une carte cadeau ne sert qu’à une chose : être entré par toi dans la boutique officielle. Le donner à quelqu’un, c’est lui donner l’argent.'
+
+  - type: minijeu
+    id: echange-ou-arnaque
+    jeu: swipe
+    config:
+      consigne: 'Glisse chaque situation du bon côté, ou utilise les boutons. Enchaîne les bonnes réponses pour faire une série.'
+      gauche: Arnaque
+      droite: 'Pas d’arnaque'
+      cartes:
+        - { id: outil, texte: 'Échanger ton skin avec l’outil d’échange du jeu', cote: droite, explication: 'L’outil du jeu fait passer les deux objets en même temps : personne ne peut partir avec le tien.' }
+        - { id: garant, texte: 'Passer par un « intermédiaire ✔ Trusted » choisi par l’autre joueur', cote: gauche, explication: 'N’importe qui peut écrire « Trusted » dans son pseudo. L’intermédiaire peut être son complice.' }
+        - { id: recup, texte: 'Récupérer ton skin volé contre 20 € de « frais »', cote: gauche, explication: 'Personne ne récupère un objet volé contre des frais. C’est une deuxième arnaque.' }
+        - { id: support, texte: 'Signaler le vol au support, depuis l’appli officielle du jeu', cote: droite, explication: 'Le support officiel ne fait jamais payer. C’est lui qu’on contacte, avec un adulte.' }
+        - { id: moitie, texte: 'Un skin rare à moitié prix, payé en code de carte cadeau', cote: gauche, explication: 'Le prix trop bas sert d’appât, et l’argent d’une carte cadeau ne se récupère pas.' }
+        - { id: boutique, texte: 'Acheter un skin dans la boutique du jeu, avec l’accord d’un parent', cote: droite, explication: 'La boutique officielle, avec un adulte d’accord : c’est sûr.' }
+        - { id: menace, texte: '« Fais l’échange dans 5 min, sinon ton compte saute »', cote: gauche, explication: 'Une menace pour te presser : garde une capture, bloque et signale.' }
+        - { id: alerte, texte: 'Les modérateurs du serveur épinglent une alerte sur les faux intermédiaires', cote: droite, explication: 'Une alerte publique des modérateurs : c’est une information utile, pas un piège.' }
 
   - type: lieu
     id: affiche
