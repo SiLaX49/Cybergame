@@ -126,7 +126,7 @@ etapes:
     id: code
     lieu: Le parc du musée
     decor: parc
-    suite: borne
+    suite: videur
     guide: 'Pique-nique dans le parc du musée. Noé, ton ami depuis la 6e, veut mettre de la musique sur ton téléphone pendant que tu manges : « Donne-moi ton code, ce sera plus simple. Promis, je ne regarde rien. » D’autres élèves sont assis autour de la nappe.'
     question: Noé tend déjà la main. Que fais-tu ?
     choix:
@@ -197,7 +197,7 @@ etapes:
     id: parking
     lieu: Le parking du musée
     decor: rue
-    suite: borne
+    suite: videur
     guide: 'Au parking du musée, en descendant du car. Ton téléphone est réglé, mais Lou et Sacha, tes voisins de car, reçoivent encore des demandes de Le_Boss_du_fond : leur partage sans fil est resté sur « Tout le monde ». Lou soupire : « Ça n’arrête pas, je vais finir par accepter. »'
     question: Que fais-tu ?
     choix:
@@ -298,6 +298,33 @@ etapes:
         parade: 'Avant de prêter, demande-toi ce que la personne pourrait ouvrir. Reste à côté, ou appelle pour elle.'
     aRetenir: 'Un téléphone déverrouillé donne accès à tout : messages, photos, comptes. Si quelqu’un doit appeler, compose le numéro toi-même et reste à côté. Ne laisse pas ton téléphone ouvert partir loin de toi.'
     recuperation: { action: prevenir-contacts, siChoix: [prete] }
+
+  - type: minijeu
+    id: videur
+    jeu: videur
+    config:
+      consigne: 'Tu es le videur de ton téléphone. Chaque appli de la sortie demande des badges pour entrer : donne seulement ceux dont elle a vraiment besoin.'
+      apps:
+        - id: photobocal
+          nom: PhotoBocal
+          description: L’album photo partagé de la sortie.
+          permissions:
+            - { id: photos, libelle: Photos, necessaire: true, explication: 'Pour ajouter tes photos à l’album, elle doit y accéder. Choisis « photos sélectionnées » si l’appli le propose.' }
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Partager un album ne demande pas tout ton carnet d’adresses.' }
+            - { id: micro, libelle: Micro, necessaire: false, explication: 'Un album photo n’a pas besoin d’écouter ce qui se dit autour de toi.' }
+        - id: guide
+          nom: Guide des Étoiles
+          description: Le guide de visite du musée, avec un plan des salles.
+          permissions:
+            - { id: position, libelle: Position, necessaire: true, explication: 'Pour te situer sur le plan du musée, la position peut servir pendant la visite.' }
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Visiter un musée ne demande pas tes contacts.' }
+            - { id: camera, libelle: Caméra, necessaire: false, explication: 'Lire le plan ne demande pas la caméra.' }
+        - id: boost
+          nom: Batterie Boost
+          description: Promet de recharger ta batterie deux fois plus vite.
+          permissions:
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Aucune appli ne recharge plus vite avec tes contacts. Celle-ci ne sert à rien : ne l’installe pas.' }
+            - { id: position, libelle: Position, necessaire: false, explication: 'Ta position ne change rien à ta batterie. Une appli qui demande tout sans raison collecte tes données.' }
 
   - type: lieu
     id: borne

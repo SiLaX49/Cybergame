@@ -126,7 +126,7 @@ etapes:
     id: correction
     lieu: Le salon
     decor: salon
-    suite: sortie
+    suite: chasse-rumeur
     guide: 'Mardi soir, dans le salon. Tu as tout : le site du musée, le message de l’ENT, l’article de 2016. Dans « 4e B 🔥 », certains se moquent déjà de ceux qui « croient encore à la sortie ». Tu as de quoi leur clouer le bec, et tu en as un peu marre de cette rumeur.'
     question: Comment corriges-tu la rumeur dans le groupe ?
     choix:
@@ -197,7 +197,7 @@ etapes:
     id: rectifier
     lieu: Le bus
     decor: bus
-    suite: sortie
+    suite: chasse-rumeur
     guide: 'Mardi après les cours, dans le bus. Tu sais que la sortie est maintenue. Dans « 4e B 🔥 », ton « confirmé ✅ » est toujours là, et Inès vient de reposter la capture du musée avec la photo de la salle inondée.'
     question: Tu veux corriger ton message. Que fais-tu ?
     choix:
@@ -297,6 +297,23 @@ etapes:
         truc: '« Il y a même un vocal » : entendre une voix rend une info plus vraie.'
         parade: 'Un vocal ne dit pas qui parle. L’ENT dit qui publie, et quand.'
     aRetenir: 'Les rumeurs circulent aussi chez les adultes. Quand tu connais la source officielle, tu peux la montrer à tes proches, calmement : c’est aider toute la famille à vérifier.'
+
+  - type: minijeu
+    id: chasse-rumeur
+    jeu: chasse
+    config:
+      consigne: 'Ce message arrive dans le groupe de la classe. Touche les passages qui montrent que c’est une rumeur. Attention : certains passages sont normaux.'
+      appNom: Messages
+      de: 4e B
+      texte: 'Transféré plusieurs fois. Info d’un ami dont le père travaille à la mairie : le collège sera fermé jeudi à cause d’une panne de chauffage. Partage à tous tes contacts avant ce soir. Aucun mail ne sera envoyé aux familles, alors fais tourner.'
+      pieges:
+        - { id: transfere, passage: Transféré plusieurs fois, explication: 'Personne ne sait qui l’a écrit au départ. Un message qui tourne beaucoup n’est pas plus vrai.' }
+        - { id: source, passage: Info d’un ami dont le père travaille à la mairie, explication: 'Une source impossible à vérifier : l’ami d’un ami n’est pas une preuve.' }
+        - { id: partage, passage: Partage à tous tes contacts avant ce soir, explication: 'Te pousser à partager vite, c’est ce qui fait voyager une rumeur.' }
+        - { id: aucun-mail, passage: Aucun mail ne sera envoyé aux familles, explication: 'Une vraie fermeture serait annoncée par le collège, sur l’ENT. Ce passage cherche à t’empêcher de vérifier.' }
+      leurres:
+        - { id: jeudi, passage: jeudi, explication: 'Une date précise ne prouve rien, mais elle n’a rien de louche en soi.' }
+        - { id: panne, passage: une panne de chauffage, explication: 'Une panne, ça arrive vraiment. Ce n’est pas ce détail qui trahit la rumeur.' }
 
   - type: lieu
     id: sortie

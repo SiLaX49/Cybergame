@@ -128,7 +128,7 @@ etapes:
     id: video-cour
     lieu: La cour
     decor: cour
-    suite: album
+    suite: puzzle-identite
     guide: 'Lundi, dans la cour, tout le monde parle de la fête. Tu as monté une vidéo des moments les plus drôles : Sacha qui tombe de sa chaise, Jade qui rate ses bougies, Lina qui chante faux. Tes potes insistent : « Poste-la en public, elle va exploser ! »'
     question: Ta vidéo est prête. Que fais-tu ?
     choix:
@@ -199,7 +199,7 @@ etapes:
     id: repartages
     lieu: Le salon
     decor: salon
-    suite: album
+    suite: puzzle-identite
     guide: 'Dimanche soir, dans le salon. Malo a retiré la photo, mais deux élèves en avaient fait une capture et l’ont remise dans leur story. Et dans tes réglages SnapTalk, n’importe qui peut encore t’identifier sans te demander.'
     question: Que fais-tu ?
     choix:
@@ -299,6 +299,25 @@ etapes:
         parade: 'Dans l’appli, le compte signalé n’est pas prévenu de qui l’a signalé. Et s’il s’en prend à toi, c’est encore un motif de signalement : parles-en à un adulte.'
     aRetenir: 'Une photo de toi publiée sans ton accord peut être signalée à la plateforme, même quand elle a été copiée. Si elle reste en ligne, un adulte peut appeler le 3018, qui peut demander le retrait à la plateforme, ou adresser une plainte à la CNIL.'
     recuperation: { action: bloquer-signaler, siChoix: [laisse-tomber] }
+
+  - type: minijeu
+    id: puzzle-identite
+    jeu: puzzle
+    config:
+      consigne: 'Partage ta semaine avec tes amis. Mais ton compte est public : ne donne pas à un inconnu les pièces pour te retrouver.'
+      pieces:
+        - { id: college, libelle: Ton collège }
+        - { id: rue, libelle: Ta rue }
+        - { id: horaires, libelle: Tes horaires }
+        - { id: nom, libelle: Ton nom complet }
+      publications:
+        - { id: classe, texte: 'La photo de classe, avec le nom du collège sur le mur', pieces: [college], explication: 'Le nom sur le mur dit où te trouver en semaine. Recadre la photo, ou partage-la seulement avec tes amis.' }
+        - { id: sticker, texte: 'Une story avec le sticker de lieu rempli tout seul : ta rue', pieces: [rue], explication: 'L’appli remplit le lieu toute seule. Enlève le sticker avant de publier.' }
+        - { id: hand, texte: '« Entraînement de hand, comme chaque mardi à 18 h »', pieces: [horaires], explication: 'On sait où et quand te trouver chaque semaine. Raconte plutôt l’entraînement après coup.' }
+        - { id: identifie, texte: 'Une photo où un ami t’a identifié·e avec ton prénom et ton nom', pieces: [nom], explication: 'Ton nom complet permet de retrouver tous tes comptes. Demande à n’être identifié·e qu’avec ton accord.' }
+        - { id: chien, texte: 'Une vidéo de ton chien qui rattrape une balle', explication: 'Ton chien ne dit rien de l’endroit où tu vis.' }
+        - { id: dessin, texte: 'Le dessin que tu as fait en arts plastiques', explication: 'Un dessin montre ton talent, pas où te trouver.' }
+        - { id: sondage, texte: 'Un sondage « Pizza ou burger ? » pour ta classe', explication: 'Un sondage pour rire ne donne aucune piste.' }
 
   - type: lieu
     id: album

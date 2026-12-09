@@ -184,6 +184,8 @@ Règles :
 - une seule bifurcation : le choix `bon` et le choix `aide` d’un même lieu ont chacun un `suite` différent ; un choix
   `risque` fait rester sur place et réessayer, sauf le choix qui ouvre une route de réparation (ci-dessous) ;
 - `suite` n’existe pas sur un mini-jeu, qui enchaîne toujours sur l’étape suivante du fichier ;
+- en 5e – 3e, chaque parcours a un jeu ludique juste avant le dernier lieu, commun aux trois routes : les routes qui ne
+  passent pas par lui dans l’ordre du fichier y renvoient avec `suite` ;
 - toutes les routes ont la même longueur (4 à 6 lieux, 5 en pratique), avec un décor différent par lieu ;
 - aucune route n’est présentée comme meilleure : toutes terminent la mission et gagnent l’objet de l’île. L’écran de
   fin indique la route prise et propose de rejouer pour découvrir les autres.

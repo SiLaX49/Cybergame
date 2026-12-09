@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { choisirPersonnageSiDemande, commencer, ouvrirMission, verifierA11y } from './helpers'
+import { choisirPersonnageSiDemande, commencer, jouerMission, ouvrirMission, verifierA11y } from './helpers'
 
 const MISSION = 'L’île aux hameçons : le grand concours'
 // Le lieu 2 (« Ta chambre ») est la bifurcation ; « Le CDI » est propre à la route « bon », « Le salon » à la route « aide »,
@@ -77,6 +77,16 @@ test('parcours collège : route de réparation, « Tu avances quand même » pui
   await expect(page.getByText('Tu as fait une erreur et tu l’as réparée : c’est aussi un réflexe.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Rejouer pour découvrir les autres routes' })).toBeVisible()
 })
+
+for (const id of ['j-college-parcours', 'v-college-parcours', 'd-college-parcours', 'a-college-parcours']) {
+  test(`parcours ${id} joué jusqu’au bout, jeu ludique compris`, async ({ page }) => {
+    await page.goto(`/#/mission/${id}`)
+    await choisirPersonnageSiDemande(page)
+    await expect(page.getByRole('status').filter({ hasText: /Étape 1 sur 6/ })).toBeVisible()
+    await jouerMission(page)
+    await expect(page.getByRole('heading', { name: 'Mission terminée !' })).toBeVisible()
+  })
+}
 
 test('compteur : la scène annonce « Étape 1 sur 6 » (cinq lieux et la chasse aux pièges)', async ({ page }) => {
   await ouvrirParcours(page)
