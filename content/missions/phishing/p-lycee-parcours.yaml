@@ -292,6 +292,23 @@ etapes:
         - { id: offre, texte: 'Une offre de stage d’une entreprise te paraît trop belle, et tu veux savoir si elle est vraie.', categorie: service-officiel, explication: 'Tu cherches toi-même le site de l’entreprise, et tu l’appelles au numéro qui y figure, pas à celui du message.' }
         - { id: messagerie, texte: 'Un mail annonce que ta messagerie sera fermée si tu ne te reconnectes pas par son lien.', categorie: service-officiel, explication: 'Tu ouvres toi-même ta messagerie, par l’appli ou l’adresse habituelle. S’il y a un vrai problème, c’est là que tu le verras.' }
 
+  - type: minijeu
+    id: chasse-offre
+    jeu: chasse
+    config:
+      consigne: 'Ce SMS ressemble à la suite de ta candidature. Touche les passages qui trahissent le faux recruteur. Attention : certains passages sont normaux.'
+      appNom: Messages
+      de: Numéro inconnu
+      texte: 'Bonjour, ici le service des stages d’Atelier Boréal. Ta candidature est retenue. Il ne reste qu’une place : envoie ta carte d’identité et ton RIB avant 18 h pour la réserver. Réponds directement à ce numéro.'
+      pieges:
+        - { id: place, passage: Il ne reste qu’une place, explication: 'La rareté te presse. Une vraie entreprise ne réserve pas une place contre des papiers envoyés par message.' }
+        - { id: papiers, passage: envoie ta carte d’identité et ton RIB, explication: 'Des papiers d’identité et un RIB ne s’envoient pas à un inconnu par message : c’est ce que cherchent les faux recruteurs.' }
+        - { id: delai, passage: avant 18 h, explication: 'Un délai court sert à t’empêcher de vérifier.' }
+        - { id: numero, passage: Réponds directement à ce numéro, explication: 'Pour vérifier, passe par le site ou le numéro officiel de l’entreprise, jamais par celui du message.' }
+      leurres:
+        - { id: bonjour, passage: Bonjour, explication: 'Une formule de politesse : les vrais et les faux messages en ont.' }
+        - { id: retenue, passage: Ta candidature est retenue, explication: 'Une bonne nouvelle peut être vraie. Ce qui trahit le piège, c’est ce qu’on te demande ensuite.' }
+
   - type: lieu
     id: pfmp
     lieu: Le parc

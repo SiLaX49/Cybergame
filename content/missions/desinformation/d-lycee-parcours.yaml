@@ -294,6 +294,23 @@ etapes:
         - { id: faux-lycee, texte: 'Un compte qui se fait passer pour le lycée publie de fausses annonces.', categorie: signaler, explication: 'Tu signales ce compte dans l’appli, comme un compte qui se fait passer pour un autre, et tu ne relaies rien de ce qu’il publie.' }
         - { id: faux-media, texte: 'Un compte qui imite une chaîne d’info publie des « alertes » inventées.', categorie: signaler, explication: 'Tu signales ce compte dans l’appli, et tu cherches l’info auprès du vrai média ou d’une source indépendante.' }
 
+  - type: minijeu
+    id: chasse-vocal
+    jeu: chasse
+    config:
+      consigne: 'Ce message arrive dans le groupe de ta classe. Touche les passages qui montrent qu’il faut vérifier avant de croire. Attention : certains passages sont normaux.'
+      appNom: Messages
+      de: Tle 3
+      texte: 'URGENT, transféré plusieurs fois : écoutez le vocal du proviseur, le bac blanc est reporté en janvier. C’est bien sa voix, aucun doute. Ne dites rien aux profs, et partagez vite avant que ce soit supprimé.'
+      pieges:
+        - { id: urgent, passage: 'URGENT, transféré plusieurs fois', explication: 'L’urgence et les transferts en chaîne : plus personne ne sait d’où vient le vocal.' }
+        - { id: voix, passage: 'C’est bien sa voix, aucun doute', explication: 'Une voix peut être imitée. Reconnaître une voix ne prouve pas qui parle.' }
+        - { id: profs, passage: Ne dites rien aux profs, explication: 'On t’empêche de vérifier auprès des personnes qui savent.' }
+        - { id: partagez, passage: partagez vite avant que ce soit supprimé, explication: 'Te pousser à partager vite, c’est ce qui fait voyager une fausse info.' }
+      leurres:
+        - { id: vocal, passage: écoutez le vocal du proviseur, explication: 'Un vocal peut être authentique. Ce qui compte, c’est de retrouver qui l’a publié en premier.' }
+        - { id: bac-blanc, passage: le bac blanc, explication: 'Un bac blanc peut être déplacé : le sujet est crédible, ce n’est pas lui qui trahit la rumeur.' }
+
   - type: lieu
     id: festival
     lieu: Le festival

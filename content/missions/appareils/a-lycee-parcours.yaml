@@ -291,6 +291,33 @@ etapes:
         - { id: installe, texte: 'Tu as installé un outil douteux sur ton téléphone, et tu ne sais pas quelles démarches faire.', categorie: dix-sept-cyber, explication: '17Cyber fait un diagnostic et t’oriente vers les bonnes démarches. Ce n’est pas un numéro de téléphone, et ce n’est pas automatiquement une plainte.' }
         - { id: connexion, texte: 'Après une installation suspecte, ta messagerie signale une connexion inconnue, et tu te demandes s’il faut en parler à la police.', categorie: dix-sept-cyber, explication: 'Le diagnostic de 17cyber.gouv.fr propose d’échanger avec un policier ou un gendarme, et t’oriente.' }
 
+  - type: minijeu
+    id: videur
+    jeu: videur
+    config:
+      consigne: 'Tu es le videur de ton téléphone pendant le festival. Chaque appli demande des badges pour entrer : donne seulement ceux dont elle a vraiment besoin.'
+      apps:
+        - id: billetterie
+          nom: Billetterie du festival
+          description: Ton billet et le programme des scènes.
+          permissions:
+            - { id: notifications, libelle: Notifications, necessaire: true, explication: 'Pour être prévenu·e d’un changement d’horaire, les notifications peuvent servir.' }
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Afficher un billet ne demande pas ton carnet d’adresses.' }
+            - { id: micro, libelle: Micro, necessaire: false, explication: 'Une billetterie n’a pas besoin d’écouter ce qui se dit autour de toi.' }
+        - id: rives
+          nom: Rives Staff
+          description: L’appli des saisonniers pour recevoir ton planning et valider tes heures.
+          permissions:
+            - { id: notifications, libelle: Notifications, necessaire: true, explication: 'Pour recevoir ton planning à temps, les notifications sont utiles.' }
+            - { id: contacts, libelle: Contacts, necessaire: false, explication: 'Valider tes heures ne demande pas tes contacts.' }
+            - { id: position, libelle: Position en permanence, necessaire: false, explication: 'Valider tes heures ne demande pas de te suivre partout, tout le temps.' }
+        - id: scanrapide
+          nom: ScanRapide
+          description: L’outil « pour aller plus vite » trouvé sur un forum.
+          permissions:
+            - { id: ecran, libelle: Contrôle de l’écran, necessaire: false, explication: 'Ce droit permet de voir et de toucher tout ton écran à ta place : un outil inconnu ne doit jamais l’avoir.' }
+            - { id: sms, libelle: SMS, necessaire: false, explication: 'Lire tes SMS, c’est lire tes codes de connexion. Mieux vaut ne pas installer cet outil.' }
+
   - type: lieu
     id: navette
     lieu: La navette du retour

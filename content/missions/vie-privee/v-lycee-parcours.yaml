@@ -291,6 +291,25 @@ etapes:
         - { id: entreprise, texte: 'Ton lieu de PFMP veut publier ta photo avec ton nom et ton lycée, et tu n’oses pas dire non.', categorie: adulte-lycee, explication: 'Le professeur qui suit ta PFMP peut t’aider à trouver comment en parler avec ton tuteur.' }
         - { id: sortie, texte: 'Une photo de ta classe, prise pendant une sortie du lycée, circule sur un compte public, sans que tu saches qui l’a publiée, et plusieurs élèves sont concernés.', categorie: adulte-lycee, explication: 'Le CPE aide à trouver le bon interlocuteur quand une situation touche la classe ou le lycée.' }
 
+  - type: minijeu
+    id: puzzle-pfmp
+    jeu: puzzle
+    config:
+      consigne: 'Pendant ta PFMP, tu publies sur ton compte. Ne donne pas à un inconnu les pièces pour savoir où et quand te trouver.'
+      pieces:
+        - { id: lieu, libelle: Ton lieu de PFMP }
+        - { id: horaires, libelle: Tes horaires }
+        - { id: position, libelle: Où tu es en ce moment }
+        - { id: coordonnees, libelle: Ton numéro et ton adresse }
+      publications:
+        - { id: badge, texte: 'Une photo de ton badge de stagiaire, avec le logo de l’entreprise', pieces: [lieu], explication: 'Le logo dit où tu passes tes journées. Cache-le, ou partage la photo avec tes amis seulement.' }
+        - { id: horaires, texte: '« 8 h – 17 h tous les jours cette semaine, courage à moi »', pieces: [horaires], explication: 'On sait quand te trouver à l’entrée et à la sortie.' }
+        - { id: position, texte: 'Ta position partagée en direct pendant la sortie d’équipe', pieces: [position], explication: 'Choisis qui voit ta position, et pour combien de temps.' }
+        - { id: cv, texte: 'Ton CV en lien public, avec ton numéro et ton adresse', pieces: [coordonnees], explication: 'Envoie plutôt ton CV à des destinataires nommés, ou une version allégée.' }
+        - { id: outil, texte: 'Une photo de l’outil que tu as appris à utiliser', explication: 'Un outil ne dit ni où tu travailles ni quand.' }
+        - { id: dessert, texte: 'Le dessert que tu as cuisiné dimanche', explication: 'Un dessert ne donne aucune piste pour te trouver.' }
+        - { id: playlist, texte: 'La playlist que tu écoutes dans le bus', explication: 'Une playlist ne dit rien de l’endroit où tu es.' }
+
   - type: lieu
     id: sortie
     lieu: Le parc des Berges

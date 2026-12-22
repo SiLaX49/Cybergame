@@ -290,6 +290,23 @@ etapes:
         - { id: argent, texte: 'Ton compte piraté a servi à demander de l’argent à tes contacts, et tu ne sais pas quelles démarches faire.', categorie: dix-sept-cyber, explication: '17Cyber fait un diagnostic et t’oriente vers les bonnes démarches. Ce n’est pas un numéro de téléphone, et ce n’est pas automatiquement une plainte.' }
         - { id: police, texte: 'Après un piratage, tu te demandes s’il faut en parler à la police ou à la gendarmerie.', categorie: dix-sept-cyber, explication: 'Le diagnostic de 17cyber.gouv.fr propose d’échanger avec un policier ou un gendarme, et t’oriente, plainte comprise.' }
 
+  - type: minijeu
+    id: proteger-ou-pas
+    jeu: swipe
+    config:
+      consigne: 'Glisse chaque geste du bon côté, ou utilise les boutons. Enchaîne les bonnes réponses pour faire une série.'
+      gauche: 'Je m’expose'
+      droite: Je me protège
+      cartes:
+        - { id: meme, texte: 'Le même mot de passe pour NidMail, ScoreFoot et l’ENT', cote: gauche, explication: 'Si un site fuit, ce mot de passe est essayé partout ailleurs. Un mot de passe par compte.' }
+        - { id: unique, texte: 'Un mot de passe différent pour chaque compte', cote: droite, explication: 'Une fuite reste limitée au site qui a fui.' }
+        - { id: code, texte: 'Donner à un ami le code reçu par SMS, « juste pour l’oral »', cote: gauche, explication: 'Ce code ouvre ton compte. Personne n’en a besoin, même un ami.' }
+        - { id: appareils, texte: 'Fermer un appareil inconnu dans la liste des appareils connectés', cote: droite, explication: 'C’est l’un des premiers gestes quand un compte paraît piraté.' }
+        - { id: double, texte: 'Activer la double authentification sur ta messagerie', cote: droite, explication: 'Elle ajoute un verrou, même si elle n’est pas une garantie absolue.' }
+        - { id: diapo, texte: 'Ouvrir le diaporama du groupe à « toute personne ayant le lien »', cote: gauche, explication: 'N’importe qui peut alors l’ouvrir. Partage-le seulement avec les membres du groupe.' }
+        - { id: messagerie, texte: 'Après un piratage, commencer par ta messagerie', cote: droite, explication: 'Ta messagerie permet de récupérer tes autres comptes : c’est elle d’abord.' }
+        - { id: fenetre, texte: 'Taper ton mot de passe dans une fenêtre surgie sur un ordinateur du CDI', cote: gauche, explication: 'Une fenêtre qui réclame ton mot de passe peut être un piège. Préviens plutôt le CDI.' }
+
   - type: lieu
     id: job-ete
     lieu: L’imprimerie Encre Vive
