@@ -635,8 +635,11 @@ export const filSchema = z
 
 export const etapeSchema = z.discriminatedUnion('type', [scenarioSchema, minijeuSchema, filSchema, lieuSchema])
 
-/** Un parcours n’enchaîne que des lieux (et au plus un mini-jeu) ; un lieu n’existe que dans un parcours. */
-function verifierFormat<T>(m: { type: string; format: string; etapes: Etape[] }, ctx: z.RefinementCtx<T>) {
+/**
+ * Un parcours n’enchaîne que des lieux et au plus un mini-jeu (deux au lycée : le tri et un jeu ludique, deux jeux
+ * différents) ; un lieu n’existe que dans un parcours.
+ */
+function verifierFormat<T>(m: { type: string; format: string; tranches: readonly Tranche[]; etapes: Etape[] }, ctx: z.RefinementCtx<T>) {
   if (m.format === 'classique') {
     m.etapes.forEach((e, i) => {
       if (e.type === 'lieu') {
@@ -654,7 +657,13 @@ function verifierFormat<T>(m: { type: string; format: string; etapes: Etape[] },
     }
   })
   for (const err of verifierRoutes(m.etapes)) ctx.addIssue({ code: 'custom', path: err.chemin, message: err.message })
-  if (m.etapes.filter((e) => e.type === 'minijeu').length > 1) {
+  const jeux = m.etapes.flatMap((e) => (e.type === 'minijeu' ? [e.jeu] : []))
+  if (m.tranches.includes('lycee')) {
+    if (jeux.length > 2) ctx.addIssue({ code: 'custom', path: ['etapes'], message: 'un parcours lycée contient au plus deux mini-jeux' })
+    else if (jeux.length === 2 && jeux[0] === jeux[1]) {
+      ctx.addIssue({ code: 'custom', path: ['etapes'], message: 'les deux mini-jeux d’un parcours lycée sont deux jeux différents' })
+    }
+  } else if (jeux.length > 1) {
     ctx.addIssue({ code: 'custom', path: ['etapes'], message: 'un parcours contient au plus un mini-jeu' })
   }
 }
