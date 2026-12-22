@@ -77,6 +77,32 @@ describe('schéma : format parcours', () => {
     expect(messages(missionSchema.safeParse(jeux))).toContain('un parcours contient au plus un mini-jeu')
   })
 
+  it('au lycée, accepte deux mini-jeux différents, mais ni deux fois le même ni trois', () => {
+    const lieux = ['a', 'b', 'c', 'd'].map(rawLieu)
+    const tri = (id: string) => ({ type: 'minijeu', id, jeu: 'tri', config: rawTri() })
+    const swipe = {
+      type: 'minijeu',
+      id: 'mj-swipe',
+      jeu: 'swipe',
+      config: {
+        consigne: 'Glisse chaque carte.',
+        gauche: 'Arnaque',
+        droite: 'Pas d’arnaque',
+        cartes: [
+          { id: 'a', texte: 'Carte a', cote: 'gauche', explication: 'Explication a.' },
+          { id: 'b', texte: 'Carte b', cote: 'droite', explication: 'Explication b.' },
+          { id: 'c', texte: 'Carte c', cote: 'gauche', explication: 'Explication c.' },
+          { id: 'd', texte: 'Carte d', cote: 'droite', explication: 'Explication d.' },
+        ],
+      },
+    }
+    const lycee = (etapes: unknown[]) => rawParcours({ tranches: ['lycee'], etapes })
+    expect(messages(missionSchema.safeParse(lycee([...lieux, tri('mj-1'), swipe])))).not.toContain('un parcours contient au plus un mini-jeu')
+    expect(messages(missionSchema.safeParse(lycee([...lieux, tri('mj-1'), swipe])))).not.toContain('un parcours lycée contient au plus deux mini-jeux')
+    expect(messages(missionSchema.safeParse(lycee([...lieux, tri('mj-1'), tri('mj-2')])))).toContain('les deux mini-jeux d’un parcours lycée sont deux jeux différents')
+    expect(messages(missionSchema.safeParse(lycee([...lieux, tri('mj-1'), swipe, tri('mj-3')])))).toContain('un parcours lycée contient au plus deux mini-jeux')
+  })
+
   it('refuse un rappel au format parcours', () => {
     expect(messages(missionSchema.safeParse(rawRappel({ format: 'parcours' })))).toContain(
       'une mission rappel ne peut pas être un parcours',

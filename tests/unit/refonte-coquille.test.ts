@@ -24,6 +24,7 @@ describe('refonte : coquille et pages', () => {
     const w = mount(BarreLaterale, { global: { plugins: [await routerTest('/')] } })
     expect(w.find('.logo svg.logo-bouclier').exists()).toBe(true)
     expect(w.find('.logo').text()).toContain('Cyber Réflexes')
+    expect(w.find('.logo .badge-beta').text()).toBe('Bêta')
     expect(w.findAll('nav[aria-label="Menu principal"] a').map((a) => a.text())).toEqual(['Accueil', 'Parcours', 'Défis', 'Profil'])
     expect(w.find('nav a[aria-current="page"]').text()).toBe('Accueil')
     expect(w.find('.niveau').text()).toContain('6e')

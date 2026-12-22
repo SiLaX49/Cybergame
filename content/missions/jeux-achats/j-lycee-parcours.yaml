@@ -296,6 +296,19 @@ etapes:
         - { id: boutique, texte: 'Un magasin t’a vendu le mauvais modèle de calculatrice et refuse de l’échanger.', categorie: signalconso, explication: 'SignalConso sert aux problèmes avec une entreprise ou un professionnel : « Votre signalement est envoyé à l’entreprise. »' }
         - { id: auto-ecole, texte: 'Ton auto-école ne te donne pas les heures de conduite prévues dans ton contrat.', categorie: signalconso, explication: 'Une auto-école est une entreprise : c’est SignalConso. Pour un litige avec un particulier, ce n’est pas le bon recours.' }
 
+  - type: minijeu
+    id: rush-vente
+    jeu: rush
+    config:
+      consigne: 'Ta boîte se remplit pendant que tu vends ta calculatrice. Pour chaque message : ouvrir, supprimer ou signaler.'
+      messages:
+        - { id: vendue, de: ReBoucle, texte: 'Ta calculatrice a trouvé un acheteur. Prépare l’envoi depuis l’appli.', bonne: ouvrir, explication: 'Une notification de la plateforme, qui te renvoie vers son appli : tu peux l’ouvrir.' }
+        - { id: lien, de: Numéro inconnu, texte: 'ReBoucle : un paiement de 55 € vous attend, validez-le ici : reboucle-paiement.co', bonne: signaler, explication: 'Pour recevoir de l’argent, personne n’a besoin de ta carte. Ce lien vient d’un faux expéditeur.', reparation: 'Si tu as saisi ta carte, préviens un parent et contacte ta banque tout de suite pour faire opposition.' }
+        - { id: sortir, de: Acheteur sur ReBoucle, texte: 'On continue sur TchatUp ? C’est plus simple pour payer.', bonne: signaler, explication: 'Sortir de l’appli de la plateforme, c’est perdre ses protections. Reste dans sa messagerie et signale l’acheteur.', reparation: 'Si tu lui as déjà donné ton numéro, ne réponds plus et garde les messages.' }
+        - { id: releve, de: BanqueNova, texte: 'Ton relevé du mois est disponible dans ton appli.', bonne: ouvrir, explication: 'Un message habituel de ta banque, qui t’invite à ouvrir son appli toi-même : rien d’inquiétant.' }
+        - { id: conseiller, de: Conseiller BanqueNova, texte: 'Une fraude est en cours sur ton compte. Donne-moi le code reçu par SMS pour la bloquer.', bonne: signaler, explication: 'Un vrai conseiller ne demande jamais ton code. Raccroche et rappelle ta banque toi-même.', reparation: 'Si tu as donné le code, préviens tout de suite un parent et ta banque.' }
+        - { id: promo, de: Bons plans lycéens, texte: 'Calculatrice graphique neuve à 9 €, réservée aux lycéens, seulement aujourd’hui.', bonne: supprimer, explication: 'Un prix trop beau et un délai d’un jour : supprime sans cliquer.', reparation: 'Si tu as cliqué et saisi des informations, change ce mot de passe et préviens un adulte.' }
+
   - type: lieu
     id: coursier
     lieu: La rue

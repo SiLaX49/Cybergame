@@ -143,7 +143,7 @@ animations, entrée par notification, indice joué, rejouer la séquence, réini
 
 ### Parcours de l’île (6e)
 
-Une mission `format: parcours` est une traversée d’île : 4 à 6 étapes `type: lieu` (et au plus un mini-jeu), sans faux
+Une mission `format: parcours` est une traversée d’île : 4 à 6 étapes `type: lieu` (et au plus un mini-jeu, deux au lycée), sans faux
 écran ni étape « indices ». Chaque lieu a un nom (`lieu`), un décor dessiné (`decor`, liste `DECORS` dans
 `src/content/schema.ts`), un récit à la 2e personne (`guide`, et `guideSimple` en 6e), une question et des choix avec
 leur `reaction` (`reactionSimple` pour les choix risqués en 6e). Les règles des scénarios s’appliquent : choix `aide`
@@ -186,6 +186,8 @@ Règles :
 - `suite` n’existe pas sur un mini-jeu, qui enchaîne toujours sur l’étape suivante du fichier ;
 - en 5e – 3e, chaque parcours a un jeu ludique juste avant le dernier lieu, commun aux trois routes : les routes qui ne
   passent pas par lui dans l’ordre du fichier y renvoient avec `suite` ;
+- au lycée, deux mini-jeux différents se suivent avant le dernier lieu : le tri « le bon recours », puis un jeu ludique.
+  Le jeu ludique ne nomme aucun dispositif : les recours restent dans le tri, sourcé par le dossier de recherche ;
 - toutes les routes ont la même longueur (4 à 6 lieux, 5 en pratique), avec un décor différent par lieu ;
 - aucune route n’est présentée comme meilleure : toutes terminent la mission et gagnent l’objet de l’île. L’écran de
   fin indique la route prise et propose de rejouer pour découvrir les autres.

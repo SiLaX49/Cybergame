@@ -78,6 +78,16 @@ test('parcours collège : route de réparation, « Tu avances quand même » pui
   await expect(page.getByRole('button', { name: 'Rejouer pour découvrir les autres routes' })).toBeVisible()
 })
 
+for (const id of ['p-lycee-parcours', 'j-lycee-parcours', 'c-lycee-parcours', 'd-lycee-parcours', 'v-lycee-parcours', 'a-lycee-parcours']) {
+  test(`parcours ${id} joué jusqu’au bout, tri et jeu ludique compris`, async ({ page }) => {
+    await page.goto(`/#/mission/${id}`)
+    await choisirPersonnageSiDemande(page)
+    await expect(page.getByRole('status').filter({ hasText: /Étape 1 sur 7/ })).toBeVisible()
+    await jouerMission(page)
+    await expect(page.getByRole('heading', { name: 'Mission terminée !' })).toBeVisible()
+  })
+}
+
 for (const id of ['j-college-parcours', 'v-college-parcours', 'd-college-parcours', 'a-college-parcours']) {
   test(`parcours ${id} joué jusqu’au bout, jeu ludique compris`, async ({ page }) => {
     await page.goto(`/#/mission/${id}`)

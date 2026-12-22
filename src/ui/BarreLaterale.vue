@@ -24,7 +24,7 @@ const MODES_LIBELLES = { solo: 'Solo', binome: 'Binôme', classe: 'Classe entiè
   <div class="barre-laterale">
     <div class="barre-interieur">
       <RouterLink to="/" class="logo">
-        <LogoBouclier :taille="36" /> <span>Cyber <b>Réflexes</b></span>
+        <LogoBouclier :taille="36" /> <span>Cyber <b>Réflexes</b></span> <span class="badge badge-beta">Bêta</span>
       </RouterLink>
       <div v-if="store.etat.tranche" class="niveau">
         <p class="surtitre">Ton niveau</p>
@@ -58,6 +58,7 @@ const MODES_LIBELLES = { solo: 'Solo', binome: 'Binôme', classe: 'Classe entiè
   color: var(--texte); text-decoration: none;
 }
 .logo b { color: var(--primaire); font-weight: 600; }
+.badge-beta { font-family: var(--police-texte); letter-spacing: 0; }
 .niveau { padding: 0.75rem 0.9rem; background: var(--surface); border: 1px solid var(--bord); border-radius: 14px; }
 .niveau p { margin: 0; }
 .niveau-valeur { font-weight: 600; }
